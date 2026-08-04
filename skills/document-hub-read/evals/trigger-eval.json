@@ -1,0 +1,19 @@
+[
+  {"query": "show me the docs for this project", "should_trigger": true},
+  {"query": "what does this project do? give me a quick onboarding summary", "should_trigger": true},
+  {"query": "summarize the documentation hub before I start working", "should_trigger": true},
+  {"query": "whats in cline-docs? just the highlights", "should_trigger": true},
+  {"query": "walk me through the architecture per the docs — modules, tech stack, key glossary terms", "should_trigger": true},
+  {"query": "im new to this codebase, catch me up on how its documented to work", "should_trigger": true},
+  {"query": "quick overview of the system architecture and module responsibilities from the doc hub", "should_trigger": true},
+  {"query": "what technologies does this project use according to the docs?", "should_trigger": true},
+  {"query": "before we plan the feature, read the project documentation so we have context", "should_trigger": true},
+  {"query": "where did I leave off? what was I working on last session?", "should_trigger": false},
+  {"query": "are the docs up to date with the code?", "should_trigger": false},
+  {"query": "update the docs, we shipped a bunch of changes since they were written", "should_trigger": false},
+  {"query": "set up a documentation hub for this brand new repo", "should_trigger": false},
+  {"query": "whats the project status, hows the feature work tracking?", "should_trigger": false},
+  {"query": "review the FRD.md in job-queue/feature-auth/docs and tell me whats missing or contradictory", "should_trigger": false},
+  {"query": "assess how healthy the codebase architecture is, give me a score", "should_trigger": false},
+  {"query": "can we index docs in example-project and run a test query against one of them?", "should_trigger": false}
+]

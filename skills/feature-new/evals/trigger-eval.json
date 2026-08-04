@@ -1,0 +1,20 @@
+[
+  {"query": "build this feature: user avatar upload with S3 presigned URLs and an image cropper", "should_trigger": true},
+  {"query": "just build this feature end to end, here's the description", "should_trigger": true},
+  {"query": "i want users to be able to schedule workflow runs with cron and timezone support — take it from requirements all the way to working code", "should_trigger": true},
+  {"query": "add a csv export capability to the reports page, spec it, plan it, and execute it in one go", "should_trigger": true},
+  {"query": "continue the auth feature — task list is at ./job-queue/feature-auth/tasks.md, we got through task 3 before my laptop died", "should_trigger": true},
+  {"query": "resume feature-csv-import where it stopped, dont re-run the tasks that already passed quality gates", "should_trigger": true},
+  {"query": "pick up where we left off on the payments feature yesterday and finish the remaining tasks", "should_trigger": true},
+  {"query": "whats left on this feature? tasks 1-4 in job-queue/feature-export/tasks.md already passed, finish the rest", "should_trigger": true},
+  {"query": "instead of spec-plan run it in /feature-new", "should_trigger": true},
+  {"query": "spec out the notification preferences feature for apps/web before anyone writes code", "should_trigger": false},
+  {"query": "execute the plan at ./job-queue/feature-onboarding/tasks.md — fresh start, we havent run any of it yet", "should_trigger": false},
+  {"query": "review the task list for parallelism and complexity, then plan the waves before we execute", "should_trigger": false},
+  {"query": "whats the status of the billing feature work, how many phases are done?", "should_trigger": false},
+  {"query": "kick off deep research and architecture design for the brand new product idea we discussed", "should_trigger": false},
+  {"query": "do we already have a harness for running these eval tasks or do we need to build one", "should_trigger": false},
+  {"query": "critique the generated spec for the search feature and iterate on it until its solid", "should_trigger": false},
+  {"query": "where did i leave off on this project? just catch me up, dont start anything", "should_trigger": false},
+  {"query": "build the whole internal CRM platform — leads, pipeline, email sync, reporting, the works", "should_trigger": false}
+]

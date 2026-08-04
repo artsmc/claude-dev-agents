@@ -1,0 +1,17 @@
+[
+  {"query": "whats the status of SBOX-142? has it moved since yesterday", "should_trigger": true},
+  {"query": "pull up the active sprint for the SBOX board and tell me what's still in progress", "should_trigger": true},
+  {"query": "prep me for standup - what am I working on in jira and what's blocked", "should_trigger": true},
+  {"query": "how many bugs did we open vs close in the last 30 days in project SBOX?", "should_trigger": true},
+  {"query": "whats our team velocity looking like over the last 3 sprints", "should_trigger": true},
+  {"query": "is project SBOX in good shape? give me a quick jira health check", "should_trigger": true},
+  {"query": "search jira for any tickets mentioning login timeout, I think we filed one last month", "should_trigger": true},
+  {"query": "when did SBOX-77 move to In Progress? I need the history on that ticket", "should_trigger": true},
+  {"query": "create a jira ticket for the login timeout bug we just found in apps/web", "should_trigger": false},
+  {"query": "comment on SBOX-142 that the fix is deployed to staging", "should_trigger": false},
+  {"query": "move SBOX-90 to Done and set the story points to 3", "should_trigger": false},
+  {"query": "add SBOX-101 and SBOX-102 to the current sprint please", "should_trigger": false},
+  {"query": "whats the status of the pipeline on the gitlab MR I pushed this morning", "should_trigger": false},
+  {"query": "show me progress on the feature phases we're tracking for the low-code app", "should_trigger": false},
+  {"query": "catch me up - what was I working on in this repo last week?", "should_trigger": false}
+]

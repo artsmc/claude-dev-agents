@@ -1,0 +1,19 @@
+[
+  {"query": "are the docs in cline-docs/ up to date with the codebase?", "should_trigger": true},
+  {"query": "did we capture agent-layer drift? check whether the documentation still matches what the code actually does", "should_trigger": true},
+  {"query": "check documentation quality for this repo but dont change anything yet", "should_trigger": true},
+  {"query": "whats missing from the docs? i feel like half the new modules never got documented", "should_trigger": true},
+  {"query": "run a docs vs code audit before we decide what to rewrite", "should_trigger": true},
+  {"query": "is the glossary missing any domain terms we've introduced since last sprint?", "should_trigger": true},
+  {"query": "how badly have the docs drifted from the code after the auth refactor?", "should_trigger": true},
+  {"query": "give me a read-only report on which parts of systemArchitecture.md no longer match reality", "should_trigger": true},
+  {"query": "before I touch anything, tell me which documentation is stale and which is still accurate", "should_trigger": true},
+  {"query": "update the docs to match the recent code changes", "should_trigger": false},
+  {"query": "show me the docs — quick summary of the architecture and tech stack", "should_trigger": false},
+  {"query": "set up a documentation hub for this brand new repo", "should_trigger": false},
+  {"query": "assess the architecture quality of the api service in apps/api", "should_trigger": false},
+  {"query": "where did I leave off? is the memory bank stale?", "should_trigger": false},
+  {"query": "im about to hand this 2000-line terraform plan output to a subagent to review for drift — dont blow up its prompt with the whole thing", "should_trigger": false},
+  {"query": "sync documentation with code, the docs are outdated and need fixing", "should_trigger": false},
+  {"query": "Im trying to find a system that identifies schema drift, maybe the migrate diff can tell us what is happening?", "should_trigger": false}
+]

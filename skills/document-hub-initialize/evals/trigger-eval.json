@@ -1,0 +1,18 @@
+[
+  {"query": "bootstrap the documentation hub for this new project", "should_trigger": true},
+  {"query": "this repo has no cline-docs/ yet, can you set that up?", "should_trigger": true},
+  {"query": "create the systemArchitecture, glossary and techStack docs based on whats in the codebase", "should_trigger": true},
+  {"query": "initialize the document hub for the scrum-master repo", "should_trigger": true},
+  {"query": "we just spun up this microservice — stand up the doc hub structure so people can onboard", "should_trigger": true},
+  {"query": "kick off cline-docs for this codebase, analyze it and fill in the four core files", "should_trigger": true},
+  {"query": "start the docs hub here, theres nothing in cline-docs yet", "should_trigger": true},
+  {"query": "new project, needs its core documentation files created from a scan of the code", "should_trigger": true},
+  {"query": "initialize the memory bank for this project", "should_trigger": false},
+  {"query": "update the docs in cline-docs, they've drifted from the code", "should_trigger": false},
+  {"query": "run /init to create a CLAUDE.md for this repo", "should_trigger": false},
+  {"query": "are the docs up to date with the codebase?", "should_trigger": false},
+  {"query": "show me the current docs so I can get oriented on this project", "should_trigger": false},
+  {"query": "write a README with getting started instructions for the api", "should_trigger": false},
+  {"query": "set up both brain systems — memory bank and document hub — for this fresh clone", "should_trigger": false},
+  {"query": "before we start on OAuth2 support, research the scope and draft the requirement docs", "should_trigger": false}
+]

@@ -1,0 +1,20 @@
+[
+  {"query": "review and plan the task list at ./job-queue/feature-search/tasks.md before we start building", "should_trigger": true},
+  {"query": "review these tasks in task-list.md and plan out which agents should run in parallel", "should_trigger": true},
+  {"query": "review these tasks for parallelism and complexity before we run them", "should_trigger": true},
+  {"query": "heres task-list.md for the auth feature - plan the execution order and which agents should take each task", "should_trigger": true},
+  {"query": "review the task list for parallelism and complexity, then plan the waves before we execute", "should_trigger": true},
+  {"query": "analyze planning/tasks.md and tell me which tasks can run in parallel and which need a senior agent, before anything kicks off", "should_trigger": true},
+  {"query": "/start-phase plan ./job-queue/feature-billing/docs/task-list.md", "should_trigger": true},
+  {"query": "the task list is done — lets plan before executing, flag the risky tasks and the right order to run them", "should_trigger": true},
+  {"query": "strategize the delegation for these 14 tasks, i want to approve the plan before any agent touches code", "should_trigger": true},
+  {"query": "execute the task list now, run the implementation waves", "should_trigger": false},
+  {"query": "lets plan before we build - write up requirements for the sprint report export feature", "should_trigger": false},
+  {"query": "help me scope and spec the file upload feature - which docs does it actually need, FRD? TR?", "should_trigger": false},
+  {"query": "let's plan out how we want to restructure the error-handling architecture across the apps", "should_trigger": false},
+  {"query": "based on planning/gap-analysis what tasks remain inside of platform before we ship", "should_trigger": false},
+  {"query": "whats the status of the specs we're tracking - show me progress across phases", "should_trigger": false},
+  {"query": "build this feature end to end: user avatar uploads with S3 storage", "should_trigger": false},
+  {"query": "continue the auth feature from task 3, my session dropped mid-run", "should_trigger": false},
+  {"query": "is this spec ready to hand off for development? check /job-queue/feature-billing", "should_trigger": false}
+]

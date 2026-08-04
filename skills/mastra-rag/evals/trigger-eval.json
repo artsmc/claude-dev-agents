@@ -1,0 +1,19 @@
+[
+  {"query": "chunk our markdown knowledge base with MDocument and embed it into pgvector — whats a sane maxSize and overlap?", "should_trigger": true},
+  {"query": "set up PgVector and a vector query tool so the support agent can search our product docs", "should_trigger": true},
+  {"query": "retrieval results are garbage, can we add a reranker on top of the qdrant query", "should_trigger": true},
+  {"query": "how do we do GraphRAG in mastra? we want relationship-aware retrieval over the internal wiki", "should_trigger": true},
+  {"query": "which embedding model should i use with the ai sdk embed(), and how do i batch 50k docs with embedMany", "should_trigger": true},
+  {"query": "build the pdf ingestion pipeline in apps/mastra/src/rag — parse, chunk, embed, upsert into the vector store", "should_trigger": true},
+  {"query": "add metadata filters to the vector query so users only retrieve documents from their own org", "should_trigger": true},
+  {"query": "recursive vs markdown chunking strategy for the api reference docs?", "should_trigger": true},
+  {"query": "we're on pinecone now but want to move the vectors to pgvector on our own postgres, what changes", "should_trigger": true},
+  {"query": "enable semanticRecall so the agent remembers relevant older messages in long threads", "should_trigger": false},
+  {"query": "the goal is to discuss and plan handling mastra threads at scale for p2p insight chat for 10k users", "should_trigger": false},
+  {"query": "fix this ChunkLoadError on the prod build", "should_trigger": false},
+  {"query": "set up bm25/hybrid search over the workspace filesystem so the agent can search the repo", "should_trigger": false},
+  {"query": "measure faithfulness and hallucination on the bot's answers as part of CI", "should_trigger": false},
+  {"query": "the approval workflow needs a suspend/resume step for human review before publishing", "should_trigger": false},
+  {"query": "give the sales agent a custom tool that hits our CRM api", "should_trigger": false},
+  {"query": "explain how Next.js chunk loading and code splitting works in general", "should_trigger": false}
+]

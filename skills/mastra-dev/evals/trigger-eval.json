@@ -1,0 +1,19 @@
+[
+  {"query": "scaffold a new mastra agent in apps/mastra that reviews merge requests, and wire it into the registry", "should_trigger": true},
+  {"query": "spin up mastra studio so I can poke at the weather agent locally", "should_trigger": true},
+  {"query": "the mastra dev server on :3000 wont start after the last merge, can you debug it", "should_trigger": true},
+  {"query": "/mastra-dev create-workflow for the invoice processing pipeline", "should_trigger": true},
+  {"query": "generate boilerplate for a new tool and agent in apps/mastra/src/mastra — follow the toolkit conventions we already use", "should_trigger": true},
+  {"query": "run an analysis of our mastra app and tell me which agents are missing tools or arent registered", "should_trigger": true},
+  {"query": "point the mastra toolkit at apps/agent-service instead of apps/mastra — update .mastra-dev-config.json", "should_trigger": true},
+  {"query": "bootstrap a fresh mastra project skeleton with one agent, one workflow and a tool stubbed out", "should_trigger": true},
+  {"query": "restart the mastra server and confirm studio is reachable, something died after the pgboss change", "should_trigger": true},
+  {"query": "how do I configure semanticRecall and lastMessages on the mastra Memory class for the support agent", "should_trigger": false},
+  {"query": "add an answer relevancy scorer to our mastra agent and run evals in CI", "should_trigger": false},
+  {"query": "our mastra agent stream isnt sending textStream chunks to the next.js UI, fix the SSE wiring", "should_trigger": false},
+  {"query": "deploy the mastra app to cloudflare using the hono adapter", "should_trigger": false},
+  {"query": "the approval workflow needs suspend/resume with a human-in-the-loop step, whats the resumeSchema pattern", "should_trigger": false},
+  {"query": "chunk these markdown docs with MDocument and embed them into pgvector for the mastra agent", "should_trigger": false},
+  {"query": "this mastra feature is big — design the team composition and parallel task waves before anyone writes code", "should_trigger": false},
+  {"query": "give the mastra code agent a sandboxed workspace so it can run shell commands in E2B safely", "should_trigger": false}
+]

@@ -1,0 +1,20 @@
+[
+  {"query": "set up the memory bank for this project", "should_trigger": true},
+  {"query": "spin up a seperate workflow to /memory-bank-initialize & /document-hub-initialize", "should_trigger": true},
+  {"query": "just cloned this repo fresh, bootstrap the project documentation so future sessions have context", "should_trigger": true},
+  {"query": "initialize both brain systems for the scrum-master repo", "should_trigger": true},
+  {"query": "this project has no memory bank yet, create the six core files", "should_trigger": true},
+  {"query": "new repo, nothing documented yet — set up whatever you need to remember this project between sessions", "should_trigger": true},
+  {"query": "create a memory-bank/ folder with projectbrief, activeContext and the rest", "should_trigger": true},
+  {"query": "we're starting the low-code project from scratch, get the memory bank going before we write any code", "should_trigger": true},
+  {"query": "can you bootstrap project docs here? theres no memory-bank or cline-docs at all", "should_trigger": true},
+  {"query": "where did I leave off? catch me up on the project status", "should_trigger": false},
+  {"query": "update the memory bank with everything we just shipped", "should_trigger": false},
+  {"query": "quick save my progress — mark the login task as done in the memory bank", "should_trigger": false},
+  {"query": "set up cline-docs with systemArchitecture, techStack and glossary files", "should_trigger": false},
+  {"query": "init the pm-db so we can track phases and runs for this feature", "should_trigger": false},
+  {"query": "run /init to generate a CLAUDE.md for this codebase", "should_trigger": false},
+  {"query": "summarize the memory bank and tell me if anything is stale", "should_trigger": false},
+  {"query": "the memory bank exists but systemPatterns is way outdated, refresh it", "should_trigger": false},
+  {"query": "remember for future sessions that I prefer npm over yarn", "should_trigger": false}
+]

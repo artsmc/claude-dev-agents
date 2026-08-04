@@ -1,0 +1,62 @@
+# Sensitive and private files
+history.jsonl
+settings.json
+settings.local.json
+mcp_servers.json
+.credentials.json
+.env
+*.env.local
+config.json
+policy-limits.json
+mcp-needs-auth-cache.json
+.last-update-result.json
+
+# Transient skill workspaces (evals, iterations, run logs) — not tracked content
+*-workspace/
+!skills/mastra-workspace/
+
+# Backup files (may contain secrets)
+backups/
+
+# System and cache directories
+cache/
+debug/
+file-history/
+job-queue/
+logs/
+plans/
+planning/
+paste-cache/
+session-env/
+shell-snapshots/
+statsig/
+stats-cache.json
+tasks/
+telemetry/
+todos/
+ide/
+projects/
+plugins/
+memory-bank/
+cline-docs/
+sessions/
+teams/
+.last-cleanup
+
+# Machine-local docs (may contain credentials / private network info)
+ssh-machines.md
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Keep only agents and commands folders
+# along with documentation

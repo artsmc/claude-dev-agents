@@ -1,0 +1,19 @@
+[
+  {"query": "update the docs to reflect the recent code changes", "should_trigger": true},
+  {"query": "sync documentation with code, cline-docs is way behind", "should_trigger": true},
+  {"query": "the docs are outdated, fix them up", "should_trigger": true},
+  {"query": "we just merged the auth refactor — bring the documentation hub in line with it", "should_trigger": true},
+  {"query": "docs have drifted, go update systemArchitecture.md and the glossary to match the code", "should_trigger": true},
+  {"query": "refresh cline-docs after this sprints changes", "should_trigger": true},
+  {"query": "add the new payments module to the docs, its completely undocumented right now", "should_trigger": true},
+  {"query": "review git history since the last doc update and apply whatever documentation changes are needed", "should_trigger": true},
+  {"query": "techStack.md still says express 4 but we're on 5 now, sort the docs out", "should_trigger": true},
+  {"query": "are the docs up to date? just check, dont change anything", "should_trigger": false},
+  {"query": "update the memory bank with what we got done today", "should_trigger": false},
+  {"query": "show me the docs, quick summary of the project", "should_trigger": false},
+  {"query": "bootstrap the documentation hub for this new project", "should_trigger": false},
+  {"query": "quick save my progress and mark this task as done", "should_trigger": false},
+  {"query": "update the ticket plan to match the new frame in docs/sprint47/tickets/_plan", "should_trigger": false},
+  {"query": "write a README for the new CLI tool", "should_trigger": false},
+  {"query": "fold the review feedback into the FRD in job-queue/feature-auth/docs before we build", "should_trigger": false}
+]
