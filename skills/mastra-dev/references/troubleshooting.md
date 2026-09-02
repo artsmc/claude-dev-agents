@@ -159,16 +159,16 @@ echo $DATABASE_URL
 
 **Symptoms:**
 ```
-bash: /home/artsmc/.claude/skills/mastra-dev/skill.sh: Permission denied
+bash: ~/.claude/skills/mastra-dev/skill.sh: Permission denied
 ```
 
 **Solutions:**
 ```bash
 # Make skill executable
-chmod +x /home/artsmc/.claude/skills/mastra-dev/skill.sh
+chmod +x ~/.claude/skills/mastra-dev/skill.sh
 
 # Or run with bash explicitly
-bash /home/artsmc/.claude/skills/mastra-dev/skill.sh server status
+bash ~/.claude/skills/mastra-dev/skill.sh server status
 ```
 
 ### Issue 9: "Python not found"

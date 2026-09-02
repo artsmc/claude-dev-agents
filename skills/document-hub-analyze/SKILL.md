@@ -7,7 +7,7 @@ description: Deep analysis of codebase vs documentation alignment (cline-docs/).
 
 Analyze documentation quality and detect drift from the actual codebase. This is a read-only diagnostic: report problems and recommendations, make no changes. Suggest `/document-hub update` if drift is detected.
 
-**Helper Scripts** — canonical copies live in `/home/artsmc/.claude/skills/document-hub-initialize/scripts/` (see its `README.md` for full docs):
+**Helper Scripts** — canonical copies live in `~/.claude/skills/document-hub-initialize/scripts/` (see its `README.md` for full docs):
 - `detect_drift.py <project>` - module + technology drift (JSON: drift scores + specific gaps)
 - `extract_glossary.py <project>` - ranked undocumented domain terms with contexts
 - `validate_hub.py <project>` - structure validation (JSON: structural issues)
@@ -19,7 +19,7 @@ Run all six phases, then present findings without making changes.
 ### Phase 1: Validation Check
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
 ```
 
 If validation fails: report structural errors, recommend fixing before analyzing content, and exit early if the hub doesn't exist.
@@ -27,7 +27,7 @@ If validation fails: report structural errors, recommend fixing before analyzing
 ### Phase 2: Module Drift
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/detect_drift.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/detect_drift.py /path/to/project
 ```
 
 Returns:
@@ -63,7 +63,7 @@ Check `package.json`/`requirements.txt` vs techStack.md; identify when tech was 
 ### Phase 4: Glossary Gaps
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/extract_glossary.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/extract_glossary.py /path/to/project
 ```
 
 Returns ranked terms from the codebase. Read the existing `cline-docs/glossary.md`, identify terms in code but not in the glossary, rank by the script's importance score, and recommend the top 10-20 additions.

@@ -4,6 +4,7 @@ description: >-
   Audits and fixes web accessibility — WCAG 2.1 AA/AAA compliance, screen-reader and keyboard support, ARIA, color contrast, and focus management.
   Use whenever a React component or page needs an a11y review or remediation, before merging user-facing UI, when a Section 508 / WCAG requirement is in play, or whenever the user mentions accessibility, a11y, screen readers, or keyboard navigation — even if they don't ask for it by name.
 model: claude-sonnet-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 color: green
 ---

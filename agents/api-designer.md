@@ -7,6 +7,7 @@ description: >-
   FRD/FRS specs are ready for API contract definition, or when existing APIs need
   architectural review.
 model: claude-sonnet-5
+effort: high
 color: orange
 tools: [Read, Grep, Glob]
 ---

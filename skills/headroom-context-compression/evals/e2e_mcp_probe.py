@@ -36,7 +36,7 @@ def make_log(path: Path) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
-HEADROOM_BIN = "/home/artsmc/.local/bin/headroom"
+HEADROOM_BIN = os.environ.get("HEADROOM_BIN", "headroom")  # resolved via PATH
 
 
 def write_mcp_config(tmp: Path) -> Path:

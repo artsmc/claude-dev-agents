@@ -47,7 +47,7 @@ PM-DB connects to other skills in the workflow:
 ```
 
 **Key paths:**
-- Spec-plan output: `/home/artsmc/applications/acme/job-queue/feature-*/docs/`
+- Spec-plan output: `<project-root>/job-queue/feature-*/docs/`
 - PM-DB database: `~/.claude/projects.db`
 - Python API: `~/.claude/lib/project_database.py`
 
@@ -95,7 +95,7 @@ Advanced: `agent_context_cache`, `agent_invocations`, `agent_file_reads`, `check
 
 **"No projects found"** → Run import: `python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm`
 
-**"Import found nothing"** → Check the job-queue path. Default is `~/.claude/job-queue/`. For the monorepo, add `--job-queue-dir /home/artsmc/applications/acme/job-queue`
+**"Import found nothing"** → Check the job-queue path. Default is `~/.claude/job-queue/`. For the monorepo, add `--job-queue-dir <project-root>/job-queue`
 
 **"Which import script?"** → `import_specs.py` for spec files, `import_phases.py` for structured phases
 

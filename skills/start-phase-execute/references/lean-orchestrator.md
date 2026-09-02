@@ -16,12 +16,24 @@ The lesson from the mining is NOT "avoid fan-out." It is "fan out with a lean pa
 - Fan-out sessions cost **3.4× per turn at identical effort** (xhigh fan-out 2.92M vs
   flat 0.86M proxy/turn) — driven by loop length (96.7–195 calls/turn vs 19–36 flat)
   and context carriage, not by the children.
-- Cache-read per call grew 180k→251k tokens (+40%); 95.5% of all 4.75B tokens were
-  cache reads. Every token of accumulated parent state is re-billed on every call.
+- 96.1% of all tokens are cache reads — but only **60.2% of cost**, because a
+  cache read is priced at 0.1× base input. Cache *writes* are 3.7% of tokens and
+  **32.4% of cost** at 12.4× a read's unit price. Every token of accumulated
+  parent state is re-billed on every call.
 
 Cost/turn = (calls/turn) × (context/call). Team mode necessarily raises calls/turn;
 this protocol attacks the other factor so the product stays sane.
-Source: `~/.claude/job-queue/feature-skill-efficiency/findings/effort-analysis.md` and `findings/FINAL-REPORT.md`.
+
+> **Correction, 2026-09-02 (measured).** Earlier revisions of this section cited
+> "cache-read per call grew 180k→251k (+40%)" and "95.5% of all 4.75B tokens" from
+> `~/.claude/job-queue/feature-skill-efficiency/findings/`. **That directory does
+> not exist**, and the growth figure was most likely an artifact: Claude Code
+> writes one JSONL row per content block, all sharing a single `usage` object, so
+> aggregating rows double-counts by **2.02×**. Re-derived from 24,800 calls
+> deduped on `requestId` (`<local-cost-analysis-workspace>/`):
+> main-loop context averages **321,175/call**, and the main loop is **84.6% of
+> cost** against subagents' 15.4% — which does confirm the original
+> "lean parent, cheap workers" conclusion.
 
 ---
 
@@ -100,8 +112,23 @@ worker essay costs its size × the parent's remaining call count.
 ## Rule 4 — Parent hygiene
 
 - **Accumulated-state budget: ~30k tokens.** The parent's variable context (task table,
-  wave status, compact returns) stays under ~30k; the fixed ~250k/call (system, skills,
-  MCP schemas) is already the floor you can't avoid — don't stack conversation fat on top.
+  wave status, compact returns) stays under ~30k — don't stack conversation fat on top
+  of the fixed per-call floor.
+  > **Correction, 2026-09-02 (measured).** This rule previously claimed "the fixed
+  > ~250k/call (system, skills, MCP schemas) is already the floor you can't avoid."
+  > The measured floor is **47,392 tokens/call** — false by 5.3×, and a 250k floor
+  > is structurally impossible inside a 200k window. 74% of the real floor is base
+  > system prompt plus built-in tool schemas (Anthropic-controlled); skills and the
+  > agent roster are ~37%, the only user-reducible part. Separately, MCP tool
+  > *deferral* is already saving **51,922 tokens/call** — never raise
+  > `ENABLE_TOOL_SEARCH` or route MCP-heavy subagents to a model that disables it.
+  >
+  > The 30k budget itself is the right instinct but is **violated on 90.0% of
+  > main-loop calls, by a mean factor of 9.1×** (mean accumulated state: 274,046).
+  > Discipline alone has demonstrably failed to hold it, so treat the real control
+  > as **session lifespan**: sessions living 2–7 days pay **3.4×** per unit of work
+  > delivered versus sessions under an hour, and that holds after controlling for
+  > call count (partial r = +0.341). End the session; don't just resolve to be tidy.
 - **Parallel dispatch in one turn:** all Task spawns for a wave in a single message.
   N sequential spawn turns ≈ N× the parent-loop overhead for zero extra parallelism.
 - **Never re-read worker artifacts you don't need.** Trust STATUS/VERIFIED + pm-db.

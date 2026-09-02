@@ -214,6 +214,28 @@ _DEPENDS_RE = re.compile(r"^(?:depends\s+on|blocked\s+by)\s*:\s*(.+)$", re.IGNOR
 _TASK_WORD_RE = re.compile(r"^tasks?\s+", re.IGNORECASE)
 _NONE_VALUES = {"none", "n/a", "na", "nothing", "-", ""}
 
+# --- Rule 1 routing flags (added 2026-09-02) -------------------------------
+# phase-execute-graph.js's routeFor() branches on these five, but nothing ever
+# emitted them, so every real node fell through to the sonnet/medium default and
+# the benchmarked haiku down-route was unreachable code. They are deliberately
+# NOT inferred here: the consuming comment in phase-execute-graph.js states they
+# "must be asserted, never guessed", because a wrong guess silently routes
+# security work to a cheap tier. So they are parsed as explicit planner
+# assertions and simply passed through; absent means false/None, which reproduces
+# the previous behaviour exactly.
+_SPEC_COMPLETE_RE = re.compile(r"^spec[_ ]complete\s*:\s*(.+)$", re.IGNORECASE)
+_GATE_COMMAND_RE = re.compile(r"^gate[_ ](?:command|cmd)\s*:\s*(.+)$", re.IGNORECASE)
+_AMBIGUOUS_RE = re.compile(r"^ambiguous\s*:\s*(.+)$", re.IGNORECASE)
+_CROSS_CUTTING_RE = re.compile(r"^cross[_ ]cutting\s*:\s*(.+)$", re.IGNORECASE)
+_SECURITY_RE = re.compile(r"^security[_ ]sensitive\s*:\s*(.+)$", re.IGNORECASE)
+_READ_ONLY_RE = re.compile(r"^read[_ ]only\s*:\s*(.+)$", re.IGNORECASE)
+_TRUE_VALUES = {"true", "yes", "y", "1"}
+
+
+def _parse_bool(raw: str) -> bool:
+    """Parse an asserted boolean flag. Anything not affirmative is False."""
+    return raw.strip().strip("`").lower() in _TRUE_VALUES
+
 
 def _parse_estimated_time(raw: str):
     """Extract a leading numeric value (minutes) from a value like '20 minutes'."""
@@ -275,6 +297,15 @@ def parse_markdown_tasks(text: str) -> List[Dict[str, Any]]:
                 "depends_on": [],
                 "agent_type": None,
                 "estimated_time": None,
+                # Rule 1 routing flags: default to the pre-2026-09-02 behaviour
+                # (all false/None -> sonnet/medium) so an un-annotated task list
+                # routes exactly as before. Only explicit assertions change it.
+                "spec_complete": False,
+                "gate_command": None,
+                "ambiguous": False,
+                "cross_cutting": False,
+                "security_sensitive": False,
+                "read_only": False,
             }
             continue
 
@@ -299,6 +330,28 @@ def parse_markdown_tasks(text: str) -> List[Dict[str, Any]]:
         if m:
             current["depends_on"] = _parse_depends_value(m.group(1))
             continue
+
+        # Rule 1 routing flags — explicit planner assertions, never inferred.
+        m = _GATE_COMMAND_RE.match(line)
+        if m:
+            val = m.group(1).strip().strip("`")
+            current["gate_command"] = None if val.lower() in _NONE_VALUES else val
+            continue
+
+        for regex, field in (
+            (_SPEC_COMPLETE_RE, "spec_complete"),
+            (_AMBIGUOUS_RE, "ambiguous"),
+            (_CROSS_CUTTING_RE, "cross_cutting"),
+            (_SECURITY_RE, "security_sensitive"),
+            (_READ_ONLY_RE, "read_only"),
+        ):
+            m = regex.match(line)
+            if m:
+                current[field] = _parse_bool(m.group(1))
+                break
+        else:
+            continue
+        continue
 
     if current is not None:
         tasks.append(current)
@@ -340,6 +393,16 @@ def build_from_markdown(path: Path) -> Dict[str, Any]:
                 "difficulty": None,
                 "agent_type": t["agent_type"],
                 "estimated_time": t["estimated_time"],
+                # Rule 1 routing flags, passed through from explicit planner
+                # assertions in the task list. Without these, routeFor() in
+                # phase-execute-graph.js has no branch to take and every node
+                # falls through to sonnet/medium.
+                "spec_complete": t.get("spec_complete", False),
+                "gate_command": t.get("gate_command"),
+                "ambiguous": t.get("ambiguous", False),
+                "cross_cutting": t.get("cross_cutting", False),
+                "security_sensitive": t.get("security_sensitive", False),
+                "read_only": t.get("read_only", False),
             }
         )
         for dep in deps[tk]:

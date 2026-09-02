@@ -4,6 +4,7 @@ description: >-
   Implements Next.js (App Router) backend code — route handlers, server actions, the service layer, database/ORM access, and AI service integration — with a strict route → service → data three-tier separation.
   Use for backend work that lives inside the Next.js web app (apps/web). For the standalone Express API service (apps/api), use express-api-developer instead.
 model: claude-sonnet-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 color: yellow
 ---

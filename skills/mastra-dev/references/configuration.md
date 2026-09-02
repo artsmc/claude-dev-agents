@@ -43,7 +43,7 @@ The skill supports optional configuration via `.mastra-dev-config.json` in your 
 
 ## Integration with Mastra App
 
-This skill integrates seamlessly with the existing Mastra app at `/home/artsmc/applications/acme/apps/mastra`:
+This skill integrates seamlessly with the existing Mastra app at `<project-root>/apps/mastra`:
 
 ### Directory Structure
 

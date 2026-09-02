@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-REPO="/home/artsmc/.claude"
+REPO="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 MAX_AGE_HOURS=24
 
 # Parse tool name from stdin (PreToolUse passes JSON)

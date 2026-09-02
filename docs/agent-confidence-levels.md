@@ -303,7 +303,7 @@ The confidence level system is a **communication tool**, not a blocker. It enabl
 ---
 
 **Related Documentation:**
-- [refactoring-specialist.md](/home/artsmc/.claude/agents/refactoring-specialist.md) - See confidence levels in context
-- [debugger-specialist.md](/home/artsmc/.claude/agents/debugger-specialist.md) - Debugging-specific confidence guidance
-- [Memory Bank](/home/artsmc/.claude/memory-bank/) - Increase confidence by reading context
-- [Documentation Hub](/home/artsmc/.claude/cline-docs/) - Architecture and patterns
+- [refactoring-specialist.md](~/.claude/agents/refactoring-specialist.md) - See confidence levels in context
+- [debugger-specialist.md](~/.claude/agents/debugger-specialist.md) - Debugging-specific confidence guidance
+- [Memory Bank](~/.claude/memory-bank/) - Increase confidence by reading context
+- [Documentation Hub](~/.claude/cline-docs/) - Architecture and patterns

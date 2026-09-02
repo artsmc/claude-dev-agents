@@ -86,5 +86,5 @@ This skill is the CLI/scaffolding hub. For Mastra concepts, APIs, and hand-writt
 
 For issues, questions, or contributions:
 - **GitHub Issues:** https://github.com/your-org/acme/issues
-- **Documentation:** /home/artsmc/applications/acme/job-queue/example-product/
+- **Documentation:** <project-root>/job-queue/example-product/
 - **Mastra Docs:** https://mastra.ai/docs

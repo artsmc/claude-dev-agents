@@ -35,7 +35,7 @@ Full quick-mode procedure, output format, and performance notes: `references/qui
 
 ### 1.5. Health Check (Staleness Detection)
 ```bash
-find /home/artsmc/.claude/memory-bank -name "*.md" -mtime +7 -printf "STALE: %f (last modified %TD)\n"
+find ~/.claude/memory-bank -name "*.md" -mtime +7 -printf "STALE: %f (last modified %TD)\n"
 ```
 Flag any files older than 7 days for priority attention. Every file must have a `Last Updated: YYYY-MM-DD` line after its title.
 

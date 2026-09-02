@@ -1092,17 +1092,17 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 
 **Run quality gate manually:**
 ```bash
-python /home/artsmc/.claude/skills/start-phase/scripts/quality_gate.py /path/to/project
+python ~/.claude/skills/start-phase/scripts/quality_gate.py /path/to/project
 ```
 
 **Run with tests:**
 ```bash
-python /home/artsmc/.claude/skills/start-phase/scripts/quality_gate.py /path/to/project --test
+python ~/.claude/skills/start-phase/scripts/quality_gate.py /path/to/project --test
 ```
 
 **Validate task completion:**
 ```bash
-python /home/artsmc/.claude/skills/start-phase/scripts/task_validator.py /path/to/project task-name
+python ~/.claude/skills/start-phase/scripts/task_validator.py /path/to/project task-name
 ```
 
 ---

@@ -4,6 +4,7 @@ description: >-
   Handles application logic and data management for the frontend, including state management (Zustand), data fetching (TanStack Query), routing, and business logic.
   Use for tasks that are not directly about visual presentation but about making the interface functional and efficient.
 model: claude-sonnet-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 color: blue
 ---

@@ -15,7 +15,7 @@ python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm
 
 # 3. Also import from monorepo job-queue (if applicable)
 python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm \
-  --job-queue-dir /home/artsmc/applications/acme/job-queue
+  --job-queue-dir <project-root>/job-queue
 
 # 4. View what was imported
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py
@@ -34,13 +34,13 @@ If the database doesn't exist, tell the user to run init first.
 
 ### "I just ran /spec-plan, now track the tasks" → Import from Spec-Plan
 
-Spec-plan outputs land in `/home/artsmc/applications/acme/job-queue/feature-*/docs/`.
+Spec-plan outputs land in `<project-root>/job-queue/feature-*/docs/`.
 PM-DB imports from that same location:
 
 ```bash
 # Import all specs from the monorepo job-queue
 python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm \
-  --job-queue-dir /home/artsmc/applications/acme/job-queue
+  --job-queue-dir <project-root>/job-queue
 ```
 
 If the spec-plan output is in a non-standard location (e.g., a workspace dir),
@@ -56,7 +56,7 @@ with ProjectDatabase() as db:
     project = db.get_project_by_name("acme")
     if not project:
         project_id = db.create_project("acme", "Acme platform",
-                                        "/home/artsmc/applications/acme")
+                                        "<project-root>")
     else:
         project_id = project['id']
 

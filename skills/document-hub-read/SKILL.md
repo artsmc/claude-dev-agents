@@ -8,7 +8,7 @@ description: Read and summarize the current state of the documentation hub (clin
 View and summarize the current documentation hub state.
 
 **Helper Scripts Available** (canonical copies live in document-hub-initialize):
-- `/home/artsmc/.claude/skills/document-hub-initialize/scripts/validate_hub.py` - Validates documentation structure
+- `~/.claude/skills/document-hub-initialize/scripts/validate_hub.py` - Validates documentation structure
 
 **Use this skill to** quickly understand a project's documentation without reading all files individually.
 
@@ -42,7 +42,7 @@ User wants to understand docs → Does hub exist?
 Always validate first to catch structural issues:
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
 ```
 
 If validation returns warnings or errors, include them in the summary.
@@ -140,8 +140,8 @@ After reading:
 
 **validate_hub.py** - Check documentation structure
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
 # Returns: {"valid": bool, "errors": [], "warnings": []}
 ```
 
-See `/home/artsmc/.claude/skills/document-hub-initialize/scripts/README.md` for complete documentation.
+See `~/.claude/skills/document-hub-initialize/scripts/README.md` for complete documentation.

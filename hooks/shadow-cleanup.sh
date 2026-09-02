@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Delete all shadow/* branches older than 24 hours
 # Uses epoch embedded in branch name (shadow/<epoch>_<timestamp>)
-cd /home/artsmc/.claude
+cd "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 NOW=$(date +%s)
 git for-each-ref --format='%(refname:short)' 'refs/heads/shadow/*' \
   | while read -r branch; do

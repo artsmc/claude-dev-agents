@@ -4,6 +4,7 @@ description: >-
   Writes unit, integration, and E2E tests for Next.js — React components, Server Actions, and API routes — driven by Gherkin .feature files when they exist, and aiming for high coverage on the code under test.
   Use when a change needs tests written or updated, or when verifying behavior against acceptance criteria.
 model: claude-sonnet-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 color: green
 ---

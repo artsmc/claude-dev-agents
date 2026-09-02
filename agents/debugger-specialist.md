@@ -2,6 +2,7 @@
 name: debugger-specialist
 description: Complex issue diagnosis, root cause analysis, and production incident investigation
 model: claude-opus-5
+effort: high
 color: red
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 ---

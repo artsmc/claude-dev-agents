@@ -6,6 +6,7 @@ description: >-
   Invoke when a new feature needs formal specification, complex work needs breaking down
   into tasks, or you need to verify alignment with existing codebase patterns.
 model: claude-sonnet-5
+effort: high
 color: cyan
 tools: [Read, Grep, Glob, Write]
 ---

@@ -488,7 +488,7 @@ The three hooks registered in `settings.json`:
 - **Notification** → `paplay sounds/loop.wav` — audible notification for agent activity
 - **PreToolUse** → `shadow-snapshot.sh` — shadow-git checkpoint before Write/Edit tools
 
-> ⚠️ `shadow-snapshot.sh` and `shadow-cleanup.sh` hardcode `/home/artsmc/.claude` — re-point the `REPO`/`cd` path to this machine before relying on rollback. `health-check.sh` treats `sounds/done.wav` as a foundation check.
+> ⚠️ `shadow-snapshot.sh` and `shadow-cleanup.sh` hardcode `~/.claude` — re-point the `REPO`/`cd` path to this machine before relying on rollback. `health-check.sh` treats `sounds/done.wav` as a foundation check.
 
 ### Reasoning-Skills Description Cue
 
@@ -1015,7 +1015,7 @@ After completing features:
 - Phase summary written by `phase-complete.md` at phase closeout
 
 **Q: How is my work recovered if an edit goes wrong?**
-- `shadow-snapshot.sh` is a PreToolUse hook (registered in `settings.json`) that branches `shadow/<epoch>_<ts>` before Write/Edit. ⚠️ It hardcodes `/home/artsmc/.claude` — re-point it before relying on rollback.
+- `shadow-snapshot.sh` is a PreToolUse hook (registered in `settings.json`) that branches `shadow/<epoch>_<ts>` before Write/Edit. ⚠️ It hardcodes `~/.claude` — re-point it before relying on rollback.
 - The Memory Bank + Document Hub session-start hooks restore project context automatically each session.
 
 ---
@@ -1066,7 +1066,7 @@ Each system ships its own documentation:
 ### Foundation Hygiene
 - ✅ **Run `health-check.sh`** before trusting the foundation
 - ✅ **Back up before risky migrations:** `python scripts/backup_db.py`
-- ✅ **Re-point shadow hooks** off the stale `/home/artsmc/` path before relying on rollback
+- ✅ **Re-point shadow hooks** off the stale `~/` path before relying on rollback
 
 ---
 
@@ -1322,7 +1322,7 @@ The **start-phase** system is the most comprehensive and production-ready system
 - Fix the specific failing assertion it prints
 
 **Q: Shadow-git rollback isn't working**
-- `shadow-snapshot.sh` hardcodes `/home/artsmc/.claude` — re-point the `REPO`/`cd` path to this machine before relying on it
+- `shadow-snapshot.sh` hardcodes `~/.claude` — re-point the `REPO`/`cd` path to this machine before relying on it
 - It is registered in `settings.json` as a PreToolUse hook on this machine
 
 **Q: I used `/feature-continue` or `/memory-bank-sync` and they're not found**

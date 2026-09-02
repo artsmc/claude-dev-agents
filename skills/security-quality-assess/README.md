@@ -54,7 +54,7 @@ The Security Quality Assessment Skill is a comprehensive static analysis tool th
 
 No installation required! The skill uses only Python 3.8+ standard library.
 
-**Location**: `/home/artsmc/.claude/skills/security-quality-assess`
+**Location**: `~/.claude/skills/security-quality-assess`
 
 **Requirements**:
 - Python 3.8 or higher
@@ -62,7 +62,7 @@ No installation required! The skill uses only Python 3.8+ standard library.
 
 **Verify Installation**:
 ```bash
-cd /home/artsmc/.claude/skills/security-quality-assess
+cd ~/.claude/skills/security-quality-assess
 python3 scripts/assess.py --version
 ```
 
@@ -74,10 +74,10 @@ python3 scripts/assess.py --version
 
 ```bash
 # Scan current directory
-python3 /home/artsmc/.claude/skills/security-quality-assess/scripts/assess.py .
+python3 ~/.claude/skills/security-quality-assess/scripts/assess.py .
 
 # Scan specific project
-python3 /home/artsmc/.claude/skills/security-quality-assess/scripts/assess.py /path/to/project
+python3 ~/.claude/skills/security-quality-assess/scripts/assess.py /path/to/project
 
 # Use from Claude CLI
 /security-assess /path/to/project
@@ -164,7 +164,7 @@ python3 scripts/assess.py . --config ../shared-suppressions.json
 
 ```
 2026-02-08 11:18:12 [INFO] Security Quality Assessment v1.0.0
-2026-02-08 11:18:12 [INFO] Project: /home/artsmc/my-project
+2026-02-08 11:18:12 [INFO] Project: ~/my-project
 2026-02-08 11:18:12 [INFO] ------------------------------------------------------------
 2026-02-08 11:18:12 [INFO] Phase 1: File Discovery
 2026-02-08 11:18:12 [INFO] Discovered 42 source file(s) and 1 lockfile(s) in 0.003s
@@ -903,7 +903,7 @@ user.password = raw_password  # Should be hashed
 
 ### Design Documents
 
-- **Design Specification**: `/home/artsmc/.claude/docs/designs/2026-02-08-security-quality-assessment-design.md`
+- **Design Specification**: `~/.claude/docs/designs/2026-02-08-security-quality-assessment-design.md`
 - FRD/FRS lived in the (since-cleaned) `job-queue/feature-security-quality-assess/` working directory; the design spec above is the surviving record
 
 ### Standards

@@ -271,7 +271,7 @@ Your assigned task: [task description]
 [Specific code patterns they'll need]
 
 ## Files to Work With
-- [List specific file paths in /home/artsmc/applications/acme/apps/mastra/]
+- [List specific file paths in <project-root>/apps/mastra/]
 
 ## Acceptance Criteria
 - [ ] [Specific, testable criteria]
@@ -345,10 +345,10 @@ When this skill is invoked:
 - PREFER parallel execution groups over sequential when possible
 - ALWAYS include a QA/testing task
 - ALWAYS reference the Acme monorepo paths:
-  - Mastra app: `/home/artsmc/applications/acme/apps/mastra`
-  - API app: `/home/artsmc/applications/acme/apps/api`
-  - Web app: `/home/artsmc/applications/acme/apps/web`
-  - Microsandbox: `/home/artsmc/applications/acme/apps/microsandbox`
+  - Mastra app: `<project-root>/apps/mastra`
+  - API app: `<project-root>/apps/api`
+  - Web app: `<project-root>/apps/web`
+  - Microsandbox: `<project-root>/apps/microsandbox`
 
 ### Available Skills for Reference
 | Skill | Invoke | Domain |

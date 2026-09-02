@@ -11,7 +11,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
 
 ### 1. New Hook Files Created (5 files)
 
-#### `/home/artsmc/.claude/hooks/pm-db/on-phase-run-start.py`
+#### `~/.claude/hooks/pm-db/on-phase-run-start.py`
 - **Purpose**: Initialize phase run tracking
 - **Replaces**: `on-job-start.py`
 - **Input**: `{phase_name, project_name, assigned_agent}`
@@ -23,7 +23,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
   - Creates phase_run record
   - Starts phase_run
 
-#### `/home/artsmc/.claude/hooks/pm-db/on-task-run-start.py`
+#### `~/.claude/hooks/pm-db/on-task-run-start.py`
 - **Purpose**: Start task run tracking
 - **Replaces**: `on-task-start.py`
 - **Input**: `{phase_run_id, task_key, assigned_agent}`
@@ -34,7 +34,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
   - Creates task_run record
   - Starts task_run
 
-#### `/home/artsmc/.claude/hooks/pm-db/on-task-run-complete.py`
+#### `~/.claude/hooks/pm-db/on-task-run-complete.py`
 - **Purpose**: Complete task run
 - **Replaces**: `on-task-complete.py`
 - **Input**: `{task_run_id, exit_code}`
@@ -43,7 +43,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
   - Marks task_run as completed
   - Sets exit_code
 
-#### `/home/artsmc/.claude/hooks/pm-db/on-quality-gate.py`
+#### `~/.claude/hooks/pm-db/on-quality-gate.py`
 - **Purpose**: Record quality gate results
 - **New**: No predecessor
 - **Input**: `{phase_run_id, gate_type, status, result_summary, checked_by}`
@@ -52,7 +52,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
   - Creates quality_gates record
   - Links to phase_run
 
-#### `/home/artsmc/.claude/hooks/pm-db/on-phase-run-complete.py`
+#### `~/.claude/hooks/pm-db/on-phase-run-complete.py`
 - **Purpose**: Complete phase run and calculate metrics
 - **Replaces**: `on-job-complete.py` (which didn't exist!)
 - **Input**: `{phase_run_id, exit_code, summary}`
@@ -64,7 +64,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
 
 ### 2. Updated Hook Files (1 file)
 
-#### `/home/artsmc/.claude/hooks/pm-db/on-code-review.py`
+#### `~/.claude/hooks/pm-db/on-code-review.py`
 - **Changed**: Signature from `(job_id, task_id, ...)` to `(phase_run_id, ...)`
 - **Input**: `{phase_run_id, reviewer, summary, verdict}`
 - **Output**: `{review_id, status}`
@@ -72,7 +72,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
 
 ### 3. Library Updates (1 file)
 
-#### `/home/artsmc/.claude/lib/project_database.py`
+#### `~/.claude/lib/project_database.py`
 - **Added**: `add_code_review()` method
 - **Added**: `get_code_reviews()` method
 - **Signature**: `add_code_review(phase_run_id, reviewer, summary, verdict, issues_found=None, files_reviewed=None) -> int`
@@ -80,7 +80,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
 
 ### 4. Skill Updates (1 file)
 
-#### `/home/artsmc/.claude/skills/start-phase-execute/SKILL.md`
+#### `~/.claude/skills/start-phase-execute/SKILL.md`
 
 **Updated Sections:**
 
@@ -130,7 +130,7 @@ Successfully migrated the `start-phase-execute` skill from PM-DB v1 (jobs/tasks)
 
 ### 5. Test Files Created (1 file)
 
-#### `/home/artsmc/.claude/hooks/pm-db/test_v2_hooks.sh`
+#### `~/.claude/hooks/pm-db/test_v2_hooks.sh`
 - **Purpose**: Smoke test for all v2 hooks
 - **Tests**: Basic execution of all 6 hooks
 - **Note**: Tests with invalid data to verify error handling

@@ -7,7 +7,7 @@ description: Comprehensive review and update of the documentation hub (cline-doc
 
 Intelligently update documentation based on code changes and drift detection.
 
-**Helper Scripts** — canonical copies live in `/home/artsmc/.claude/skills/document-hub-initialize/scripts/` (see its `README.md` or `--help` for usage and output format):
+**Helper Scripts** — canonical copies live in `~/.claude/skills/document-hub-initialize/scripts/` (see its `README.md` or `--help` for usage and output format):
 - `analyze_changes.py` - Analyzes git history since last doc update
 - `detect_drift.py` - Finds undocumented modules and technologies
 - `validate_hub.py` - Validates documentation structure
@@ -34,7 +34,7 @@ User requests update → Is this a git repository?
 **Step 1: Validate Current State**
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/validate_hub.py /path/to/project
 ```
 
 If validation fails, fix structural errors, broken cross-references, and invalid Mermaid diagrams before content updates.
@@ -44,7 +44,7 @@ If validation fails, fix structural errors, broken cross-references, and invalid
 Use git history to scope the update (returns JSON categorizing changes; auto-detects since last doc update, or pass a commit/date as second arg):
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/analyze_changes.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/analyze_changes.py /path/to/project
 ```
 
 **Step 3: Detect Drift**
@@ -52,7 +52,7 @@ python /home/artsmc/.claude/skills/document-hub-initialize/scripts/analyze_chang
 Even with no recent changes, check for drift — undocumented modules, missing technologies, documented-but-removed code:
 
 ```bash
-python /home/artsmc/.claude/skills/document-hub-initialize/scripts/detect_drift.py /path/to/project
+python ~/.claude/skills/document-hub-initialize/scripts/detect_drift.py /path/to/project
 ```
 
 ### Phase 2: Propose Updates

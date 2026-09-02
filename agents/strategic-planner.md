@@ -4,6 +4,7 @@ description: >-
   Produces a written architectural plan — phased breakdown, schema and API designs, risk and security analysis — for a complex feature BEFORE any code is written. Read-only: it delivers a plan document to review and approve, it does not spawn agents or write code.
   Use when you need a design/strategy artifact for a major feature or before modifying architecture. To coordinate multiple agents actually executing the work, use team-lead; to formalize specs as FRD/FRS/Gherkin, use spec-writer.
 model: claude-opus-5
+effort: high
 tools: [Read, Grep, Glob]
 ---
 

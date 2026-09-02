@@ -22,7 +22,7 @@ SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPTS_DIR="${SKILL_DIR}/scripts"
 
 # Monorepo root
-MONOREPO_ROOT="/home/artsmc/applications/acme"
+MONOREPO_ROOT="${MONOREPO_ROOT:-$PWD}"
 MASTRA_APP="${MONOREPO_ROOT}/apps/mastra"
 
 ################################################################################

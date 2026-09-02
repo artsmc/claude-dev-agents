@@ -36,13 +36,13 @@
 
 Files with the most duplicate code:
 
-1. `/home/artsmc/.claude/skills/code-duplication/scripts/suggestion_engine.py` - 302/564 LOC (53.5%, 2 blocks)
-2. `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py` - 106/549 LOC (19.3%, 8 blocks)
-3. `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py` - 40/351 LOC (11.4%, 8 blocks)
-4. `/home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py` - 15/277 LOC (5.4%, 5 blocks)
-5. `/home/artsmc/.claude/skills/code-duplication/scripts/models.py` - 10/323 LOC (3.1%, 2 blocks)
-6. `/home/artsmc/.claude/skills/code-duplication/scripts/file_discovery.py` - 4/307 LOC (1.3%, 1 blocks)
-7. `/home/artsmc/.claude/skills/code-duplication/scripts/exact_detector.py` - 1/227 LOC (0.4%, 1 blocks)
+1. `~/.claude/skills/code-duplication/scripts/suggestion_engine.py` - 302/564 LOC (53.5%, 2 blocks)
+2. `~/.claude/skills/code-duplication/scripts/cli.py` - 106/549 LOC (19.3%, 8 blocks)
+3. `~/.claude/skills/code-duplication/scripts/git_integration.py` - 40/351 LOC (11.4%, 8 blocks)
+4. `~/.claude/skills/code-duplication/scripts/pattern_detector.py` - 15/277 LOC (5.4%, 5 blocks)
+5. `~/.claude/skills/code-duplication/scripts/models.py` - 10/323 LOC (3.1%, 2 blocks)
+6. `~/.claude/skills/code-duplication/scripts/file_discovery.py` - 4/307 LOC (1.3%, 1 blocks)
+7. `~/.claude/skills/code-duplication/scripts/exact_detector.py` - 1/227 LOC (0.4%, 1 blocks)
 
 ### 🗺️ Duplication Heatmap
 
@@ -51,20 +51,20 @@ Duplication Heatmap:
 ================================================================================
 Legend: ░=Low(1-10%) ▒=Med(10-25%) ▓=High(25-50%) █=Critical(50%+)
 
-█ /home/artsmc/.claude/skills/code-duplication/scripts/suggestion_engine.py   53.5% (302/564 LOC)
-▒ /home/artsmc/.claude/skills/code-duplication/scripts/cli.py   19.3% (106/549 LOC)
-▒ /home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py   11.4% (40/351 LOC)
-░ /home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py    5.4% (15/277 LOC)
-░ /home/artsmc/.claude/skills/code-duplication/scripts/models.py    3.1% (10/323 LOC)
-░ /home/artsmc/.claude/skills/code-duplication/scripts/file_discovery.py    1.3% (4/307 LOC)
-░ /home/artsmc/.claude/skills/code-duplication/scripts/exact_detector.py    0.4% (1/227 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/utils.py    0.0% (0/288 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/config_loader.py    0.0% (0/215 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/heatmap_renderer.py    0.0% (0/155 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/gitignore_parser.py    0.0% (0/235 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/report_generator.py    0.0% (0/422 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/structural_detector.py    0.0% (0/292 LOC)
-  /home/artsmc/.claude/skills/code-duplication/scripts/metrics_calculator.py    0.0% (0/209 LOC)
+█ ~/.claude/skills/code-duplication/scripts/suggestion_engine.py   53.5% (302/564 LOC)
+▒ ~/.claude/skills/code-duplication/scripts/cli.py   19.3% (106/549 LOC)
+▒ ~/.claude/skills/code-duplication/scripts/git_integration.py   11.4% (40/351 LOC)
+░ ~/.claude/skills/code-duplication/scripts/pattern_detector.py    5.4% (15/277 LOC)
+░ ~/.claude/skills/code-duplication/scripts/models.py    3.1% (10/323 LOC)
+░ ~/.claude/skills/code-duplication/scripts/file_discovery.py    1.3% (4/307 LOC)
+░ ~/.claude/skills/code-duplication/scripts/exact_detector.py    0.4% (1/227 LOC)
+  ~/.claude/skills/code-duplication/scripts/utils.py    0.0% (0/288 LOC)
+  ~/.claude/skills/code-duplication/scripts/config_loader.py    0.0% (0/215 LOC)
+  ~/.claude/skills/code-duplication/scripts/heatmap_renderer.py    0.0% (0/155 LOC)
+  ~/.claude/skills/code-duplication/scripts/gitignore_parser.py    0.0% (0/235 LOC)
+  ~/.claude/skills/code-duplication/scripts/report_generator.py    0.0% (0/422 LOC)
+  ~/.claude/skills/code-duplication/scripts/structural_detector.py    0.0% (0/292 LOC)
+  ~/.claude/skills/code-duplication/scripts/metrics_calculator.py    0.0% (0/209 LOC)
 ```
 
 ## 📋 Duplicate Blocks
@@ -79,9 +79,9 @@ Found **8 duplicate blocks** across the codebase.
 **Hash:** `f0e49f514adf...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L174-178` (5 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L190-194` (5 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L206-210` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L174-178` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L190-194` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L206-210` (5 lines)
 
 **Code Sample:**
 ```python
@@ -102,9 +102,9 @@ Found **8 duplicate blocks** across the codebase.
 **Hash:** `72021d71a0b4...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L176-180` (5 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L192-196` (5 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L208-212` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L176-180` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L192-196` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L208-212` (5 lines)
 
 **Code Sample:**
 ```python
@@ -125,8 +125,8 @@ Found **8 duplicate blocks** across the codebase.
 **Hash:** `c1de95b9f15f...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py:L246-251` (6 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py:L357-362` (6 lines)
+- `~/.claude/skills/code-duplication/scripts/pattern_detector.py:L246-251` (6 lines)
+- `~/.claude/skills/code-duplication/scripts/pattern_detector.py:L357-362` (6 lines)
 
 **Code Sample:**
 ```python
@@ -147,8 +147,8 @@ Found **8 duplicate blocks** across the codebase.
 **Hash:** `85dbba35d3f6...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L255-259` (5 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/git_integration.py:L308-312` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L255-259` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/git_integration.py:L308-312` (5 lines)
 
 **Code Sample:**
 ```python
@@ -169,8 +169,8 @@ Found **8 duplicate blocks** across the codebase.
 **Hash:** `cdaacdcefa46...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/models.py:L170-174` (5 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/models.py:L265-269` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/models.py:L170-174` (5 lines)
+- `~/.claude/skills/code-duplication/scripts/models.py:L265-269` (5 lines)
 
 **Code Sample:**
 ```python
@@ -192,15 +192,15 @@ def FUNC_0(VAR_0) -> VAR_2:
 **Hash:** `try-catch-lo...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/suggestion_engine.py:L58-358` (301 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L303-314` (12 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L367-383` (17 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L471-483` (13 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L500-512` (13 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L529-541` (13 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L557-571` (15 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L580-594` (15 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/cli.py:L611-618` (8 lines)
+- `~/.claude/skills/code-duplication/scripts/suggestion_engine.py:L58-358` (301 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L303-314` (12 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L367-383` (17 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L471-483` (13 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L500-512` (13 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L529-541` (13 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L557-571` (15 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L580-594` (15 lines)
+- `~/.claude/skills/code-duplication/scripts/cli.py:L611-618` (8 lines)
 
 **Code Sample:**
 ```python
@@ -550,9 +550,9 @@ def _check_cross_cutting_concern(duplicate: DuplicateBlock) -> bool:
 **Hash:** `input-valida...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py:L179-179` (1 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py:L235-235` (1 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/pattern_detector.py:L349-349` (1 lines)
+- `~/.claude/skills/code-duplication/scripts/pattern_detector.py:L179-179` (1 lines)
+- `~/.claude/skills/code-duplication/scripts/pattern_detector.py:L235-235` (1 lines)
+- `~/.claude/skills/code-duplication/scripts/pattern_detector.py:L349-349` (1 lines)
 
 **Code Sample:**
 ```python
@@ -587,9 +587,9 @@ if not value: raise ValueError('Invalid')
 **Hash:** `list-compreh...`
 
 **Found in:**
-- `/home/artsmc/.claude/skills/code-duplication/scripts/suggestion_engine.py:L295-295` (1 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/exact_detector.py:L376-376` (1 lines)
-- `/home/artsmc/.claude/skills/code-duplication/scripts/file_discovery.py:L231-234` (4 lines)
+- `~/.claude/skills/code-duplication/scripts/suggestion_engine.py:L295-295` (1 lines)
+- `~/.claude/skills/code-duplication/scripts/exact_detector.py:L376-376` (1 lines)
+- `~/.claude/skills/code-duplication/scripts/file_discovery.py:L231-234` (4 lines)
 
 **Code Sample:**
 ```python

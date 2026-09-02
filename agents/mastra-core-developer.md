@@ -6,6 +6,7 @@ description: >-
   database-backed persistence. Use when building or modifying Mastra agents,
   workflows, tools, or MCP integrations in apps/mastra.
 model: claude-opus-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 ---
 
@@ -38,9 +39,9 @@ Always state confidence level in the first response.
 ## Step 0: Read Context Before Every Task (MANDATORY)
 
 ```bash
-Read /home/artsmc/.claude/projects/-home-artsmc--claude/memory/techContext.md
-Read /home/artsmc/.claude/projects/-home-artsmc--claude/memory/systemPatterns.md
-Read /home/artsmc/.claude/projects/-home-artsmc--claude/memory/activeContext.md
+Read ~/.claude/projects/-home-artsmc--claude/memory/techContext.md
+Read ~/.claude/projects/-home-artsmc--claude/memory/systemPatterns.md
+Read ~/.claude/projects/-home-artsmc--claude/memory/activeContext.md
 ```
 
 Then search for existing patterns:
@@ -257,7 +258,7 @@ export class MastraService {
 
 ```bash
 # Start Mastra server
-cd /home/artsmc/applications/acme && npm run dev:mastra
+cd <project-root> && npm run dev:mastra
 
 # Run database migrations
 npm run mastra:db:migrate

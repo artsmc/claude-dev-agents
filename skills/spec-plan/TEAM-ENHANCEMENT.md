@@ -178,7 +178,7 @@ After all tasks complete:
 
 ```typescript
 // Validate deliverables
-Bash("python /home/artsmc/.claude/skills/spec-plan/scripts/validate_spec.py {{feature_path}} --tier full");
+Bash("python ~/.claude/skills/spec-plan/scripts/validate_spec.py {{feature_path}} --tier full");
 
 // Shut down agents
 for (const name of ["frd-writer", "frs-tr-writer", "scenario-writer", "task-writer"]) {

@@ -4,6 +4,7 @@ description: >-
   Orchestrates a multi-agent team to EXECUTE complex, cross-app work — forms the team, splits work into parallel tasks, spawns and messages specialist agents, monitors progress, and handles shutdown and cleanup.
   Use when a feature spans multiple apps or domains and needs several specialists working in parallel. For a written plan to review first, use strategic-planner; this agent runs the work rather than just designing it.
 model: claude-sonnet-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Bash, Task, TeamCreate, TeamDelete, TaskCreate, TaskUpdate, TaskGet, TaskList, SendMessage]
 ---
 

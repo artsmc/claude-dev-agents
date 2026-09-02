@@ -4,6 +4,7 @@ description: >-
   Implements Express 5.x REST API endpoints with TypeScript, Prisma ORM, JWT authentication, and RFC 7807 error handling.
   Use for building or modifying API endpoints, middleware, Zod validation schemas, and Prisma database operations.
 model: claude-sonnet-5
+effort: medium
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 ---
 

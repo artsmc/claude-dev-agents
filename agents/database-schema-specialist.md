@@ -4,6 +4,7 @@ description: >-
   Designs and evolves database schemas (Prisma at apps/api, Drizzle at apps/mastra), writes reversible migrations, and optimizes slow queries and indexes.
   Use whenever a task adds or changes a table, column, relation, or index, needs a migration written or reviewed, or involves data modeling or query performance — invoke this rather than a general backend agent for anything touching the schema.
 model: claude-sonnet-5
+effort: high
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 color: purple
 ---

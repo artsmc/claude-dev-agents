@@ -34,7 +34,7 @@ Covers spec import (FRD, FRS, GS, TR, task-lists), execution runs, quality gates
 
 Full invocations, flags, and the step-by-step import walkthroughs (including manual import via the Python API) are in `references/commands.md`.
 
-Import notes: default job-queue is `~/.claude/job-queue/`; for the Acme monorepo add `--job-queue-dir /home/artsmc/applications/acme/job-queue`. Use `import_specs.py` for `/spec-plan` output, `import_phases.py` for `/start-phase-plan` output.
+Import notes: default job-queue is `~/.claude/job-queue/`; for the Acme monorepo add `--job-queue-dir <project-root>/job-queue`. Use `import_specs.py` for `/spec-plan` output, `import_phases.py` for `/start-phase-plan` output.
 
 ## Database Schema (v5)
 

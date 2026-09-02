@@ -6,6 +6,7 @@ description: >-
   validation, dependency security, or API security. Invoke for any change
   touching auth, RBAC, data access, sandbox execution, or PII handling.
 model: claude-opus-5
+effort: high
 tools: [Read, Grep, Glob, Bash]
 ---
 

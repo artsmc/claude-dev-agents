@@ -14,7 +14,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-SKILLS_DIR = Path("/home/artsmc/applications/claude-dev-agents/claude-dev-agents/skills")
+SKILLS_DIR = Path(__file__).resolve().parents[3] / "skills"
 OUT_DIR = Path(__file__).resolve().parent
 
 def frontmatter_description(skill_md: Path) -> str:

@@ -5,9 +5,9 @@
 #   workspace-iteration-dir  e.g. ~/.claude/agents-improvement-workspace/iteration-4
 #   config-name              e.g. new | old (becomes the config dir; a run-1/ layer is created for the aggregator)
 #   agent-file               agent definition .md (frontmatter is stripped into the system prompt)
-#   cwd                      repo the agent should ground itself in (default: /home/artsmc/applications/acme)
+#   cwd                      repo the agent should ground itself in (default: $PWD)
 set -u
-WS=$1; EVAL=$2; CFG=$3; MODEL=$4; AGENT_FILE=$5; PROMPT_FILE=$6; RUNCWD=${7:-/home/artsmc/applications/acme}
+WS=$1; EVAL=$2; CFG=$3; MODEL=$4; AGENT_FILE=$5; PROMPT_FILE=$6; RUNCWD=${7:-$PWD}
 RUNDIR=$WS/$EVAL/$CFG/run-1
 mkdir -p "$RUNDIR/outputs"
 

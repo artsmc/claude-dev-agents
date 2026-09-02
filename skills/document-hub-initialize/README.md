@@ -655,7 +655,7 @@ No `pip install` required.
 └── document-hub-update/           ← SKILL.md
 ```
 
-The read/analyze/update skills call the scripts by absolute path, e.g. `python /home/artsmc/.claude/skills/document-hub-initialize/scripts/detect_drift.py <project>`.
+The read/analyze/update skills call the scripts by absolute path, e.g. `python ~/.claude/skills/document-hub-initialize/scripts/detect_drift.py <project>`.
 
 ---
 

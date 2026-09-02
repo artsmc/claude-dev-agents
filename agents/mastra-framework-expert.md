@@ -6,6 +6,7 @@ description: >-
   pattern, or specialized skill. Handles cross-cutting concerns spanning multiple
   Mastra subsystems (agents + RAG + memory + MCP + deployment).
 model: claude-sonnet-5
+effort: high
 tools: [Read, Grep, Glob]
 ---
 

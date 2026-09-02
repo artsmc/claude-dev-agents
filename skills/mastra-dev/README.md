@@ -102,7 +102,7 @@ Each generator handles code generation for specific entities:
 ## File Structure
 
 ```
-/home/artsmc/.claude/skills/mastra-dev/
+~/.claude/skills/mastra-dev/
 ├── skill.sh                          # Bash entry point
 ├── SKILL.md                          # Router/index (~5.7k chars, post-refactor)
 ├── README.md                         # Developer documentation
@@ -148,7 +148,7 @@ Each generator handles code generation for specific entities:
 
 ### Generated Files Location
 
-The skill generates files in the target Mastra app (default: `/home/artsmc/applications/acme/apps/mastra`):
+The skill generates files in the target Mastra app (default: `<project-root>/apps/mastra`):
 
 ```
 apps/mastra/
@@ -179,7 +179,7 @@ The skill is installed as part of the Claude Code skills system:
 
 ```bash
 # Skill location
-cd /home/artsmc/.claude/skills/mastra-dev
+cd ~/.claude/skills/mastra-dev
 
 # Verify structure
 ls -la
@@ -198,7 +198,7 @@ Create optional `.mastra-dev-config.json` in the skill directory:
 
 ```json
 {
-  "mastraAppPath": "/home/artsmc/applications/acme/apps/mastra",
+  "mastraAppPath": "<project-root>/apps/mastra",
   "defaultModel": "openai/gpt-4-turbo",
   "defaultAgentInstructions": "You are a helpful AI assistant",
   "autoStartServer": false,
@@ -216,7 +216,7 @@ Create optional `.mastra-dev-config.json` in the skill directory:
 
 ```bash
 # Set up development environment
-cd /home/artsmc/.claude/skills/mastra-dev
+cd ~/.claude/skills/mastra-dev
 
 # Make skill.sh executable
 chmod +x skill.sh
@@ -385,16 +385,16 @@ Test each command manually to verify behavior:
 Verify generated TypeScript compiles correctly:
 
 ```bash
-cd /home/artsmc/applications/acme
+cd <project-root>
 
 # Generate test entities
-cd /home/artsmc/.claude/skills/mastra-dev
+cd ~/.claude/skills/mastra-dev
 ./skill.sh create-agent --name "test-agent"
 ./skill.sh create-workflow --name "test-workflow"
 ./skill.sh create-tool --name "test-tool"
 
 # Verify TypeScript compilation
-cd /home/artsmc/applications/acme
+cd <project-root>
 npx tsc --noEmit
 
 # Expected: No errors
@@ -577,7 +577,7 @@ def create_agent(name: str, model: str) -> dict:
 
 **Diagnosis:**
 ```bash
-cd /home/artsmc/applications/acme
+cd <project-root>
 npx tsc --noEmit
 # Look for errors in generated files
 ```
@@ -621,7 +621,7 @@ head -1 skill.sh
 **Diagnosis:**
 ```bash
 # Check git diff
-cd /home/artsmc/applications/acme
+cd <project-root>
 git diff apps/mastra/src/config/mastra.config.ts
 ```
 
@@ -653,7 +653,7 @@ git diff apps/mastra/src/config/mastra.config.ts
 ./skill.sh create-agent  # Should fail with helpful error
 
 # 3. Test generated code compiles
-cd /home/artsmc/applications/acme
+cd <project-root>
 npx tsc --noEmit
 
 # 4. Clean up test files if any
@@ -679,10 +679,10 @@ When adding features, update:
 
 ### Internal Resources
 
-- **Acme Monorepo:** `/home/artsmc/applications/acme/`
-- **Mastra App:** `/home/artsmc/applications/acme/apps/mastra/`
-- **Claude Code Skills:** `/home/artsmc/.claude/skills/`
-- **Custom Agents:** `/home/artsmc/.claude/agents/`
+- **Acme Monorepo:** `<project-root>/`
+- **Mastra App:** `<project-root>/apps/mastra/`
+- **Claude Code Skills:** `~/.claude/skills/`
+- **Custom Agents:** `~/.claude/agents/`
 
 ### Related Skills
 

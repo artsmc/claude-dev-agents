@@ -22,10 +22,11 @@ from tool_generator import ToolGenerator
 from server_manager import ServerManager
 from mcp_manager import MCPManager
 from lib.analyzers.mastra_analyzer import MastraAnalyzer
+import os
 
 # Constants
 VERSION = '1.0.0'
-MONOREPO_ROOT = Path('/home/artsmc/applications/acme')
+MONOREPO_ROOT = Path(os.environ.get('MONOREPO_ROOT', Path.cwd()))
 MASTRA_APP = MONOREPO_ROOT / 'apps' / 'mastra'
 
 

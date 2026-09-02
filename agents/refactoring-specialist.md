@@ -6,6 +6,7 @@ description: >-
   and rollback strategies. Invoke for legacy code modernization, dependency upgrades,
   code smell removal, architecture restructuring, or monolith decomposition.
 model: claude-opus-5
+effort: high
 color: orange
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 ---

@@ -146,6 +146,29 @@ and unchanged):
 Full pseudocode and worked example for every step below: `references/team-mode-examples.md`.
 
 - **3.0 Parse task list** — Read `$task_list_file`; for each `## Task N:` section extract: id, subject, agent_type, depends_on (from "Depends on:" / "Blocked by:"), estimated_time.
+
+  **Rule 1 routing annotations (optional, `--graph` only — added 2026-09-02).**
+  `emit_graph.py` also parses five per-task flags, and `routeFor()` in
+  `workflows/phase-execute-graph.js` branches on them. **They are the only Rule 1
+  inputs that cannot be inferred structurally, so they must be asserted by the
+  planner and are never guessed** — a wrong guess would silently route security
+  work to a cheap tier. Omitting them is safe: every flag defaults to
+  false/None, which routes to `sonnet/medium` exactly as before.
+
+  | annotation | effect via `routeFor()` |
+  |---|---|
+  | `- **security_sensitive:** true` | `opus/high` (Rule 1 security-sensitive) |
+  | `- **cross_cutting:** true` | `opus/high` (defines contracts ≥2 tasks consume) |
+  | `- **ambiguous:** true` | `sonnet/high` (real design choices left open) |
+  | `- **spec_complete:** true` + `- **gate_command:** \`npm run typecheck\`` | `haiku/medium` down-route, but only for a task with no downstream consumers |
+  | `- **read_only:** true` | skips worktree isolation |
+
+  Accepts `true/yes/y/1` (case-insensitive); anything else is false.
+
+  > **Why this matters.** Before this, nothing anywhere emitted these flags, so
+  > every real graph node fell through to the `sonnet/medium` default and the
+  > benchmarked Haiku down-route was **unreachable code**. Annotate the tasks
+  > where you can genuinely assert the property, and leave the rest alone.
 - **3.1 Create waves** (if USE_TEAM_MODE) — Repeatedly collect all tasks whose dependencies are already completed into the next wave; an empty wave means a circular dependency (abort with error). Display the wave analysis: per-wave tasks and timing, sequential vs parallel estimate, speedup factor.
 - **3.2 Create team** — `TeamCreate({ team_name: "phase-execution", description, agent_type: "general-purpose" })`; creates `~/.claude/teams/phase-execution/config.json` and `~/.claude/tasks/phase-execution/`.
 - **3.3 Create task entries** — `TaskCreate` per task; description embeds the claim → execute → quality gates → self-review → commit → mark-complete loop, metadata carries agent_type/wave/estimated_time. Wire dependencies with `TaskUpdate({ addBlockedBy })`.

@@ -319,8 +319,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Location Rules (per CLAUDE.md)
 
-- All documentation files (*.md) go to `/home/artsmc/applications/acme/job-queue/`
-- Product specs: `/home/artsmc/applications/acme/job-queue/example-product/`
+- All documentation files (*.md) go to `<project-root>/job-queue/`
+- Product specs: `<project-root>/job-queue/example-product/`
 - Never create markdown files in: `apps/`, `libs/`, `src/`
 
 ### File Naming

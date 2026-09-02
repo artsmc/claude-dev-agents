@@ -2,7 +2,7 @@
 
 **Generated**: 2026-02-11T13:01:12.547140
 **Project**: scripts
-**Path**: /home/artsmc/.claude/skills/architecture-quality-assess/scripts
+**Path**: ~/.claude/skills/architecture-quality-assess/scripts
 **Analysis Duration**: 0.10 seconds
 
 ---
