@@ -1,6 +1,6 @@
 [
   {
-    "query": "can you assess the architecture quality of /home/artsmc/applications/low-code? I want an overall score",
+    "query": "can you assess the architecture quality of /home/artsmc/applications/acme? I want an overall score",
     "should_trigger": true
   },
   {

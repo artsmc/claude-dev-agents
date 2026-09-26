@@ -144,6 +144,51 @@ live parent can leave early. (Evidence: the first lean-fanout benchmark run scor
 quality purely because the orchestrator ended with workers in flight and the gate never
 ran — the code that existed was fine. Tokens −57% mean nothing if deliverables drop.)
 
+## Graph Mode (`--graph`) — where these rules become structural instead of disciplinary
+
+`--graph` (`workflows/phase-execute-graph.js`, invoked per `team-mode.md`'s "Graph Mode (--graph)"
+section) is a second execution mode alongside `--team`, never a replacement for it — Rules 1–5
+above still apply in full under `--graph` (see the second point below). What changes is *how* two
+of these rules are enforced. Full principle-to-convention mapping: `docs/graph-orchestration.md`
+§1, rows for principle 3 (node contracts) and principle 6 (fan-in barrier).
+
+**1. Rule 6 (the Wave Gate) and Rule 3 (compact-return contract) become structural, not
+disciplinary.** Under `--team`, a wave is "done" only if the orchestrator *remembers* to poll
+`TaskList` until every agent reports, and *remembers* to run the verification gate before moving
+on — Rule 6 above exists precisely because that discipline has failed before (the same 1/6-quality
+benchmark failure cited just above: the orchestrator ended with workers in flight and the gate
+never ran). Under `--graph`, `await pipeline(...)` cannot resolve while any node's `agent()` call
+is still pending — every promise the script creates is awaited inside the stage function that owns
+it, so there is no fire-and-forget path and no orchestrator "remembering" step to fail (see the
+script's own comment, "Why the run cannot end with nodes in flight," at the `pipeline()` call). The
+closing gate then runs *unconditionally* after that await settles, and if it produces no verdict it
+defaults to `refuted: true` rather than a pass — the script's own comment on that default explicitly
+names this same failure mode ("this is precisely the failure that scored a prior benchmark run
+1/6"). Likewise, Rule 3's compact-return contract is no longer prose a worker may or may not honor:
+every `agent()` call in the script passes `schema: TASK_RESULT`, so the shape of a worker's return
+is enforced at the tool-call layer, not merely requested in a prompt.
+
+**2. `--graph` attacks `calls/turn`, the one factor this document's own cost model says discipline
+cannot reach.** The opening section above states it plainly: "Cost/turn = (calls/turn) ×
+(context/call). Team mode necessarily raises calls/turn; this protocol attacks the other factor."
+That "necessarily" holds because team mode's parent *is* the scheduler — it is the one polling
+`TaskList`, one turn per poll, for as long as a wave is in flight, and no amount of Rule 1–5
+discipline removes that polling loop. Under `--graph`, coordination is `await` inside a script, not
+a polled conversation: the parent hands the whole graph to `Workflow(...)` in one call and is no
+longer the scheduler for that wave, so those polling turns simply do not happen (`team-mode.md`'s
+Graph Mode section: "graph mode never creates a team and never polls `TaskList`"). Be precise about
+what this does and does not mean: it does **not** mean `--graph` is free, and it does **not** mean
+Rules 1, 2, 4, and 5 stop applying — model routing, scoped snapshots, parent hygiene, and the
+retry/escalation ladder are all still relevant, and `phase-execute-graph.js` implements them as
+explicit graph edges (a `routeFor()` function reusing Rule 1's table verbatim, Rule 2's "paths, not
+payloads" prompts, an explicit haiku-to-sonnet escalation edge for Rule 5) rather than discarding
+them. What moves is one specific factor in the cost equation above: `calls/turn` for wave-gate
+polling goes from "mitigated by discipline" to "structurally absent," while `context/call` — the
+factor Rules 1, 2, and 4 exist to control — is unaffected and still needs them. This is a
+structural claim about the shipped mechanism (verified by reading the script and confirmed live via
+a `plan_only:true` invocation against a real DAG), not yet a cost measurement — an A/B benchmark of
+`--graph` against the numbers above is separate, in-flight work and is not represented here.
+
 ## Anti-pattern checklist (each one observed in the corpus)
 
 - ❌ Pasting file contents or prior worker output into spawn prompts

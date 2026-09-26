@@ -215,9 +215,12 @@ def init_database(db_path: str, reset: bool = False) -> bool:
     # Set permissions
     set_file_permissions(db_path_obj)
 
-    # Run migrations
+    # Run migrations. run_migrations() defaults to the relative path "migrations", which
+    # only resolves when the CWD happens to be the repo root - pass the real location so
+    # init works from any directory (including via the ~/.claude symlink).
     print(f"\n🔄 Running migrations...")
-    success = migrate.run_migrations(db_path=db_path)
+    migrations_dir = Path(__file__).resolve().parent.parent.parent.parent / "migrations"
+    success = migrate.run_migrations(db_path=db_path, migrations_dir=str(migrations_dir))
 
     if not success:
         print(f"\n❌ Migration failed!")

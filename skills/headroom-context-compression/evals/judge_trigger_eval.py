@@ -16,7 +16,7 @@ alternative home (gzip->archive, png/mp4->media, concise code->refactor,
 TOAST->db), so this tests headroom's precision as hard as its recall.
 
 Usage:
-    python3 judge_trigger_eval.py [--model claude-opus-4-8] [--runs 3]
+    python3 judge_trigger_eval.py [--model claude-opus-5] [--runs 3]
                                   [--eval-set trigger-eval.json]
 """
 import argparse
@@ -109,7 +109,7 @@ def ask_judge(query: str, model: str, timeout: int = 120) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="claude-opus-4-8")
+    ap.add_argument("--model", default="claude-opus-5")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--eval-set", default=str(HERE / "trigger-eval.json"))
     ap.add_argument("--threshold", type=float, default=0.5)

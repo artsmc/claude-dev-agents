@@ -1,6 +1,6 @@
 ---
 name: mastra-planning
-description: Strategic planning and team orchestration for Mastra development - analyzes tasks, designs team compositions, creates execution plans, and coordinates agent splits
+description: Strategic planning and team orchestration for Mastra development - analyzes tasks, designs team compositions, creates execution plans, and coordinates agent splits. Use for complexity assessment, choosing which specialists a Mastra effort needs, task breakdowns into parallel execution groups/waves with dependencies, and assigning agent roles.
 ---
 
 # Mastra Planning & Team Orchestration

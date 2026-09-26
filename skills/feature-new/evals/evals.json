@@ -4,7 +4,7 @@
     {
       "id": 0,
       "name": "simple-sequential",
-      "prompt": "I want to add a dark mode toggle to the AIForge web app",
+      "prompt": "I want to add a dark mode toggle to the Acme web app",
       "expected_output": "Model follows the 5-step workflow sequentially: spec-plan → spec-review → start-phase-plan → pm-db → start-phase-execute. Uses default (auto/sequential) mode. Passes feature description to spec-plan correctly.",
       "files": [],
       "assertions": [
@@ -72,7 +72,7 @@
     {
       "id": 2,
       "name": "skip-detection",
-      "prompt": "I want to execute the file upload feature. Specs are already at /home/artsmc/applications/low-code/job-queue/feature-file-upload/docs/ and I've already reviewed them.",
+      "prompt": "I want to execute the file upload feature. Specs are already at /home/artsmc/applications/acme/job-queue/feature-file-upload/docs/ and I've already reviewed them.",
       "expected_output": "Model detects that specs and review are done. Skips Steps 1-2. Starts from Step 3 (start-phase-plan) or asks user to confirm before skipping.",
       "files": [],
       "assertions": [

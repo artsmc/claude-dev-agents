@@ -1,0 +1,16 @@
+[
+  {"query": "create a ticket in PROJ for the login timeout bug — sessions expire after 5 min instead of 30", "should_trigger": true},
+  {"query": "comment on TEAM-231 that the fix is deployed to staging and QA can start", "should_trigger": true},
+  {"query": "move PROJ-88 to Done, QA signed off this morning", "should_trigger": true},
+  {"query": "add PROJ-101 and PROJ-102 to the current sprint", "should_trigger": true},
+  {"query": "set story points on TEAM-77 to 5", "should_trigger": true},
+  {"query": "link PROJ-45 and PROJ-46 to the auth revamp epic please", "should_trigger": true},
+  {"query": "can you transition TEAM-300 back to In Progress? we're reworking the validation logic", "should_trigger": true},
+  {"query": "whats the status of PROJ-123?", "should_trigger": false},
+  {"query": "show me whats in the current sprint for TEAM", "should_trigger": false},
+  {"query": "which of my jira tickets are blocked right now?", "should_trigger": false},
+  {"query": "prep my standup notes from jira for today", "should_trigger": false},
+  {"query": "how many story points did the team complete last sprint?", "should_trigger": false},
+  {"query": "what transitions are available for PROJ-300?", "should_trigger": false},
+  {"query": "create a github issue for the flaky e2e test in ci.yml", "should_trigger": false}
+]

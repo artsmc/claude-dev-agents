@@ -1,0 +1,19 @@
+[
+  {"query": "coordinate the scheduled workflow runs feature for apps/mastra — produce team composition, task breakdown with dependencies and parallel waves, no code yet", "should_trigger": true},
+  {"query": "this mastra migration touches agents, rag and memory — figure out the team composition and execution plan before anyone codes", "should_trigger": true},
+  {"query": "how complex is adding voice + guardrails to our mastra agents, and which specialists do we need on it", "should_trigger": true},
+  {"query": "break the mastra p2p insight chat work into parallel task groups with dependencies and assign agent roles", "should_trigger": true},
+  {"query": "which mastra skills and agents should this multi-subsystem feature route through? design the split", "should_trigger": true},
+  {"query": "we need an execution plan for rebuilding apps/mastra workflows on pgboss — task breakdown, waves, who does what", "should_trigger": true},
+  {"query": "/mastra-planning for the workflow scheduling feature", "should_trigger": true},
+  {"query": "is this a level 2 or level 3 mastra task? tell me if we need the full team template or one dev can take it", "should_trigger": true},
+  {"query": "should we split this mastra rag + streaming work across a few specialist agents or just do it in one pass?", "should_trigger": true},
+  {"query": "review the task list at ./job-queue/feature-search/tasks.md for parallelism before we start building", "should_trigger": false},
+  {"query": "lets plan before we build - write up requirements for the sprint report export feature", "should_trigger": false},
+  {"query": "design the DAG for the invoice workflow — where to branch, whats parallel, foreach over the line items", "should_trigger": false},
+  {"query": "scaffold the new mastra agent and workflow with the dev toolkit cli", "should_trigger": false},
+  {"query": "whats the right mastra memory config for handling threads at scale, we expect 10k chat users", "should_trigger": false},
+  {"query": "gotcha, help me plan a gitlab-maintainer sub skill for sonarcube so we can print code smells to the user", "should_trigger": false},
+  {"query": "heres task-list.md for the auth feature - plan the execution order and which agents should take each task", "should_trigger": false},
+  {"query": "set up an experiment comparing two prompt variants for the summarizer agent on the same dataset", "should_trigger": false}
+]

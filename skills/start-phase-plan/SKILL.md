@@ -70,6 +70,7 @@ Three analyses, presented concisely:
 - Is the scope realistic for a single phase? (Rule of thumb: 5-8 tasks is healthy, 10+ suggests splitting into multiple phases)
 - Are there mixed concerns? (e.g., building AND deploying in one phase)
 - Recommend scope reduction if needed — defer non-essential tasks to a future phase
+- Mixed build+deploy lists: pull the deployment task(s) OUT of the phase plan into a separate follow-on phase, and say so in the Deferred section — don't merely gate deployment behind the build waves. A gated-in-plan deploy still tempts execution to run it the moment gates go green; a deferred phase forces the human checkpoint this skill exists to create. Phases of 12+ tasks: recommend the split plainly, not as an optional aside.
 
 **Parallelism**
 - Which tasks have no dependencies on each other? These form parallel waves

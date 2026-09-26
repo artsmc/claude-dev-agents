@@ -1,0 +1,19 @@
+[
+  {"query": "build the agent dashboard like that vercel v0 page, same kind of streaming chat panel", "should_trigger": true},
+  {"query": "hook agent.stream into the nextjs chat page with useChat so tokens render as they arrive", "should_trigger": true},
+  {"query": "the workflow run should emit progress events the UI can subscribe to as each step finishes", "should_trigger": true},
+  {"query": "whats the difference between textStream and fullStream on the agent's output?", "should_trigger": true},
+  {"query": "my scraper tool runs for 30s — how do i stream intermediate status from inside the tool with context.writer", "should_trigger": true},
+  {"query": "SSE endpoint for the mastra agent so the react app gets live events without websockets", "should_trigger": true},
+  {"query": "toAISdkStream vs chatRoute — which one do i use to wire mastra into the ai sdk useChat hook?", "should_trigger": true},
+  {"query": "the response only shows up all at once at the end, streaming isnt working in apps/web/src/app/api/chat/route.ts", "should_trigger": true},
+  {"query": "show tool call events in the UI while the agent is thinking — which fullStream chunk types do i listen for?", "should_trigger": true},
+  {"query": "registerApiRoute a custom /health endpoint with middleware on the hono server", "should_trigger": false},
+  {"query": "agent.generate should return typed json validated against a zod schema", "should_trigger": false},
+  {"query": "add .parallel branches and a human approval suspend step to the pipeline", "should_trigger": false},
+  {"query": "configure lastMessages and semantic recall for the chat agent", "should_trigger": false},
+  {"query": "pipe a huge csv through a node transform stream so we dont load the whole thing into memory", "should_trigger": false},
+  {"query": "set up a kafka consumer for the clickstream events in apps/api", "should_trigger": false},
+  {"query": "rerank the retrieval results before they get stuffed into the prompt", "should_trigger": false},
+  {"query": "wire runEvals with scorers into the CI pipeline for the chat agent", "should_trigger": false}
+]

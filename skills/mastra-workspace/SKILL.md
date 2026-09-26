@@ -1,6 +1,6 @@
 ---
 name: mastra-workspace
-description: Mastra Workspace development - filesystem providers, sandbox execution, skills system, search/indexing, and tool configuration
+description: Mastra Workspace development - filesystem providers, sandbox execution, skills system, search/indexing, and tool configuration. Covers LocalFilesystem/S3 mounts, LocalSandbox and E2BSandbox code execution, BM25/vector/hybrid search via workspace.search()/index(), and restricting agent file tools with WORKSPACE_TOOLS (read/search/write/exec permissions).
 ---
 
 # Mastra Workspace Development

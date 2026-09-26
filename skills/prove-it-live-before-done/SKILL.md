@@ -1,6 +1,6 @@
 ---
 name: prove-it-live-before-done
-description: Use whenever an agent (or you) is about to claim work is done/fixed/shipped/passing, or when Mark says 'ready?', 'done?', 'did it work?', 'still failing', 'is the live URL responding?', 'check the deploy status', or wants to confirm a fix before pushing. Treat every completion claim, green CI, and passing test as UNPROVEN until the real artifact is exercised end-to-end — drive the actual running app at its real URL/UI/API, confirm the deployed revision is actually live, verify the mutating side-effect (email/queue/DB row) truly fired, gate every forward step on an explicit green signal, audit coverage across the whole surface, and reconcile against the system of record. Then name the specific residual defect with expected-vs-actual.
+description: Use whenever an agent (or you) is about to claim work is done/fixed/shipped/passing, or when Mark says 'ready?', 'done?', 'did it work?', 'still failing', 'is the live URL responding?', 'check the deploy status', or wants to confirm a fix before pushing. Treat every completion claim, green CI, and passing test as UNPROVEN until the real artifact is exercised end-to-end — drive the actual running app at its real URL/UI/API, confirm the deployed revision is actually live, verify the mutating side-effect (email/queue/DB row) truly fired, gate every forward step on an explicit green signal, audit coverage across the whole surface, and reconcile against the system of record. Then name the specific residual defect with expected-vs-actual. Also fires on ANY "did X actually happen?" verification ask — did the email/job/migration really run, is a specific version actually live on a dashboard or endpoint, does the tracker (Linear/Jira) reconcile against what git actually shipped. This is verification of CLAIMED work; a user reporting broken behavior with an artifact is diagnose-from-raw-symptom instead, and pipeline mechanics (getting checks green, merging) is gitlab-maintainer.
 ---
 
 # Prove It Live Before Done
@@ -14,7 +14,7 @@ A UI confirmation toast is NOT proof the email sent. A green workflow is NOT pro
 |---|---|
 | "The fix works" | Re-run the real user action / construct a deliberate failing case; confirm the exact prior symptom is gone |
 | "Feature is built" | Drive it at its real URL/UI/API as a user would — `start the application in the background` and use it |
-| "Email/notification sent" | Check the actual inbox/provider, not the success toast — `got the confirmation but no email sent: artsmc88@gmail.com` |
+| "Email/notification sent" | Check the actual inbox/provider, not the success toast — `got the confirmation but no email sent: dev@example.com` |
 | "Uploaded / queued / saved" | Inspect the queue depth / the DB row — `i uploaded 3 and they are all sitting in the queue` |
 | "Deployed / shipped" | Hit the live URL AND confirm the new ECS taskDef revision / Render dashboard shows the running version by exact version number |
 | "Migration done" | Confirm the migration actually RAN, not just that code changed — `run the migration` |

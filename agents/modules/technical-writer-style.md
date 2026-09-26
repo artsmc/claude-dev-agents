@@ -58,7 +58,7 @@ Remove: simply, just, easily, obviously, clearly, basically, straightforward
 
 ### Capitalization
 
-- **Product/Feature names:** Capitalize proper names (e.g., Mastra Studio, AIForge, Microsandbox)
+- **Product/Feature names:** Capitalize proper names (e.g., Mastra Studio, Acme, Microsandbox)
 - **UI elements:** Use exact capitalization as shown in UI ("Click **Save Changes**", not "Save changes")
 - **Code terms inline:** Use backtick formatting, not capitalization (`userId`, `DATABASE_URL`)
 - **Section headings:** Title case for H1/H2, sentence case for H3 and below
@@ -319,8 +319,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Location Rules (per CLAUDE.md)
 
-- All documentation files (*.md) go to `/home/artsmc/applications/low-code/job-queue/`
-- Product specs: `/home/artsmc/applications/low-code/job-queue/product-forge/`
+- All documentation files (*.md) go to `/home/artsmc/applications/acme/job-queue/`
+- Product specs: `/home/artsmc/applications/acme/job-queue/example-product/`
 - Never create markdown files in: `apps/`, `libs/`, `src/`
 
 ### File Naming

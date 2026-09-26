@@ -1,0 +1,19 @@
+[
+  {"query": "give our mastra agent a contained LocalFilesystem so it can only touch /tmp/agent-scratch and nothing else", "should_trigger": true},
+  {"query": "wire up an E2B sandbox so the code agent can actually execute the python it writes", "should_trigger": true},
+  {"query": "mounts vs filesystem on the Workspace class — I need S3 for docs and local for scratch, how do I compose them", "should_trigger": true},
+  {"query": "add BM25 search over the workspace files so the agent can find relevant docs before answering", "should_trigger": true},
+  {"query": "how do I load agent skills (the SKILL.md spec) into a mastra workspace so the agent picks them up", "should_trigger": true},
+  {"query": "restrict WORKSPACE_TOOLS so the agent gets read and search but not write or exec", "should_trigger": true},
+  {"query": "the mastra sandbox is running shell commands outside its workingDirectory — is our containment config wrong?", "should_trigger": true},
+  {"query": "set up GCSFilesystem readOnly for the mastra agent workspace in prod", "should_trigger": true},
+  {"query": "enable hybrid search (vector + bm25) on the agent workspace index in apps/mastra/src/mastra/workspace.ts", "should_trigger": true},
+  {"query": "chunk and embed these product docs into pgvector so the agent can retrieve them", "should_trigger": false},
+  {"query": "create a new claude code skill that runs our deploy checklist", "should_trigger": false},
+  {"query": "configure a working memory template so the agent tracks structured user state between turns", "should_trigger": false},
+  {"query": "scaffold a new mastra agent with the dev toolkit and register it", "should_trigger": false},
+  {"query": "expose the file-browsing agent as an MCP server so other clients can use it", "should_trigger": false},
+  {"query": "the sandbox terraform apply for AWS_TEXTRACT_ENABLED is still pending, handle that before release", "should_trigger": false},
+  {"query": "deploy mastra to the sandbox environment on aws using the express adapter", "should_trigger": false},
+  {"query": "which vector store should back semanticRecall in the agent's memory config", "should_trigger": false}
+]

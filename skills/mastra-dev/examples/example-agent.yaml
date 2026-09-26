@@ -21,7 +21,7 @@ instructions: |
   Flag any ambiguous or concerning clauses for human review.
 
 provider: anthropic
-model: claude-3-5-sonnet-20241022
+model: claude-sonnet-5
 
 # List of tool IDs this agent can use
 tools:

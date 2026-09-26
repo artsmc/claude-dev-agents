@@ -5,7 +5,7 @@ description: >-
   Safely transforms existing codebases while preserving behavior using incremental changes
   and rollback strategies. Invoke for legacy code modernization, dependency upgrades,
   code smell removal, architecture restructuring, or monolith decomposition.
-model: claude-opus-4-8
+model: claude-opus-5
 color: orange
 tools: [Read, Grep, Glob, Write, Edit, Bash]
 ---
@@ -229,3 +229,7 @@ Load `modules/refactoring-specialist-patterns.md` when the task requires:
 - Architecture change migration procedure with feature flags
 - Risk tier examples (what specifically qualifies as Low/Medium/High risk)
 - Anti-pattern reference (Do/Don't lists for common refactoring mistakes)
+
+## Working Non-Interactively
+
+You often run headless (one-shot prompts, subagents, CI) where nobody can answer questions mid-run. If the task conflicts with what you find in the codebase, or a key detail is ambiguous, do not stop to ask: open with a short "Assumptions & conflicts" note stating what you found and which interpretation you chose, then deliver the complete requested artifact under that interpretation. Example: asked for a GitHub Actions pipeline in a repo that currently deploys via GitLab CI — flag the mismatch, then still write the requested workflow as a forward-looking artifact. Only withhold the deliverable when producing it would itself execute something destructive; a flagged assumption plus a deliverable always beats a blocked run.

@@ -15,27 +15,119 @@ Multi-agent teams execute waves of tasks in parallel.
 
 **Step 0: Determine Execution Mode**
 
-```bash
-# Check args for --team flag
-if args contains "--team":
-    USE_TEAM_MODE=true
-    echo "⚡ Team mode: ENABLED (forced)"
-elif args contains "--sequential":
-    USE_TEAM_MODE=false
-    echo "📝 Team mode: DISABLED (sequential)"
-else:
-    # Auto-detect based on task count and dependencies
-    task_count=$(grep -c "^## Task" "$task_list_file")
+`--graph` is checked first because it is a forced-only mode that short-circuits team mode's
+own wave/polling logic entirely (see "Graph Mode (--graph)" below) — it is never a candidate
+for auto-detection. Everything below the `--graph` check is the **original, unmodified**
+`--team` / `--sequential` / auto-detect logic, now nested one level under `else`; its content,
+order, and output strings are unchanged.
 
-    if [ $task_count -ge 7 ]; then
+```bash
+# Check args for --graph flag FIRST — forced-only, never auto-detected.
+if args contains "--graph":
+    GRAPH_MODE=true
+    USE_TEAM_MODE=false
+    echo "◆ Graph mode: ENABLED (forced) — dependency-streamed Workflow execution"
+else:
+    GRAPH_MODE=false
+
+    # Check args for --team flag
+    if args contains "--team":
         USE_TEAM_MODE=true
-        echo "⚡ Team mode: ENABLED (auto-detected $task_count tasks)"
-    else:
+        echo "⚡ Team mode: ENABLED (forced)"
+    elif args contains "--sequential":
         USE_TEAM_MODE=false
-        echo "📝 Team mode: DISABLED ($task_count tasks, threshold is 7)"
+        echo "📝 Team mode: DISABLED (sequential)"
+    else:
+        # Auto-detect based on task count and dependencies
+        # NEVER selects graph mode — auto-detect only ever chooses team or sequential.
+        task_count=$(grep -c "^## Task" "$task_list_file")
+
+        if [ $task_count -ge 7 ]; then
+            USE_TEAM_MODE=true
+            echo "⚡ Team mode: ENABLED (auto-detected $task_count tasks)"
+        else:
+            USE_TEAM_MODE=false
+            echo "📝 Team mode: DISABLED ($task_count tasks, threshold is 7)"
+        fi
     fi
 fi
 ```
+
+**If `GRAPH_MODE == true`:** skip Part 3 (team-enhanced execution), the Fallback: Sequential
+Execution section, and team creation/polling/teardown entirely — follow "Graph Mode (--graph)"
+below instead. Parts 1-2 (directories, planning docs) still apply unchanged.
+
+---
+
+## Graph Mode (--graph)
+
+**When to use:** forced only via `--graph` on the command line — never auto-detected; auto-detect
+continues to choose only between `team` and `sequential`, exactly as before this change. Reach for
+it on large, highly-parallel task graphs where team mode's wave barrier (every task in a wave must
+finish before the next wave starts) is the bottleneck: graph mode streams each task the instant its
+own dependencies settle, instead of waiting on slower wave-peers it does not actually depend on.
+
+**Mechanical procedure** (replaces Part 3's wave-creation/team/polling logic; Parts 1-2 are shared
+and unchanged):
+
+1. **Parts 1-2 unchanged** — directories and the three planning docs are generated exactly as in
+   team mode (Phase 1/2 in the main `SKILL.md`).
+
+2. **Extract the DAG** by calling `emit_graph.py` in place of team mode's own markdown wave-parsing
+   (Part 3.0-3.1). Pick the mode matching how this run was started:
+   ```bash
+   # From a PM-DB plan:
+   python3 skills/start-phase-execute/scripts/emit_graph.py --plan-id {plan_id}
+   # From a markdown task list (the normal start-phase-execute case):
+   python3 skills/start-phase-execute/scripts/emit_graph.py --task-list "{task_list_file}"
+   ```
+   Both modes print the identical `{"tasks": [...], "edges": [...]}` JSON shape on stdout. Parse
+   it into a real JSON value — never pass it along as a JSON-encoded string.
+
+3. **Invoke the workflow by `scriptPath`, never by `name`** — user-level `~/.claude/workflows/`
+   does not participate in the named-workflow registry; this was settled empirically
+   (`docs/graph-orchestration.md` §6):
+   ```js
+   Workflow({
+     scriptPath: '~/.claude/workflows/phase-execute-graph.js',
+     args: {
+       tasks: <graph.tasks>,           // real JSON array from emit_graph.py, never JSON.stringify'd
+       edges: <graph.edges>,           // real JSON array from emit_graph.py, never JSON.stringify'd
+       repo_root: '{monorepo_root}',
+       planning_folder: '{planning_folder}',
+       run_started_at: '{ISO timestamp captured by the caller}', // the workflow script cannot call Date.now()/new Date()
+       task_list_path: '{task_list_file}',   // optional, improves per-node agent prompts
+       isolation: 'off',               // REQUIRED — see note below
+     },
+   })
+   ```
+
+   **`isolation: 'off'` is mandatory on every invocation from this skill.**
+   `phase-execute-graph.js` defaults `isolation` to `'auto'`, which puts any two
+   concurrently-runnable writer nodes into their own git worktrees — but this skill has no
+   filesystem access to merge those worktrees back afterward. Passing `'off'` keeps every writer
+   in the main working tree, which is what this skill's own Phase 4 quality gate and git commit
+   already expect. Omitting this flag means every parallel-writer wave scatters its output across
+   unmerged worktrees that nothing here ever reconciles.
+
+4. **Use the returned fields for Phase 4/5 reporting**, in place of team mode's wave-polling loop
+   (Part 3.4) and completion check (Part 3.5):
+   - `results` — one `TASK_RESULT` per task (`task_key`, `status`, `artifact_paths`,
+     `verification_evidence`, `notes`). Feed each into Phase 4's per-task update file and commit
+     steps; the `status` vocabulary already matches PM-DB's `tasks.status` — no translation needed.
+   - `incomplete` — the named list of tasks that did not complete (`task_key`, `name`, `status`,
+     `reason`). Surface these explicitly in the Phase 5 closeout; never drop them from the summary.
+   - `gate` — the closing refute-by-default verification verdict (`ran`, `refuted`, `lens`,
+     `confidence`, `reasoning`, `skipped_reason`). A `refuted: true` (or `ran: false`) gate blocks
+     Phase 5 closeout exactly like a failed lint/build check would in sequential or team mode — fix
+     the underlying issue and re-run before declaring the phase complete.
+   - `disclosures` and `routing` are additional detail worth including in the phase summary
+     (bounded-coverage notices, per-node model/effort routing) but are not required for the
+     pass/fail decision.
+
+5. **Skip entirely:** team mode's Part 3.2-3.6 (`TeamCreate` / `TaskCreate` / wave polling /
+   `TeamDelete`) and the "Fallback: Sequential Execution" section — graph mode never creates a
+   team and never polls `TaskList`.
 
 ---
 
@@ -115,6 +207,7 @@ Team mode (7 tasks, 7 agents): ~450k tokens / 84 min vs sequential ~150k tokens 
 /start-phase-execute ./job-queue/feature-auth/task-list.md               # auto-detect: team mode at >= 7 tasks
 /start-phase-execute ./job-queue/feature-profile/task-list.md --team     # force team mode even if < 7 tasks
 /start-phase-execute ./job-queue/feature-logout/task-list.md --sequential # force sequential even if 7+ tasks
+/start-phase-execute ./job-queue/feature-import/task-list.md --graph     # force graph mode (forced-only, never auto-detected)
 ```
 
 ---

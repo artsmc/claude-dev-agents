@@ -1,0 +1,19 @@
+[
+  {"query": "connect our mastra agent to an external MCP server over stdio and pull its tools in with MCPClient", "should_trigger": true},
+  {"query": "expose the invoice workflow as an MCP tool so cursor and windsurf users can call it", "should_trigger": true},
+  {"query": "whats the right MCPServer constructor shape in mastra — I need name, version, tools and agents on it", "should_trigger": true},
+  {"query": "keep in mind its also available as MCP and mastra can handle MCP if that makes the work easier then rebuilding it", "should_trigger": true},
+  {"query": "write a createTool() for fetching jira tickets — zod input schema, execute with context, hook it to the agent", "should_trigger": true},
+  {"query": "startSSE vs startHTTP for our mastra mcp server — which should we run behind nginx", "should_trigger": true},
+  {"query": "publish our mastra MCP server to npm so other teams can consume the agents from their own clients", "should_trigger": true},
+  {"query": "listToolsets is coming back empty even though the mcp client connects fine, debug apps/mastra/src/mcp/client.ts", "should_trigger": true},
+  {"query": "convert these three internal helper functions into proper mastra tools the agent can call", "should_trigger": true},
+  {"query": "quick question when we have a user level MCP where do we install that?", "should_trigger": false},
+  {"query": "can you set up pageindex MCP in claude code, I think you only need my openai api key right?", "should_trigger": false},
+  {"query": "scaffold a new agent and workflow in apps/mastra with the dev toolkit", "should_trigger": false},
+  {"query": "add working memory to the support agent so it remembers user preferences across threads", "should_trigger": false},
+  {"query": "give the agent workspace file tools with BM25 search over the mounted docs", "should_trigger": false},
+  {"query": "plan the team split for the mastra MCP migration — who takes what, in what order", "should_trigger": false},
+  {"query": "score the agent's tool-call accuracy with a custom scorer and track it over a dataset", "should_trigger": false},
+  {"query": "stream tool progress to the react UI with context.writer while the agent runs", "should_trigger": false}
+]

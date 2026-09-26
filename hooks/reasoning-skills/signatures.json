@@ -258,6 +258,29 @@
       ]
     },
     {
+      "slug": "graph-workflow",
+      "nudge": "This work looks graph-shaped — fan out the independent legs, verify each finding, then converge on one synthesis; coordination expressed in code costs no tokens.",
+      "phrases": [
+        "across every",
+        "all routes",
+        "audit every",
+        "each file",
+        "every endpoint",
+        "every file",
+        "every route",
+        "fan them out",
+        "for each of the",
+        "in parallel",
+        "one agent per",
+        "sweep the"
+      ],
+      "regexes": [
+        "\\b(all|every)\\s+(of the\\s+)?(routes?|files?|endpoints?|services?|packages?|components?)\\b",
+        "\\bone\\s+(agent|sub-?agent|worker)\\s+per\\b",
+        "(audit|review|check|scan)\\s+(all|every)\\b"
+      ]
+    },
+    {
       "slug": "typesafe-system-one",
       "nudge": "A typed decision (yes/no, pick-one, ordered scale) or a generator+judge design is in play — use Jev via the Decisions API with the System One rules: confidence is a ranking signal, no arithmetic/dates, per-question state, calibrate thresholds, pin the model.",
       "phrases": [

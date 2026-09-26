@@ -1,6 +1,6 @@
 ---
 name: mastra-rag
-description: Mastra RAG pipeline development - document processing, chunking, embedding, vector databases, retrieval, GraphRAG, and agent integration tools
+description: Mastra RAG pipeline development - document processing, chunking, embedding, vector databases, retrieval, GraphRAG, and agent integration tools. Covers MDocument chunking strategies (recursive, markdown), AI SDK embed()/embedMany() and embedding model choice, vector stores (PgVector, Pinecone, Qdrant) and migrating between them, rerank()/rerankWithScorer(), and createVectorQueryTool().
 ---
 
 # Mastra RAG Pipeline Development

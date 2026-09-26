@@ -1,6 +1,6 @@
 [
   {"query": "can you make an infographic on my Miro board summarizing our Q2 platform metrics? board is uXjVNabc123", "should_trigger": true},
-  {"query": "put together a one-pager on miro comparing supabase vs firebase for the AIForge backend - want a feature table, pros/cons for each, and a recommendation at the bottom", "should_trigger": true},
+  {"query": "put together a one-pager on miro comparing supabase vs firebase for the Acme backend - want a feature table, pros/cons for each, and a recommendation at the bottom", "should_trigger": true},
   {"query": "I need an executive summary on the Miro board for the scrum-master launch: key metrics up top, a timeline diagram, and a next-steps section", "should_trigger": true},
   {"query": "make a dashboard on Miro showing uptime, p95 latency and daily API call volume, plus a trend table underneath", "should_trigger": true},
   {"query": "present this sprint data visually on my board - velocity numbers, a per-story status table, and a short narrative for stakeholders", "should_trigger": true},

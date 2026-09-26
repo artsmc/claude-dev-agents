@@ -16,7 +16,7 @@ It checks three things, in increasing strength:
 This is the real integration test for an MCP skill: triggering AND follow-through.
 
 Usage:
-    python3 e2e_mcp_probe.py [--model claude-opus-4-8] [--timeout 180]
+    python3 e2e_mcp_probe.py [--model claude-opus-5] [--timeout 180]
 """
 import argparse
 import json
@@ -91,7 +91,7 @@ def stream_tools(query: str, model: str, timeout: int, cwd: str, mcp_cfg: Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="claude-opus-4-8")
+    ap.add_argument("--model", default="claude-opus-5")
     ap.add_argument("--timeout", type=int, default=180)
     args = ap.parse_args()
 

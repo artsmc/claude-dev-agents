@@ -1,6 +1,6 @@
 ---
 name: mastra-evals
-description: Mastra Evaluation and Testing guide - built-in scorers, custom scorers, datasets, experiments, and CI integration
+description: Mastra Evaluation and Testing guide - built-in scorers, custom scorers, datasets, experiments, and CI integration. Covers createScorer(), built-in scorer factories like createAnswerRelevancyScorer(), runEvals(), dataset management, and experiments that compare models, prompts, or agent variants against the same dataset.
 ---
 
 # Mastra Evaluation and Testing

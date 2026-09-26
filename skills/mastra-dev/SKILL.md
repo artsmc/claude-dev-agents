@@ -1,6 +1,6 @@
 ---
 name: mastra-dev
-description: Ultimate Mastra Framework development toolkit for agent orchestration, workflow design, and MCP integration
+description: Ultimate Mastra Framework development toolkit for agent orchestration, workflow design, and MCP integration. Owns scaffolding and boilerplate generation (create-agent, create-tool, create-workflow with registry wiring), server start/stop/status, Studio lifecycle and reachability, and analyze commands auditing registered agents and tools.
 args:
   command:
     type: string
@@ -14,14 +14,14 @@ args:
 
 # Ultimate Mastra Development Toolkit
 
-A comprehensive skill for developing, managing, and debugging Mastra Framework applications: automated scaffolding (agents, workflows, tools), server/Studio lifecycle, MCP integration, and analysis/debugging via the `/mastra-dev` CLI (`skill.sh` → `scripts/main.py`). Targets the AIForge Mastra app at `apps/mastra` (configurable via `.mastra-dev-config.json`).
+A comprehensive skill for developing, managing, and debugging Mastra Framework applications: automated scaffolding (agents, workflows, tools), server/Studio lifecycle, MCP integration, and analysis/debugging via the `/mastra-dev` CLI (`skill.sh` → `scripts/main.py`). Targets the Acme Mastra app at `apps/mastra` (configurable via `.mastra-dev-config.json`).
 
 ## Quick Start
 
 ```bash
 /mastra-dev server status                                    # Check Mastra server
 /mastra-dev analyze                                          # Analyze current setup
-/mastra-dev create-agent --name "contract-analyzer" --model "anthropic/claude-3-5-sonnet-20241022"
+/mastra-dev create-agent --name "contract-analyzer" --model "anthropic/claude-sonnet-5"
 /mastra-dev create-workflow --name "form-generation" --description "Auto-fill government forms"
 /mastra-dev server start                                     # Start server (port 6000)
 /mastra-dev studio start                                     # Observability UI (port 4111)
@@ -61,7 +61,7 @@ This skill is the CLI/scaffolding hub. For Mastra concepts, APIs, and hand-writt
 
 - `references/cli-faq.md` — the five core how-do-I questions (create agent, build multi-step workflow, integrate MCP servers, debug execution, inventory constructs) with full invocations. Read when a user asks "how do I X with /mastra-dev".
 - `references/command-reference.md` — per-command docs for all six areas: every flag, generated TypeScript, sample outputs. Read before running an unfamiliar command or explaining its behavior.
-- `references/configuration.md` — `.mastra-dev-config.json` options, AIForge app integration (directory layout, auto-registration), and the four `templates/*.template.ts` variables. Read when configuring paths/ports or debugging generation output.
+- `references/configuration.md` — `.mastra-dev-config.json` options, Acme app integration (directory layout, auto-registration), and the four `templates/*.template.ts` variables. Read when configuring paths/ports or debugging generation output.
 - `references/best-practices.md` — DO/DON'T checklists for agents, workflows, tools, MCP, and testing. Read before designing new constructs.
 - `references/troubleshooting.md` — ten common issues (server down, unregistered agent, schema errors, MCP timeouts, Studio blank, TS/DB/permission/Python errors, workflow not exposed) with fixes. Read when a command or the server fails.
 - `references/use-cases.md` — three end-to-end walkthroughs (contract analysis system, form auto-filling, multi-agent research). Read for a full build recipe to adapt.
@@ -70,10 +70,10 @@ This skill is the CLI/scaffolding hub. For Mastra concepts, APIs, and hand-writt
 
 - **Version:** 1.0.0
 - **Status:** Active
-- **Author:** AIForge Development Team
+- **Author:** Acme Development Team
 - **Last Updated:** 2026-02-11
 - **Dependencies:** Python 3.x (stdlib only), Mastra Framework, TypeScript, Node.js 20+
-- **Compatibility:** Mastra v1.3.0+, AIForge monorepo structure
+- **Compatibility:** Mastra v1.3.0+, Acme monorepo structure
 - **License:** MIT
 
 ## Related Skills
@@ -85,6 +85,6 @@ This skill is the CLI/scaffolding hub. For Mastra concepts, APIs, and hand-writt
 ## Support
 
 For issues, questions, or contributions:
-- **GitHub Issues:** https://github.com/your-org/aiforge/issues
-- **Documentation:** /home/artsmc/applications/low-code/job-queue/product-forge/
+- **GitHub Issues:** https://github.com/your-org/acme/issues
+- **Documentation:** /home/artsmc/applications/acme/job-queue/example-product/
 - **Mastra Docs:** https://mastra.ai/docs

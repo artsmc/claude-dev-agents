@@ -148,7 +148,7 @@ Each generator handles code generation for specific entities:
 
 ### Generated Files Location
 
-The skill generates files in the target Mastra app (default: `/home/artsmc/applications/low-code/apps/mastra`):
+The skill generates files in the target Mastra app (default: `/home/artsmc/applications/acme/apps/mastra`):
 
 ```
 apps/mastra/
@@ -198,7 +198,7 @@ Create optional `.mastra-dev-config.json` in the skill directory:
 
 ```json
 {
-  "mastraAppPath": "/home/artsmc/applications/low-code/apps/mastra",
+  "mastraAppPath": "/home/artsmc/applications/acme/apps/mastra",
   "defaultModel": "openai/gpt-4-turbo",
   "defaultAgentInstructions": "You are a helpful AI assistant",
   "autoStartServer": false,
@@ -385,7 +385,7 @@ Test each command manually to verify behavior:
 Verify generated TypeScript compiles correctly:
 
 ```bash
-cd /home/artsmc/applications/low-code
+cd /home/artsmc/applications/acme
 
 # Generate test entities
 cd /home/artsmc/.claude/skills/mastra-dev
@@ -394,7 +394,7 @@ cd /home/artsmc/.claude/skills/mastra-dev
 ./skill.sh create-tool --name "test-tool"
 
 # Verify TypeScript compilation
-cd /home/artsmc/applications/low-code
+cd /home/artsmc/applications/acme
 npx tsc --noEmit
 
 # Expected: No errors
@@ -476,7 +476,7 @@ Templates use these placeholder patterns:
 - `{{agentId}}` - kebab-case entity name (e.g., `research-assistant`)
 - `{{agentDisplayName}}` - Human-readable name (e.g., `Research Assistant`)
 - `{{provider}}` - LLM provider (e.g., `anthropic`, `openai`)
-- `{{model}}` - Model identifier (e.g., `gpt-4`, `claude-3-5-sonnet-20241022`)
+- `{{model}}` - Model identifier (e.g., `gpt-4`, `claude-sonnet-5`)
 - `{{instructions}}` - Agent instructions text
 - `{{description}}` - Entity description
 - `{{tools}}` - Comma-separated tool IDs
@@ -577,7 +577,7 @@ def create_agent(name: str, model: str) -> dict:
 
 **Diagnosis:**
 ```bash
-cd /home/artsmc/applications/low-code
+cd /home/artsmc/applications/acme
 npx tsc --noEmit
 # Look for errors in generated files
 ```
@@ -621,7 +621,7 @@ head -1 skill.sh
 **Diagnosis:**
 ```bash
 # Check git diff
-cd /home/artsmc/applications/low-code
+cd /home/artsmc/applications/acme
 git diff apps/mastra/src/config/mastra.config.ts
 ```
 
@@ -653,7 +653,7 @@ git diff apps/mastra/src/config/mastra.config.ts
 ./skill.sh create-agent  # Should fail with helpful error
 
 # 3. Test generated code compiles
-cd /home/artsmc/applications/low-code
+cd /home/artsmc/applications/acme
 npx tsc --noEmit
 
 # 4. Clean up test files if any
@@ -679,8 +679,8 @@ When adding features, update:
 
 ### Internal Resources
 
-- **AIForge Monorepo:** `/home/artsmc/applications/low-code/`
-- **Mastra App:** `/home/artsmc/applications/low-code/apps/mastra/`
+- **Acme Monorepo:** `/home/artsmc/applications/acme/`
+- **Mastra App:** `/home/artsmc/applications/acme/apps/mastra/`
 - **Claude Code Skills:** `/home/artsmc/.claude/skills/`
 - **Custom Agents:** `/home/artsmc/.claude/agents/`
 
@@ -698,7 +698,7 @@ When adding features, update:
 
 ---
 
-**Maintainer:** AIForge Team
+**Maintainer:** Acme Team
 **Last Updated:** 2026-07-09
 **Version:** 1.1.0 (hub + satellites refactor)
 **Status:** Active

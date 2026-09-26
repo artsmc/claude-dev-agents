@@ -72,8 +72,8 @@ behavior probe loads headroom explicitly via `--mcp-config`.
 
 ```bash
 cd evals
-python3 judge_trigger_eval.py --model claude-opus-4-8   # triggering (precision/recall)
-python3 e2e_mcp_probe.py      --model claude-opus-4-8   # real compress round-trip
+python3 judge_trigger_eval.py --model claude-opus-5   # triggering (precision/recall)
+python3 e2e_mcp_probe.py      --model claude-opus-5   # real compress round-trip
 ```
 
 See the docstrings in each script for why they exist (the skill-creator

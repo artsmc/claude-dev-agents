@@ -1,0 +1,19 @@
+[
+  {"query": "the ask is to discuss and plan handling mastra threads at scale for p2p insight chat for 10k users", "should_trigger": true},
+  {"query": "the agent forgets everything between requests — wire up Memory with PostgresStore and keep the last 20 messages", "should_trigger": true},
+  {"query": "enable semantic recall so long conversations pull in relevant old messages, whats the topK/messageRange config", "should_trigger": true},
+  {"query": "define a working memory schema that tracks the user's profile and preferences across sessions", "should_trigger": true},
+  {"query": "observational memory vs working memory — which one auto-extracts facts from the conversation?", "should_trigger": true},
+  {"query": "move memory storage from LibSQLStore to postgres for prod, what breaks?", "should_trigger": true},
+  {"query": "how do resourceId and threadId relate? i want one memory per user shared across all their chat threads", "should_trigger": true},
+  {"query": "conversation history is blowing past the context window — how do i cap or compact message history in mastra", "should_trigger": true},
+  {"query": "list a user's previous chat threads and let them resume one with full history", "should_trigger": true},
+  {"query": "embed our docs into pinecone and give the agent a vector query tool over them", "should_trigger": false},
+  {"query": "whats the best chunk overlap for markdown docs before embedding", "should_trigger": false},
+  {"query": "add guardrails so the agent never returns PII in its responses", "should_trigger": false},
+  {"query": "use the memory mcp server to create entities and relations in the knowledge graph", "should_trigger": false},
+  {"query": "persist a suspended workflow run so it survives a server restart and can resume later", "should_trigger": false},
+  {"query": "the chat page should render tokens as they stream in from the agent", "should_trigger": false},
+  {"query": "the mastra service keeps OOMing, heap grows over time — find the memory leak", "should_trigger": false},
+  {"query": "quick save my progress to the memory bank, mark phase 3 as done", "should_trigger": false}
+]

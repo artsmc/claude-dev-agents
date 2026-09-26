@@ -1,0 +1,19 @@
+[
+  {"query": "deploy apps/mastra to production — express adapter or hono, and how do we run it behind our load balancer?", "should_trigger": true},
+  {"query": "add clerk auth to the mastra server so only signed-in users can hit the agent endpoints", "should_trigger": true},
+  {"query": "registerApiRoute a custom /health endpoint with logging middleware on the mastra server", "should_trigger": true},
+  {"query": "call the deployed mastra agents from the nextjs frontend — is MastraClient the right sdk for that?", "should_trigger": true},
+  {"query": "get mastra running on cloudflare workers, which deployer package do i need", "should_trigger": true},
+  {"query": "CORS errors when the web app on :3500 calls the mastra server on :3000, fix the server config", "should_trigger": true},
+  {"query": "we're moving the mastra service to azure — container or the serverless deployer, whats the production story", "should_trigger": true},
+  {"query": "protect the mastra api with better-auth plus rate limiting middleware", "should_trigger": true},
+  {"query": "mastra dev works locally but the built server 404s all agent routes in prod, whats different about the production server setup?", "should_trigger": true},
+  {"query": "containerize and set up CI/CD for the express api in apps/api — multi-stage dockerfile, github actions, deploy on merge to main", "should_trigger": false},
+  {"query": "is the production deploy actually live and serving the new version?", "should_trigger": false},
+  {"query": "deploy the nextjs web app to vercel with the right env vars", "should_trigger": false},
+  {"query": "SSE chat endpoint with chatRoute for the react UI", "should_trigger": false},
+  {"query": "startHTTP on MCPServer so external clients can consume our tools over http", "should_trigger": false},
+  {"query": "scaffold a new agent with custom tools and structured output", "should_trigger": false},
+  {"query": "give the agent an E2B sandbox so it can run untrusted code safely", "should_trigger": false},
+  {"query": "check the v1.6.2 deploy status on the render dashboard, by exact version", "should_trigger": false}
+]

@@ -31,7 +31,7 @@ Create, list, and analyze Mastra agents with intelligent scaffolding.
 ```bash
 /mastra-dev create-agent \
   --name "contract-analyzer" \
-  --model "anthropic/claude-3-5-sonnet-20241022" \
+  --model "anthropic/claude-sonnet-5" \
   --description "Federal contract analysis expert" \
   --instructions "You are an expert in analyzing federal contracts for compliance, risks, and key terms. Focus on FAR/DFARS requirements." \
   --tools "document-parser,sam-gov-lookup,far-compliance"
@@ -49,7 +49,7 @@ export const contractAnalyzerAgent = new Agent({
   instructions: `You are an expert in analyzing federal contracts for compliance, risks, and key terms. Focus on FAR/DFARS requirements.`,
   model: {
     provider: 'anthropic',
-    model: 'claude-3-5-sonnet-20241022'
+    model: 'claude-sonnet-5'
   },
   tools: ['document-parser', 'sam-gov-lookup', 'far-compliance']
 });
@@ -450,7 +450,7 @@ Analyze Mastra setup, debug workflow execution, and validate configurations.
 
 📊 AGENTS (3 found)
   ✅ contract-analyzer
-     Model: anthropic/claude-3-5-sonnet-20241022
+     Model: anthropic/claude-sonnet-5
      Tools: document-parser, sam-gov-lookup, far-compliance
      Status: Registered in mastra.config.ts
 
@@ -460,7 +460,7 @@ Analyze Mastra setup, debug workflow execution, and validate configurations.
      Status: Registered in mastra.config.ts
 
   ✅ data-analyst
-     Model: anthropic/claude-3-5-sonnet-20241022
+     Model: anthropic/claude-sonnet-5
      Tools: database-query, chart-generator
      Status: Registered in mastra.config.ts
 

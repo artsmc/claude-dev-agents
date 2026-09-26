@@ -1,0 +1,24 @@
+[
+  {"query": "audit every route for auth bugs before we ship this release, then write me one report", "should_trigger": true},
+  {"query": "go through each file in the routes folder and flag anything that's missing an auth check", "should_trigger": true},
+  {"query": "sweep the codebase for any leftover references to the old logger and list every hit", "should_trigger": true},
+  {"query": "i want one agent per package running the lint script, then combine the results into a single report", "should_trigger": true},
+  {"query": "kick this off — fan them out and verify each finding before it lands in the final report", "should_trigger": true},
+  {"query": "run this check in parallel across every service and tell me which ones still call the deprecated endpoint", "should_trigger": true},
+  {"query": "for each of the packages in this monorepo, run the migration script and report what happened", "should_trigger": true},
+  {"query": "across every endpoint in the api, confirm the rate limiter middleware is actually wired up", "should_trigger": true},
+  {"query": "we've got like 40 microservices and i need to know which ones still hit the old billing endpoint, split the checking up so it doesn't take forever", "should_trigger": true},
+  {"query": "can you check all routes for missing input validation and give me one consolidated writeup at the end", "should_trigger": true},
+  {"query": "run these 3 refactors in parallel right here, they don't touch the same files", "should_trigger": true},
+  {"query": "fan them out in parallel and have each one verify its own finding before you report back", "should_trigger": true},
+
+  {"query": "fix this one function so it stops throwing when the id is null", "should_trigger": false},
+  {"query": "rename this variable to something clearer, it's confusing as written", "should_trigger": false},
+  {"query": "what does this function actually do", "should_trigger": false},
+  {"query": "can you explain how the auth middleware works here", "should_trigger": false},
+  {"query": "will this change affect every user, or just the ones on the legacy plan?", "should_trigger": false},
+  {"query": "the gitlab pipeline is failing, check it and fix the build", "should_trigger": false},
+  {"query": "schedule a cron job to run the nightly report at 3am", "should_trigger": false},
+  {"query": "i need to offload entirely to mac-mini and desktop, this box should just be the orchestrator for battery's sake", "should_trigger": false},
+  {"query": "distribute the planning and effort among the fleet, use tmux and worktrees per ticket", "should_trigger": false}
+]

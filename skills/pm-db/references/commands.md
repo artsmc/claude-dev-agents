@@ -15,7 +15,7 @@ python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm
 
 # 3. Also import from monorepo job-queue (if applicable)
 python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm \
-  --job-queue-dir /home/artsmc/applications/low-code/job-queue
+  --job-queue-dir /home/artsmc/applications/acme/job-queue
 
 # 4. View what was imported
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py
@@ -27,20 +27,20 @@ python3 ~/.claude/skills/pm-db/scripts/generate_report.py
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py --format json
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py --format markdown
-python3 ~/.claude/skills/pm-db/scripts/generate_report.py --project aiforge
+python3 ~/.claude/skills/pm-db/scripts/generate_report.py --project acme
 ```
 
 If the database doesn't exist, tell the user to run init first.
 
 ### "I just ran /spec-plan, now track the tasks" → Import from Spec-Plan
 
-Spec-plan outputs land in `/home/artsmc/applications/low-code/job-queue/feature-*/docs/`.
+Spec-plan outputs land in `/home/artsmc/applications/acme/job-queue/feature-*/docs/`.
 PM-DB imports from that same location:
 
 ```bash
 # Import all specs from the monorepo job-queue
 python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm \
-  --job-queue-dir /home/artsmc/applications/low-code/job-queue
+  --job-queue-dir /home/artsmc/applications/acme/job-queue
 ```
 
 If the spec-plan output is in a non-standard location (e.g., a workspace dir),
@@ -53,10 +53,10 @@ from project_database import ProjectDatabase
 
 with ProjectDatabase() as db:
     # Create or find the project
-    project = db.get_project_by_name("aiforge")
+    project = db.get_project_by_name("acme")
     if not project:
-        project_id = db.create_project("aiforge", "AIForge platform",
-                                        "/home/artsmc/applications/low-code")
+        project_id = db.create_project("acme", "Acme platform",
+                                        "/home/artsmc/applications/acme")
     else:
         project_id = project['id']
 
@@ -114,7 +114,7 @@ Generates a status dashboard with project/phase/task metrics.
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py --format json
 python3 ~/.claude/skills/pm-db/scripts/generate_report.py --format markdown
-python3 ~/.claude/skills/pm-db/scripts/generate_report.py --project aiforge
+python3 ~/.claude/skills/pm-db/scripts/generate_report.py --project acme
 ```
 
 ### `migrate` — Run Migrations

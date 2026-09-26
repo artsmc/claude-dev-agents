@@ -25,6 +25,52 @@ Comprehensive code duplication detection and analysis for all programming langua
 /code-duplication --format json --output duplication-report.json
 ```
 
+## Converging sweep (loop-until-dry)
+
+`cli.py` is one pass: it runs each detector once and reports what that run found. When you need
+confidence that nothing is *left*, use the converging workflow instead —
+`workflows/code-duplication-loop-until-dry.js`. It wraps these same analyzers (it does not
+reimplement them) in rounds of finder agents, and keeps going until **K consecutive rounds surface
+nothing new** (default K=2), with a hard round cap as a backstop.
+
+```js
+Workflow({
+  scriptPath: '~/.claude/workflows/code-duplication-loop-until-dry.js',
+  args: {
+    repo_root: '/path/to/repo',
+    targets: ['src'],              // default ['.']
+    k_empty: 2,                    // consecutive empty rounds required to stop
+    max_rounds: 5,                 // hard backstop; exceeding it is reported, never hidden
+    max_judged_per_round: 4,
+    run_started_at: '<ISO timestamp — the sandbox has no clock>',
+  },
+})
+```
+
+Always by `scriptPath`, never by `name`: user-level workflows do not resolve in the named registry
+(`docs/graph-orchestration.md` §6).
+
+Each round is deduped **against every finding ever seen** — including ones an adversarial judge
+already rejected — not just against the survivors. That is the difference between a loop that runs
+dry and one that rediscovers, re-judges and re-rejects the same dead ends every round forever
+(FRS FR-16). The returned `seen_ledger` is the audit trail: every fingerprint, its disposition, the
+round it was first seen in, and every later round that re-surfaced it and had it dropped.
+
+Novel findings go through a refute-by-default judge before they are reported, so `result.findings`
+holds only what survived; rejected and never-judged findings are returned separately under
+`result.rejected` and `result.unverified` rather than folded in. Anything a cap dropped — the round
+cap, the per-batch cap, the judging budget, a dead finder node — is named in `result.disclosures`.
+
+**Which one to run:**
+
+| Use | When |
+|---|---|
+| `python3 scripts/cli.py <path>` | You want metrics, a heatmap, or a report *now*: duplication %, top offenders, cleanup potential. Deterministic, no agents, seconds. This is the default. |
+| `code-duplication-loop-until-dry.js` | You need exhaustiveness you can defend — pre-refactor scoping, a debt audit, "did we get all of it?" — and are willing to spend agents on rounds plus per-finding verification. |
+
+Do not reach for the workflow to re-run the metrics: one pass already gives you those, and the
+workflow's value is convergence and verification, not numbers.
+
 ## What This Skill Does
 
 Performs comprehensive duplicate detection to answer:

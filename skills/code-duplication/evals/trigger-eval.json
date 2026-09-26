@@ -1,0 +1,19 @@
+[
+  {"query": "run a duplication analysis on the codebase", "should_trigger": true},
+  {"query": "how much copy-pasted code do we have in apps/api?", "should_trigger": true},
+  {"query": "find duplicate code blocks across the services and suggest refactors", "should_trigger": true},
+  {"query": "pull the duplicate-block locations from the CPD report and dig into whats actually duplicated", "should_trigger": true},
+  {"query": "i swear we have the same validation logic pasted in like five controllers, can you confirm and quantify it", "should_trigger": true},
+  {"query": "check src/components for repeated patterns — structural dupes too, not just exact copies", "should_trigger": true},
+  {"query": "give me duplication metrics for the monorepo, i want numbers before the tech debt meeting", "should_trigger": true},
+  {"query": "are these two modules basically copies of each other? scan the repo for duplication", "should_trigger": true},
+  {"query": "DRY audit — where are we violating it worst in this codebase?", "should_trigger": true},
+  {"query": "assess the architecture quality of the api service in apps/api", "should_trigger": false},
+  {"query": "review the changed code for reuse and simplification opportunities, then apply the fixes", "should_trigger": false},
+  {"query": "run these 3 refactors in parallel right here, they don't touch the same files", "should_trigger": false},
+  {"query": "this duplicate button is useless. perhaps it should bring up a modal to duplicate the permissions to another role", "should_trigger": false},
+  {"query": "distribute this refactor across the fleet with tmux and worktrees", "should_trigger": false},
+  {"query": "we have duplicate rows in the users table, write a migration to dedupe the data", "should_trigger": false},
+  {"query": "lets plan out how we want to restructure the error-handling architecture across the apps", "should_trigger": false},
+  {"query": "enforce SRP and DRY with full test coverage on the code you write for these MRs", "should_trigger": false}
+]

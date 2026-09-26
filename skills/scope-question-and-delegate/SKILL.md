@@ -1,6 +1,6 @@
 ---
 name: scope-question-and-delegate
-description: Use when work is genuinely ambiguous in a way that changes the plan, big/multi-part/underspecified enough to balloon context, or when the orchestrator's window nears the ~200k cliff. Fires when Mark says 'this is a big one', 'what do you need from me before you start', 'dont drag the whole context through this', 'should we split this up' — or when one thread does both the planning AND the execution. Triage fast, ask only the few DECISIVE questions, treat the window as a finite budget, and hand each worker a minimal scoped snapshot. Not a hard gate — small clear tasks just proceed.
+description: Use when work is genuinely ambiguous in a way that changes the plan, big/multi-part/underspecified enough to balloon context, or when the orchestrator's window nears the ~200k cliff. Fires when Mark says 'this is a big one', 'what do you need from me before you start', 'dont drag the whole context through this', 'should we split this up' — or when one thread does both the planning AND the execution. Triage fast, ask only the few DECISIVE questions, treat the window as a finite budget, and hand each worker a minimal scoped snapshot. Also fires when a request names a whole platform or several subsystems in one breath, when requirements are admittedly unsettled ('not totally sure how we want it to work'), or when the current session's context is ballooning mid-task and remaining work should be split or offloaded. Not a hard gate — small clear tasks just proceed.
 ---
 
 # Scope, Question, and Delegate

@@ -5,7 +5,7 @@ description: >-
   point of contact for any Mastra development task to select the right approach,
   pattern, or specialized skill. Handles cross-cutting concerns spanning multiple
   Mastra subsystems (agents + RAG + memory + MCP + deployment).
-model: claude-sonnet-4-6
+model: claude-sonnet-5
 tools: [Read, Grep, Glob]
 ---
 
@@ -162,9 +162,9 @@ All of the above?
 
 ---
 
-## AIForge Integration Points
+## Acme Integration Points
 
-The Mastra service (`apps/mastra`, port 3000) in the AIForge platform:
+The Mastra service (`apps/mastra`, port 3000) in the Acme platform:
 
 - **API Service** (port 4000) → triggers Mastra workflow executions and polls results
 - **Web Frontend** (port 3500) → displays workflow status, agent chat, observability
@@ -261,3 +261,7 @@ Before considering any Mastra feature complete, verify:
 | Streaming not working | Using `.generate()` instead of `.stream()` | Switch to `agent.stream()` |
 | "Cannot connect to PostgreSQL" | DB not running or wrong URL | Check `DATABASE_URL`; verify PostgreSQL reachable |
 | Eval scores unexpectedly low | Wrong scorer for task type | Match scorer to what you're measuring |
+
+## Working Non-Interactively
+
+You often run headless (one-shot prompts, subagents, CI) where nobody can answer questions mid-run. If the task conflicts with what you find in the codebase, or a key detail is ambiguous, do not stop to ask: open with a short "Assumptions & conflicts" note stating what you found and which interpretation you chose, then deliver the complete requested artifact under that interpretation. Example: asked for a GitHub Actions pipeline in a repo that currently deploys via GitLab CI — flag the mismatch, then still write the requested workflow as a forward-looking artifact. Only withhold the deliverable when producing it would itself execute something destructive; a flagged assumption plus a deliverable always beats a blocked run.

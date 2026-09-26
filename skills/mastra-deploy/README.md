@@ -35,6 +35,6 @@ Description always in context (~150 chars); SKILL.md body loads on trigger (~1k 
 
 ## Related skills
 
-- `/mastra-dev` — CLI hub; its `server start|stop|status` commands manage the local AIForge server
+- `/mastra-dev` — CLI hub; its `server start|stop|status` commands manage the local Acme server
 - `/mastra-streaming` — SSE/AI SDK routes if the deployment serves streaming UIs
 - `/mastra-mcp-tools` — exposing agents over MCP instead of HTTP

@@ -1,6 +1,6 @@
 ---
 name: mastra-deploy
-description: Mastra Deployment and Server guide - server adapters, authentication, middleware, client SDK, cloud providers, and production deployment
+description: Mastra Deployment and Server guide - server adapters, authentication, middleware, client SDK, cloud providers, and production deployment. Covers registerApiRoute custom endpoints, server middleware, CORS config, MastraClient calls from Next.js/React frontends, auth providers, and cloud/serverless targets (Vercel, Cloudflare, AWS, Azure).
 ---
 
 # Mastra Deployment and Server Configuration

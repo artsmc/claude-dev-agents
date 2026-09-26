@@ -271,7 +271,7 @@ Your assigned task: [task description]
 [Specific code patterns they'll need]
 
 ## Files to Work With
-- [List specific file paths in /home/artsmc/applications/low-code/apps/mastra/]
+- [List specific file paths in /home/artsmc/applications/acme/apps/mastra/]
 
 ## Acceptance Criteria
 - [ ] [Specific, testable criteria]
@@ -344,11 +344,11 @@ When this skill is invoked:
 - ALWAYS inject relevant skill knowledge into agent prompts
 - PREFER parallel execution groups over sequential when possible
 - ALWAYS include a QA/testing task
-- ALWAYS reference the AIForge monorepo paths:
-  - Mastra app: `/home/artsmc/applications/low-code/apps/mastra`
-  - API app: `/home/artsmc/applications/low-code/apps/api`
-  - Web app: `/home/artsmc/applications/low-code/apps/web`
-  - Microsandbox: `/home/artsmc/applications/low-code/apps/microsandbox`
+- ALWAYS reference the Acme monorepo paths:
+  - Mastra app: `/home/artsmc/applications/acme/apps/mastra`
+  - API app: `/home/artsmc/applications/acme/apps/api`
+  - Web app: `/home/artsmc/applications/acme/apps/web`
+  - Microsandbox: `/home/artsmc/applications/acme/apps/microsandbox`
 
 ### Available Skills for Reference
 | Skill | Invoke | Domain |

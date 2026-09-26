@@ -116,7 +116,10 @@ STANDARD-SPEC (FRD + TR + task-list)
 
 FULL-SPEC (FRD + FRS + GS + TR + task-list)
   Signal ANY of:
-  - 3+ apps affected
+  - 3+ apps affected IN A STRUCTURAL WAY (new architecture, new contracts
+    in each app) — in this monorepo most features graze API+Web+Mastra,
+    so mere cross-app touch-points do NOT count; only escalate on app
+    count when each app needs its own designed surface
   - New architectural pattern or system
   - Security-sensitive (auth, RBAC, encryption, PII)
   - Estimated 15+ implementation tasks
@@ -124,6 +127,10 @@ FULL-SPEC (FRD + FRS + GS + TR + task-list)
   - Compliance implications (FedRAMP, NIST, Section 508)
   Examples: SSO with MFA, workflow execution engine, real-time
             collaboration, multi-tenant data isolation
+
+  Tie-breaker: if the request matches a STANDARD example above (file
+  upload, notifications, search, profile management), stay STANDARD even
+  when one full-tier signal fires — the examples are the stronger signal.
 ```
 
 ### Jev Second Opinion (advisory, `hooks/system-one/triage-gate.md`)

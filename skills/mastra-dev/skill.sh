@@ -22,7 +22,7 @@ SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPTS_DIR="${SKILL_DIR}/scripts"
 
 # Monorepo root
-MONOREPO_ROOT="/home/artsmc/applications/low-code"
+MONOREPO_ROOT="/home/artsmc/applications/acme"
 MASTRA_APP="${MONOREPO_ROOT}/apps/mastra"
 
 ################################################################################
@@ -51,7 +51,7 @@ validate_python() {
 validate_mastra_app() {
   if [[ ! -d "$MASTRA_APP" ]]; then
     echo -e "${RED}ERROR: Mastra app not found at $MASTRA_APP${NC}" >&2
-    echo "This skill requires the AIForge monorepo at $MONOREPO_ROOT" >&2
+    echo "This skill requires the Acme monorepo at $MONOREPO_ROOT" >&2
     exit 2
   fi
 

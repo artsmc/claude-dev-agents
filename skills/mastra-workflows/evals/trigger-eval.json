@@ -1,0 +1,19 @@
+[
+  {"query": "our current workflow waits for all documents to upload before moving to the next step and it bottlenecks — can we break it up to run per doc instead of per batch?", "should_trigger": true},
+  {"query": "how do i add a suspend/resume approval step to the document review workflow, with a resumeSchema for the reviewer's decision", "should_trigger": true},
+  {"query": ".branch vs .parallel — one step needs to conditionally route based on the classification result", "should_trigger": true},
+  {"query": "the run failed at step 3, can i restart from that step instead of rerunning everything? something about time travel debugging", "should_trigger": true},
+  {"query": "createStep input schema doesnt match the previous step's output, how do i .map between them", "should_trigger": true},
+  {"query": "add a foreach over the uploaded files in apps/mastra/src/workflows/ingest.ts", "should_trigger": true},
+  {"query": "if sqs becomes a bottleneck whats the better approach, please verify against mastra's own latest docs on human-in-the-loop and control-flow", "should_trigger": true},
+  {"query": "need a dowhile loop that keeps polling the external api until status is complete, then sleep 24h before the follow-up step", "should_trigger": true},
+  {"query": "how do i share state across steps in a run without threading it through every single input/output schema", "should_trigger": true},
+  {"query": "write a github actions workflow that deploys to ECS on merge to main", "should_trigger": false},
+  {"query": "first just examine the foundation — do we have inngest workflows already set up?", "should_trigger": false},
+  {"query": "hook run.stream events into an SSE endpoint the react frontend consumes via the ai sdk", "should_trigger": false},
+  {"query": "give the classifier agent structured output and a couple of custom tools", "should_trigger": false},
+  {"query": "whats the best chunking strategy for HTML docs before we embed them into qdrant", "should_trigger": false},
+  {"query": "configure working memory so the assistant tracks the user's todo list across the session", "should_trigger": false},
+  {"query": "run experiments comparing two prompt variants of the summarizer using the builtin scorers", "should_trigger": false},
+  {"query": "register the workflow as an MCP tool with MCPServer so cursor can invoke it", "should_trigger": false}
+]

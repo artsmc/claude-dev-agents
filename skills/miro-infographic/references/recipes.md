@@ -60,7 +60,7 @@ Creates a visual overview of key metrics with a supporting data table.
 
 **Example title doc:**
 ```markdown
-# 🚀 AIForge Platform Dashboard
+# 🚀 Acme Platform Dashboard
 **Period:** Q1 2026 | **Status:** 🟢 Healthy | **Team:** Platform Engineering
 ```
 

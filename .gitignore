@@ -6,6 +6,14 @@ mcp_servers.json
 .credentials.json
 .env
 *.env.local
+config.json
+policy-limits.json
+mcp-needs-auth-cache.json
+.last-update-result.json
+
+# Transient skill workspaces (evals, iterations, run logs) — not tracked content
+*-workspace/
+!skills/mastra-workspace/
 
 # Backup files (may contain secrets)
 backups/
@@ -52,4 +60,3 @@ __pycache__/
 
 # Keep only agents and commands folders
 # along with documentation
-/lib/generated/prisma

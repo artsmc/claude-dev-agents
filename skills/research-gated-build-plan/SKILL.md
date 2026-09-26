@@ -1,6 +1,6 @@
 ---
 name: research-gated-build-plan
-description: Use at the START of anything sizable, BEFORE writing code — when Mark says 'lets start the planning', 'I want to do some deep research', 'what does complete look like / what tickets remain / what are our current gaps', or 'do we already have a harness for this / is there a system we can use?'. Inventory what exists, scope the gap, persist research as artifacts, gate phases on human checkpoints. Decides WHETHER and HOW to enter the execution skills (start-phase-plan, feature-new); run it first.
+description: Use at the START of anything sizable, BEFORE writing code — when Mark says 'lets start the planning', 'I want to do some deep research', 'what does complete look like / what tickets remain / what are our current gaps', or 'do we already have a harness for this / is there a system we can use?'. Inventory what exists, scope the gap, persist research as artifacts, gate phases on human checkpoints. Also fires on 'what's left / which tickets remain and in what order', on 'first check the foundation — do we already have X set up?', and on any inventory-what-exists-before-we-build ask, for any project. Decides WHETHER and HOW to enter the execution skills (start-phase-plan, feature-new); run it first.
 ---
 
 # Research-Gated Build Plan

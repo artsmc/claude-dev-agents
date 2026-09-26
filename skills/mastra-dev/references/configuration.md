@@ -1,6 +1,6 @@
 # Mastra Dev Configuration, App Integration, and Templates
 
-> Part of the `mastra-dev` skill. .mastra-dev-config.json options, integration with the AIForge Mastra app (directory structure, auto-registration, development workflow), and the four code-generation templates with their variables. Moved verbatim from SKILL.md.
+> Part of the `mastra-dev` skill. .mastra-dev-config.json options, integration with the Acme Mastra app (directory structure, auto-registration, development workflow), and the four code-generation templates with their variables. Moved verbatim from SKILL.md.
 
 ## Configuration
 
@@ -9,7 +9,7 @@ The skill supports optional configuration via `.mastra-dev-config.json` in your 
 ```json
 {
   "mastraPath": "apps/mastra",
-  "defaultModel": "anthropic/claude-3-5-sonnet-20241022",
+  "defaultModel": "anthropic/claude-sonnet-5",
   "defaultProvider": "anthropic",
   "serverPort": 6000,
   "studioPort": 4111,
@@ -43,7 +43,7 @@ The skill supports optional configuration via `.mastra-dev-config.json` in your 
 
 ## Integration with Mastra App
 
-This skill integrates seamlessly with the existing Mastra app at `/home/artsmc/applications/low-code/apps/mastra`:
+This skill integrates seamlessly with the existing Mastra app at `/home/artsmc/applications/acme/apps/mastra`:
 
 ### Directory Structure
 
@@ -157,14 +157,14 @@ The skill uses four TypeScript templates for code generation:
 - `{{description}}` - Agent description
 - `{{instructions}}` - Agent behavior instructions
 - `{{provider}}` - LLM provider (e.g., "anthropic", "openai")
-- `{{model}}` - Model name (e.g., "claude-3-5-sonnet-20241022")
+- `{{model}}` - Model name (e.g., "claude-sonnet-5")
 - `{{tools}}` - Comma-separated tool IDs
 
 **Example Usage:**
 ```bash
 /mastra-dev create-agent \
   --name "contract-analyzer" \
-  --model "anthropic/claude-3-5-sonnet-20241022" \
+  --model "anthropic/claude-sonnet-5" \
   --description "Federal contract analysis expert"
 ```
 

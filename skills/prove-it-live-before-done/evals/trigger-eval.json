@@ -1,6 +1,6 @@
 [
   {
-    "query": "you said the email feature is done \u2014 did an actual email send to artsmc88@gmail.com or just the toast?",
+    "query": "you said the email feature is done \u2014 did an actual email send to dev@example.com or just the toast?",
     "should_trigger": true
   },
   {

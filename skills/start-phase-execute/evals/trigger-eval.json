@@ -1,0 +1,20 @@
+[
+  {"query": "execute the plan at ./job-queue/feature-onboarding/tasks.md — fresh start, we havent run any of it yet", "should_trigger": true},
+  {"query": "execute the tasks in job-queue/feature-notifications/docs/task-list.md", "should_trigger": true},
+  {"query": "execute the task list now, run the implementation waves", "should_trigger": true},
+  {"query": "plan's approved — start building, run the tasks in parallel with a team of agents", "should_trigger": true},
+  {"query": "/start-phase-execute-team ./planning/tasks.md", "should_trigger": true},
+  {"query": "run the implementation for feature-search, the task list is ready and already reviewed", "should_trigger": true},
+  {"query": "kick off execution with quality gates, use --team for the independent tasks", "should_trigger": true},
+  {"query": "task list passed review, execute it sequentially and track the runs in pm-db", "should_trigger": true},
+  {"query": "start on wave 1 of the tasks we planned yesterday, quality gate after each one", "should_trigger": true},
+  {"query": "review these tasks for parallelism and complexity before we run them", "should_trigger": false},
+  {"query": "build this feature end to end: user avatar uploads with S3 storage", "should_trigger": false},
+  {"query": "resume feature-csv-import where it stopped, dont re-run the tasks that already passed quality gates", "should_trigger": false},
+  {"query": "spec out the notification preferences feature for apps/web before anyone writes code", "should_trigger": false},
+  {"query": "whats the status of the feature work, show me a progress dashboard", "should_trigger": false},
+  {"query": "distribute the planning and effort among the fleet, use tmux and worktrees per ticket", "should_trigger": false},
+  {"query": "run a quality check on the TR.md and task-list.md the spec-writer produced, are the tasks actually atomic?", "should_trigger": false},
+  {"query": "run the test suite and tell me if anything fails", "should_trigger": false},
+  {"query": "do we already have a harness for running these eval tasks or do we need to build one", "should_trigger": false}
+]

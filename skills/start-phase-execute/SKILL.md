@@ -28,6 +28,7 @@ Execute a task list with parallel waves, agent delegation, and quality gates.
 /start-phase execute /path/to/task-list.md "Focus on type safety"
 /start-phase execute /path/to/task-list.md --team        # force team mode
 /start-phase execute /path/to/task-list.md --sequential  # force solo mode
+/start-phase execute /path/to/task-list.md --graph       # force graph mode (dependency-streamed Workflow execution; forced-only, never auto-detected)
 ```
 
 ## Workflow Overview

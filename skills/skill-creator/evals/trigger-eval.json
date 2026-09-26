@@ -1,0 +1,19 @@
+[
+  {"query": "I want to make a new skill that wraps our prisma migration review workflow, help me scaffold it", "should_trigger": true},
+  {"query": "the miro-diagram skill keeps missing obvious asks — rewrite its description so it triggers more reliably", "should_trigger": true},
+  {"query": "run the evals for the gitlab-maintainer skill and show me the review page so i can grade the outputs", "should_trigger": true},
+  {"query": "can you package our standup-notes process into a skill so any session can run it?", "should_trigger": true},
+  {"query": "the spec-plan skill has gotten bloated, tighten up the instructions and re-test it against a few prompts", "should_trigger": true},
+  {"query": "draft some test prompts for the new sonarcube skill and run claude against them in the background", "should_trigger": true},
+  {"query": "trigger-eval.json for jira-reader needs more near-miss negatives, add some and rerun that skill's eval", "should_trigger": true},
+  {"query": "measure variance on the code-duplication skill — same prompt 5 runs, how consistent is it?", "should_trigger": true},
+  {"query": "turn the deploy runbook in job-queue/ into a proper skill with a couple quantitative evals", "should_trigger": true},
+  {"query": "there have been new models released, re-run the benchmarks across all our agents and skills", "should_trigger": false},
+  {"query": "are skills triggering correctly across the whole roster? whats our false-fire rate", "should_trigger": false},
+  {"query": "which model should the orchestrator run on, sonnet or opus?", "should_trigger": false},
+  {"query": "from now on whenever i say quick save, automatically run memory-bank-update --quick", "should_trigger": false},
+  {"query": "add a permission so npm test doesnt prompt me every time", "should_trigger": false},
+  {"query": "did devops get worst? devops (Sonnet 5 vs   │ 0/6 │ 6/6", "should_trigger": false},
+  {"query": "lets test the new sonarcube skill how do i call it", "should_trigger": false},
+  {"query": "set up mastra evals with a custom scorer for our RAG pipeline and wire it into CI", "should_trigger": false}
+]

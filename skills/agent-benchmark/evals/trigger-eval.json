@@ -1,0 +1,20 @@
+[
+  {"query": "there have been new models release and i have not updated my agents or skills and run new benchmarks. i know we have decided to run sonnet as the orchestror lets continue to benchmark and improve it", "should_trigger": true},
+  {"query": "did the new model make our agents better or worse?", "should_trigger": true},
+  {"query": "did devops get worst?  devops (Sonnet 5 vs   │ 0/6 │ 6/6", "should_trigger": true},
+  {"query": "have we also explored skills and their benchmarks?", "should_trigger": true},
+  {"query": "analzing conversation history im going to need evals and benchmarks and optimizations across all skills", "should_trigger": true},
+  {"query": "is there opprotunity to use haiku model for more task?", "should_trigger": true},
+  {"query": "are skills triggering correctly or are some firing on queries they shouldnt?", "should_trigger": true},
+  {"query": "i just rewrote a bunch of the agent definitions — validate the changes actually improved things before we commit", "should_trigger": true},
+  {"query": "whats our per-skill recall and false-fire rate looking like after those description edits", "should_trigger": true},
+  {"query": "optimize the description of the pm-db skill so it triggers better", "should_trigger": false},
+  {"query": "create a new skill that wraps terraform plan reviews", "should_trigger": false},
+  {"query": "run the evals for the miro-diagram skill and show me the review html", "should_trigger": false},
+  {"query": "when claude stops show a desktop notification, can you set that up", "should_trigger": false},
+  {"query": "add bq permission to global settings so it stops prompting", "should_trigger": false},
+  {"query": "benchmark the API endpoints for latency under load, say 500 concurrent users", "should_trigger": false},
+  {"query": "effectively does this model allow for 1000s of users at a time to hit the request?", "should_trigger": false},
+  {"query": "set my default model to opus in the config", "should_trigger": false},
+  {"query": "wire mastra scorers into CI so every workflow run gets graded", "should_trigger": false}
+]

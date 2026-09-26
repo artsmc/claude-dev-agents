@@ -48,6 +48,7 @@ Decide which workflow the user is asking for. Phrases overlap, so read intent br
 | "what's on the MR?", "did anyone review my MR?", "what did the reviewer say?" | **Read MR review threads** (reference: `references/mr-review.md`) |
 | "address the review comments", "respond to the reviewer", "fix what they asked for" | **Respond to MR feedback** (reference: `references/mr-review.md`) |
 | "approve the MR", "request changes on this MR", "lgtm, ship it" | **Cast MR vote** (reference: `references/mr-review.md`) |
+| "is the quality gate passing?", "check sonar / sonarqube", "any new code smells / vulnerabilities / hotspots?" | **SonarQube quality-gate check** (below) |
 
 If intent is genuinely unclear (e.g., "look at the MR"), state what you're about to do in one sentence and proceed — don't ask a clarifying question for something the user can correct cheaply.
 
@@ -107,6 +108,17 @@ glab mr note <mr> --note "Requesting changes: ..."  # informal request-changes (
 ```
 
 Don't approve your own MR — GitLab blocks it anyway, but more importantly the user is asking you to *act as the maintainer reviewing someone else's MR*. If the current branch's MR was authored by the same user the token belongs to, surface that and ask whether they really mean approve-on-someone-else's-MR or merge-my-own.
+
+## Workflow 4: SonarQube quality-gate check
+
+Needs the `sonarqube` MCP server registered (see `INSTALL.md` if `mcp__sonarqube__*` tools aren't available — restart Claude Code after registering). No auth token is required; a connection failure means you're off the required network (check VPN), not a config problem.
+
+1. **Resolve the project key.** It's often the same slug as the GitLab project path, but don't assume — confirm with `mcp__sonarqube__sonarqube_project` (`action: "search"`, `query: <repo name>`) if you haven't checked this project's key before.
+2. **Check the gate itself** — `mcp__sonarqube__sonarqube_quality_gate` (`action: "project_status"`, `project_key`, and `branch` or `pull_request` if not checking the main branch). This gives the pass/fail verdict and which conditions failed.
+3. **If it failed**, pull specifics rather than reporting just "gate failed": `sonarqube_issue` search scoped to new code, `sonarqube_hotspot` search for `TO_REVIEW`, and `sonarqube_measure` for the exact numbers behind each failed condition.
+4. **Report using the fixed template in `references/sonarqube.md`** — every run, pass or fail, renders the same way: one-line verdict first, then tables (icons per the key in that file), then a short plain-language story. Don't invent an ad hoc format; read that file if you haven't already this session.
+
+This workflow is **read-only by default** — it reports gate status and issues but does not resolve issues, change hotspot status, edit quality gate conditions, or otherwise mutate SonarQube state. Those are consequential shared-state changes; if the user explicitly asks to resolve/dismiss an issue or mark a hotspot reviewed, confirm the specific issue/hotspot key and action before calling the corresponding write action (`sonarqube_issue` `transition`/`bulk_change`, `sonarqube_hotspot` `change_status`).
 
 ## What this skill won't do
 

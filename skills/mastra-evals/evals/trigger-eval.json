@@ -1,0 +1,19 @@
+[
+  {"query": "add an answer relevancy scorer to the support agent and log the scores to mastra storage", "should_trigger": true},
+  {"query": "write a custom scorer with createScorer that checks the sql the agent generates actually parses", "should_trigger": true},
+  {"query": "set up runEvals with a dataset so we can benchmark the rag agent before and after the prompt change", "should_trigger": true},
+  {"query": "we need agent evals in the gitlab pipeline — fail CI if faithfulness drops below 0.8", "should_trigger": true},
+  {"query": "whats the import path difference between the llm scorers and code scorers in @mastra/evals", "should_trigger": true},
+  {"query": "compare two model choices for the summarizer agent in an experiment, same dataset, show me the deltas", "should_trigger": true},
+  {"query": "build a reproducible eval dataset for the invoice agent so regressions actually show up before release", "should_trigger": true},
+  {"query": "measure hallucination and toxicity on the chat agent outputs with the built-in mastra scorers", "should_trigger": true},
+  {"query": "hook scorers onto the agent so every generate call gets sampled and scored at like 10%", "should_trigger": true},
+  {"query": "run the skill trigger benchmark and check per-skill recall and false fires", "should_trigger": false},
+  {"query": "write jest tests for the express routes in apps/api, the auth middleware has no coverage", "should_trigger": false},
+  {"query": "add a guardrail processor that blocks PII from ever leaving the agent's responses", "should_trigger": false},
+  {"query": "the agent keeps forgetting earlier messages — tune semanticRecall topK and message history", "should_trigger": false},
+  {"query": "analzing conversation history im going to need evals and benchmarks and optimizations across all skills", "should_trigger": false},
+  {"query": "add a reranker to the retrieval step so the rag answers stop drifting off topic", "should_trigger": false},
+  {"query": "plan the team and task waves for building the eval infrastructure in apps/mastra", "should_trigger": false},
+  {"query": "stream the agent's full reasoning to the UI so we can watch quality issues happen live", "should_trigger": false}
+]

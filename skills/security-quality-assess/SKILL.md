@@ -1,6 +1,6 @@
 ---
 name: security-quality-assess
-description: Automated security vulnerability scanning for Python and JavaScript/TypeScript codebases. Detects OWASP Top 10 vulnerabilities, hardcoded secrets, injection risks, and known CVEs with actionable remediation guidance.
+description: Automated security vulnerability scanning for Python and JavaScript/TypeScript codebases. Detects OWASP Top 10 vulnerabilities, hardcoded secrets, injection risks, and known CVEs with actionable remediation guidance. This is the whole-codebase automated scan; reviewing a specific PR, branch diff, or auth change for security issues is /security-review or the security-auditor agent instead.
 ---
 
 # Security Quality Assessment Skill
@@ -61,6 +61,58 @@ The tool uses exit codes for CI/CD integration:
 ## Suppression System
 
 Suppress false positives with an audit trail via `.security-suppress.json` (entries support expiration dates and approver fields). Read `references/configuration.md` for the file format, matching precedence, and expiration rules when suppressing findings.
+
+## Workflow verify (diverse-lens false-positive reduction)
+
+`scripts/assess.py` is a deterministic pattern-matcher — it has no way to tell a real vulnerability
+from a docstring that happens to mention one, or a sanitized call that happens to match a risky API
+name. For a lower-false-positive report, wrap its output in the diverse-lens verify graph:
+`workflows/security-quality-assess-verify.js`, invoked via
+`Workflow({ scriptPath: '~/.claude/workflows/security-quality-assess-verify.js' })` (never by
+name — see `docs/graph-orchestration.md` §6). It does not re-scan anything; it takes assess.py's
+own findings as input, one grounding agent per file re-reads the real code, then three
+distinct-lens verifiers (correctness / security / reproduces) each try to REFUTE every finding,
+defaulting to refuted under uncertainty. A finding reaches the report only on majority
+non-refutation (FRS FR-14).
+
+Because assess.py has no `--format json` flag, obtain the findings array (reusing assess.py's own
+internal pipeline, not a reimplementation of it) with:
+
+```bash
+cd skills/security-quality-assess && python3 -c "
+import sys, json; sys.path.insert(0, '.')
+from pathlib import Path
+from scripts.assess import parse_all_files, run_analyzers, handle_suppressions, build_assessment_result
+from lib.discovery import discover_source_files, discover_lockfiles, parse_gitignore
+p = Path('<project_path>').resolve()
+gi = parse_gitignore(p); errors = []
+src = discover_source_files(p, gi); lock = discover_lockfiles(p)
+parsed = parse_all_files(src, lock, p, errors=errors)
+findings = run_analyzers(parsed, skip_osv=True, errors=errors)
+filtered, suppressed = handle_suppressions(findings, p, None)
+result = build_assessment_result(project_path=p, files_analyzed=len(src), scan_duration=0.0, findings=filtered, suppressed_count=suppressed, errors=errors)
+print(json.dumps([f.to_dict() for f in result.findings]))
+"
+```
+
+then pass that array as `args.findings` (plus `repo_root` and `project_path`) to the workflow.
+
+**When to use the plain analyzer vs the verify graph:**
+- Plain `assess.py` — fast, deterministic, CI-gate-friendly (`--skip-osv`, exit codes). Use it for
+  routine scans, pre-commit checks, and anywhere a human will triage the report anyway.
+- The verify graph — costs one grounding agent per file plus 3 verifier agents per finding (bounded
+  by `args.max_findings`, default 15, to stay within the ~15-agent session guideline; anything
+  excluded by the bound is disclosed, never silently dropped, per FRS FR-17). Use it when the
+  finding set is going into an automated gate or a report a human will act on without re-checking
+  each line themselves, and false positives are costly to chase down.
+
+Measured on the skill's own fixtures (`tests/fixtures/`, ground-truthed by
+`expected_findings.json`): the raw analyzer produced 21 findings across the four pattern-detection
+fixtures (secrets/auth/xss/injection) plus 34 across `lockfiles/package-lock.json`. The verify pass
+removed 3 of the 21 (a docstring mis-match and a DOMPurify-sanitized call, both refuted 3/3 by all
+lenses) and 1 of the 34 (a duplicate CVE re-listing, refuted 2/3), with every finding present in
+`expected_findings.json` retained. Full methodology and numbers:
+`~/.claude/job-queue/feature-graph-orchestration/docs/planning/task-updates/task-15-diverse-lens-verify.md`.
 
 ## Common Workflows
 

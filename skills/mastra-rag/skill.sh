@@ -317,7 +317,7 @@ Mastra supports 13+ vector store backends. Each requires its own package.
 | Cloudflare Vectorize| @mastra/vectorize        | Cloudflare Workers                |
 | Couchbase           | @mastra/couchbase        | Multi-model database              |
 
-### PgVector (Recommended for AIForge)
+### PgVector (Recommended for Acme)
 
 ```typescript
 import { PgVector } from '@mastra/pg';

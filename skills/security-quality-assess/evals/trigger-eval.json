@@ -1,0 +1,19 @@
+[
+  {"query": "scan this codebase for OWASP top 10 issues and give me a report", "should_trigger": true},
+  {"query": "can you check the repo for hardcoded secrets before we make it public?", "should_trigger": true},
+  {"query": "run a security scan on apps/api and give me remediation steps for anything you find", "should_trigger": true},
+  {"query": "do we have any known CVEs in our dependencies?", "should_trigger": true},
+  {"query": "check for sql injection risks across the express app", "should_trigger": true},
+  {"query": "how secure is this codebase really — i want a vulnerability report with severities", "should_trigger": true},
+  {"query": "before the compliance audit i need an automated vuln scan of the python service", "should_trigger": true},
+  {"query": "sweep the whole monorepo for injection risks and leaked credentials, anything committed that shouldnt be", "should_trigger": true},
+  {"query": "/security-assess .", "should_trigger": true},
+  {"query": "run a security review of the pending changes on this branch", "should_trigger": false},
+  {"query": "review the auth PR for RBAC issues before we merge it", "should_trigger": false},
+  {"query": "dispatch a security-auditor agent to review the fail-closed contract-scoping logic on feat/TEAM-3980", "should_trigger": false},
+  {"query": "https://gitlab.example.com/someuser/example-project/-/merge_requests/870/reports/security-scan what got missed?", "should_trigger": false},
+  {"query": "do we need to update anything in AWS policy or is everything covered in terraform, we good on secret manager values?", "should_trigger": false},
+  {"query": "assess the architecture quality — coupling, circular deps, give me a score", "should_trigger": false},
+  {"query": "sonarqube quality gate is failing on !897, whats the story with the gate", "should_trigger": false},
+  {"query": "the security-scan job in the pipeline is red, diagnose and get it green", "should_trigger": false}
+]

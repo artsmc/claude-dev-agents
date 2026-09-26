@@ -17,7 +17,7 @@ SQLite-based tracking for the full development lifecycle: specs → phases → t
 PM-DB tracks work in a hierarchy:
 
 ```
-Project (e.g., "aiforge")
+Project (e.g., "acme")
   └─ Phase (e.g., "file-upload-feature")
        └─ Plan (approved task breakdown)
             └─ Tasks (atomic work items with waves/dependencies)
@@ -47,7 +47,7 @@ PM-DB connects to other skills in the workflow:
 ```
 
 **Key paths:**
-- Spec-plan output: `/home/artsmc/applications/low-code/job-queue/feature-*/docs/`
+- Spec-plan output: `/home/artsmc/applications/acme/job-queue/feature-*/docs/`
 - PM-DB database: `~/.claude/projects.db`
 - Python API: `~/.claude/lib/project_database.py`
 
@@ -59,7 +59,7 @@ from project_database import ProjectDatabase
 with ProjectDatabase() as db:
     # Projects
     projects = db.list_projects()
-    project = db.get_project_by_name("aiforge")
+    project = db.get_project_by_name("acme")
 
     # Phases
     phases = db.list_phases(project_id=1)
@@ -95,7 +95,7 @@ Advanced: `agent_context_cache`, `agent_invocations`, `agent_file_reads`, `check
 
 **"No projects found"** → Run import: `python3 ~/.claude/skills/pm-db/scripts/import_specs.py --auto-confirm`
 
-**"Import found nothing"** → Check the job-queue path. Default is `~/.claude/job-queue/`. For the monorepo, add `--job-queue-dir /home/artsmc/applications/low-code/job-queue`
+**"Import found nothing"** → Check the job-queue path. Default is `~/.claude/job-queue/`. For the monorepo, add `--job-queue-dir /home/artsmc/applications/acme/job-queue`
 
 **"Which import script?"** → `import_specs.py` for spec files, `import_phases.py` for structured phases
 

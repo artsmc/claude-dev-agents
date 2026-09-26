@@ -1,0 +1,20 @@
+[
+  {"query": "update the memory bank with everything we just shipped", "should_trigger": true},
+  {"query": "quick save my progress — mark the login task as done in the memory bank", "should_trigger": true},
+  {"query": "save my progress, im stopping for the day", "should_trigger": true},
+  {"query": "we just finished the big auth refactor, sync all the memory bank files", "should_trigger": true},
+  {"query": "mark this task as done and note where I left off for next session", "should_trigger": true},
+  {"query": "the architecture changed a lot this sprint — refresh the memory bank so it reflects the new patterns", "should_trigger": true},
+  {"query": "update /memory-bank-update && /document-hub-update", "should_trigger": true},
+  {"query": "quick save before I head to the gym, record that phase 3 wrapped up", "should_trigger": true},
+  {"query": "activeContext is way out of date, bring it current with what we did today", "should_trigger": true},
+  {"query": "where did I leave off? catch me up", "should_trigger": false},
+  {"query": "set up the memory bank for this fresh clone", "should_trigger": false},
+  {"query": "update the docs, cline-docs is drifting from the actual code", "should_trigger": false},
+  {"query": "mark task 3.2 complete in pm-db and close out the run", "should_trigger": false},
+  {"query": "is the memory bank stale? just check, dont change anything yet", "should_trigger": false},
+  {"query": "sync the documentation hub with the recent code changes", "should_trigger": false},
+  {"query": "move TEAM-300 to Done and add a comment that the fix shipped", "should_trigger": false},
+  {"query": "resume the auth feature and finish the remaining tasks in task-list.md", "should_trigger": false},
+  {"query": "remember going forward that I want conventional commit messages", "should_trigger": false}
+]

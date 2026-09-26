@@ -1,0 +1,20 @@
+[
+  {"query": "what's the status of the feature work, show me a progress dashboard", "should_trigger": true},
+  {"query": "hows the project going overall, show me a dashboard of progress across all phases", "should_trigger": true},
+  {"query": "whats the status of the billing feature work, how many phases are done?", "should_trigger": true},
+  {"query": "show me progress on the feature phases we're tracking for the low-code app", "should_trigger": true},
+  {"query": "import the specs the spec-plan run just produced so we can track them", "should_trigger": true},
+  {"query": "track this work — create a phase for the upload feature with the tasks from job-queue/feature-upload", "should_trigger": true},
+  {"query": "whats the status of the specs we're tracking - show me progress across phases", "should_trigger": true},
+  {"query": "init the project management database for acme", "should_trigger": true},
+  {"query": "how many runs failed on the last phase execution? which tasks keep flaking?", "should_trigger": true},
+  {"query": "review the task list for parallelism and complexity, then plan the waves before we execute", "should_trigger": false},
+  {"query": "execute the task list now, run the implementation waves", "should_trigger": false},
+  {"query": "spec out the notification preferences feature for apps/web before anyone writes code", "should_trigger": false},
+  {"query": "build this feature end to end, from planning through execution", "should_trigger": false},
+  {"query": "where did I leave off? catch me up on what I was working on", "should_trigger": false},
+  {"query": "whats the status of PROJ-123?", "should_trigger": false},
+  {"query": "whats the status of the pipeline on the gitlab MR I pushed this morning", "should_trigger": false},
+  {"query": "build me an admin dashboard to display the sales metrics", "should_trigger": false},
+  {"query": "import this CSV of users into the postgres database", "should_trigger": false}
+]

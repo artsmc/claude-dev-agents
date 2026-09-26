@@ -1,0 +1,19 @@
+[
+  {"query": "add a new mastra agent in apps/mastra/src/agents that reviews PR diffs and returns structured json validated by a zod schema", "should_trigger": true},
+  {"query": "how do i bind a createTool tool to my agent so it gets runtime context? the weather tool needs the user's units preference", "should_trigger": true},
+  {"query": "the support agent keeps echoing chunks of its system prompt back to users, can we add output processors or guardrails to stop that", "should_trigger": true},
+  {"query": "whats the model string format in the Agent constructor — is it 'openai/gpt-4o' or do i have to import the provider package?", "should_trigger": true},
+  {"query": "set up an agent network where a router agent delegates between a research agent and a writer agent", "should_trigger": true},
+  {"query": "i want the intake bot to actually talk — add voice/tts to our mastra agent", "should_trigger": true},
+  {"query": "need dynamic instructions that change per request based on the logged-in user, where does that go on the agent?", "should_trigger": true},
+  {"query": "build me a code review agent for apps/mastra with a github tool and a step cap so it doesnt loop forever", "should_trigger": true},
+  {"query": "add an input processor that strips PII before the model ever sees the user message", "should_trigger": true},
+  {"query": "my workflow needs a human approval step that suspends until someone approves in the dashboard", "should_trigger": false},
+  {"query": "whats the right chunk size and overlap for embedding our markdown docs into pgvector", "should_trigger": false},
+  {"query": "should thread storage be LibSQLStore or PostgresStore, and how does semantic recall pull old messages back in?", "should_trigger": false},
+  {"query": "add an answer relevancy scorer to CI so we catch regressions in the support agent's replies", "should_trigger": false},
+  {"query": "the chat UI needs token by token streaming from agent.stream into useChat", "should_trigger": false},
+  {"query": "expose our mastra agents as MCP tools so claude desktop can call them", "should_trigger": false},
+  {"query": "deploy the mastra server behind hono with clerk auth on vercel", "should_trigger": false},
+  {"query": "spawn a team of specialist agents to build this feature in parallel waves", "should_trigger": false}
+]

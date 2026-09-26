@@ -22,7 +22,7 @@ This skill provides the **human feedback loop** for feature specifications:
 Run automated validation to catch errors early:
 
 ```bash
-Bash: python skills/spec/scripts/validate_spec.py /path/to/job-queue/feature-{name}
+Bash: python3 ~/.claude/skills/spec-plan/scripts/validate_spec.py /path/to/job-queue/feature-{name}
 ```
 
 **Checks performed:**
@@ -40,7 +40,7 @@ Bash: python skills/spec/scripts/validate_spec.py /path/to/job-queue/feature-{na
 Run automated critique for quality analysis:
 
 ```bash
-Bash: python skills/spec/scripts/critique_plan.py /path/to/job-queue/feature-{name}
+Bash: python3 ~/.claude/skills/spec-plan/scripts/critique_plan.py /path/to/job-queue/feature-{name}
 ```
 
 **Analysis performed:**
@@ -65,6 +65,44 @@ Bash: python skills/spec/scripts/critique_plan.py /path/to/job-queue/feature-{na
   - Are test data requirements clear?
 
 **Output:** JSON with critique score, critical issues, warnings, recommendations
+
+### Phase 2b: Judge-Panel Deep Critique (optional)
+
+`critique_plan.py` is fast but coarse: several of its checks are **file-level**, not
+per-requirement — e.g. `_check_acceptance_criteria` looks for an "Acceptance Criteria" heading and
+one measurable value *anywhere in the file*, so one well-specified requirement can mask two
+adjacent requirements that have no acceptance criteria at all. See
+`skills/spec-review/evals/fixtures/weak-spec-standard/` for a worked, planted-gap example of
+exactly this failure mode.
+
+For a spec that is about to gate real implementation work, run the deeper judge-panel workflow
+(`workflows/spec-review-judge-panel.js`, FRS FR-15 / Task 16 of `feature-graph-orchestration`):
+
+```
+Workflow({
+  scriptPath: '~/.claude/workflows/spec-review-judge-panel.js',
+  args: { feature_path: '/path/to/job-queue/feature-{name}', tier: '<tier from Phase 1>' },
+})
+```
+
+**What it does:** three independent critique agents read the spec from distinct angles
+(completeness, testability, over-specification), a panel of judges scores every angle against the
+whole critique set, and one synthesis node writes a final report starting from the winning angle
+and grafting the runners-up's best distinct points. It stays **tier-aware** throughout — it
+validates only against the tier's own expected deliverables (mirroring `validate_spec.py`'s
+quick/standard/full file sets), so a quick-tier spec missing FRS/GS/TR is never treated as a
+defect.
+
+**When to reach for it vs the single-pass critique above:**
+
+| Situation | Use |
+|---|---|
+| Routine spec review, most features | Phase 2's `critique_plan.py` — fast, ~600 tokens, catches structural/regex-detectable issues |
+| Spec is about to gate real implementation work, or a prior single-pass review felt too clean | Phase 2b's judge panel — a handful of agents, but catches per-requirement gaps a file-level regex check cannot see |
+| You already suspect a specific weak requirement | Read it yourself; the panel is for **surfacing** unknown gaps, not confirming a known one |
+
+The judge panel is additive, not a replacement — run Phase 2 first regardless; it is much cheaper
+and catches most structural problems before spending agents on a deeper pass.
 
 ### Phase 3: Present Findings
 
@@ -206,6 +244,11 @@ If user requests changes:
    - Technical completeness
    - Testability
 
+### Workflow
+
+3. **workflows/spec-review-judge-panel.js** - Optional judge-panel deep critique (Phase 2b above):
+   N distinct-angle critiques, parallel judges, grafted synthesis, tier-aware throughout.
+
 ## Decision Tree
 
 ```
@@ -215,7 +258,7 @@ Start → Run Validation
       ├─ Critical Issues? → Present issues → User decides
       │   ├─ Iterate → Re-run agent → Re-validate
       │   └─ Accept → Done
-      └─ No Critical Issues → Present summary → User approves → Done
+      └─ No Critical Issues → (optionally) Run judge panel → Present summary → User approves → Done
 ```
 
 ## Expected Outcomes
@@ -252,5 +295,5 @@ Once specs are approved:
 
 ---
 
-**Estimated time:** 2-5 minutes for validation + user review
-**Token usage:** ~600 tokens (focused on validation and feedback)
+**Estimated time:** 2-5 minutes for validation + user review (add ~5-10 minutes if the Phase 2b judge panel is invoked)
+**Token usage:** ~600 tokens for validation + feedback (Phase 2b's judge panel spends several additional agents — see `workflows/spec-review-judge-panel.js` meta.whenToUse)

@@ -1,6 +1,6 @@
 ---
 name: mastra-agents
-description: Mastra Agent development guide - creation, tools, memory, networks, processors, guardrails, voice, and structured output patterns
+description: Mastra Agent development guide - creation, tools, memory, networks, processors, guardrails, voice, and structured output patterns. Covers the Agent constructor ('provider/model' strings), dynamic instructions/models via requestContext, inputProcessors/outputProcessors (PII detection, moderation), structuredOutput schemas, agent.network(), and requireToolApproval HITL.
 ---
 
 # Mastra Agent Development

@@ -25,7 +25,7 @@ from lib.analyzers.mastra_analyzer import MastraAnalyzer
 
 # Constants
 VERSION = '1.0.0'
-MONOREPO_ROOT = Path('/home/artsmc/applications/low-code')
+MONOREPO_ROOT = Path('/home/artsmc/applications/acme')
 MASTRA_APP = MONOREPO_ROOT / 'apps' / 'mastra'
 
 

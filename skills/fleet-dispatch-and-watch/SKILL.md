@@ -62,6 +62,18 @@ When work passes: sweep into commits, push so work is recoverable across machine
 - `write up a description summary of what has been deployed in each app so i can tell non technical stakeholders what to look for`
 Require a commit/push checkpoint BEFORE any long autonomous run so it's recoverable.
 
+## Choosing among the three orchestration skills
+
+| Skill | Domain | Reach for it instead when |
+|---|---|---|
+| `graph-workflow` | In-session, one machine; coordination in code, zero extra tokens | Work stays in this session and doesn't need to leave the machine — "audit every route," "one agent per file" |
+| `fleet-dispatch-and-watch` (this skill) | Cross-machine; tmux + SSH + remote worktrees | Work must leave this machine — heavy compute, battery, hardware limits, background/long-running workers to poll |
+| `orchestration` | Orca app coordination — threaded ask/reply, `worker_done`/escalation waits, task DAGs | The work is Orca-managed |
+
+These compose rather than compete: a fleet-dispatched worker may itself run an in-session
+`graph-workflow` to shape its own fan-out, and a `graph-workflow` node's `agent()` call may dispatch
+out to the fleet when a step needs heavier compute than the local box can give it.
+
 ## Red flags
 | Anti-pattern | Mark's rule |
 |---|---|

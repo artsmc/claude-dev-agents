@@ -149,7 +149,7 @@ const agent = new Agent({
   id: 'multi-model-agent',
   model: {
     provider: 'anthropic',  // or 'openai', 'groq', 'open-router', etc.
-    model: 'claude-sonnet-4-6'
+    model: 'claude-sonnet-5'
   }
 });
 ```
@@ -162,7 +162,7 @@ const anthropicAgent = new Agent({
   id: 'anthropic-agent',
   model: {
     provider: 'anthropic',
-    model: 'claude-sonnet-4-6'
+    model: 'claude-sonnet-5'
   },
   providerOptions: {
     anthropic: {
@@ -199,8 +199,8 @@ const groqAgent = new Agent({
 
 ### Supported Providers (40+ via LiteLLM)
 
-**Tier 1 (primary for AIForge platform):**
-- `anthropic` — `claude-sonnet-4-6`, `claude-opus-4-8`
+**Tier 1 (primary for Acme platform):**
+- `anthropic` — `claude-sonnet-5`, `claude-opus-5`
 - `openai` — `gpt-4o`, `gpt-4-turbo`, `gpt-3.5-turbo`
 
 **Tier 2 (cost optimization):**
@@ -219,8 +219,8 @@ const groqAgent = new Agent({
 function selectModel(taskComplexity: 'simple' | 'complex' | 'creative') {
   const models = {
     simple: { provider: 'groq', model: 'llama-3.1-70b-versatile' },      // Fast + cheap
-    complex: { provider: 'anthropic', model: 'claude-opus-4-8' },         // Best reasoning
-    creative: { provider: 'anthropic', model: 'claude-sonnet-4-6' }  // Balanced
+    complex: { provider: 'anthropic', model: 'claude-opus-5' },         // Best reasoning
+    creative: { provider: 'anthropic', model: 'claude-sonnet-5' }  // Balanced
   };
   return models[taskComplexity];
 }
@@ -233,7 +233,7 @@ const agent = new Agent({
 
 ### LiteLLM Proxy Configuration
 
-If using LiteLLM proxy (configured in AIForge at port 4040):
+If using LiteLLM proxy (configured in Acme at port 4040):
 
 ```typescript
 // Point to LiteLLM proxy instead of provider directly
@@ -310,7 +310,7 @@ import { eq } from 'drizzle-orm';
 
 const getCompanyDataTool = createTool({
   id: 'get-company-data',
-  description: 'Retrieve company information from the AIForge database.',
+  description: 'Retrieve company information from the Acme database.',
   inputSchema: z.object({
     companyId: z.string().uuid()
   }),

@@ -1,6 +1,6 @@
 ---
 name: mastra-memory
-description: Mastra Memory system guide - storage backends, message history, observational memory, working memory, semantic recall, and thread management
+description: Mastra Memory system guide - storage backends, message history, observational memory, working memory, semantic recall, and thread management. Covers Memory class options (lastMessages, semanticRecall, workingMemory schemas, observationalMemory), resourceId/threadId scoping, listing and resuming a user's threads, and per-user conversation state at scale.
 ---
 
 # Mastra Memory System Development

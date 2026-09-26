@@ -1,22 +1,55 @@
 # Claude Dev Agents — Claude Code Development Environment
 
-**Version:** 0.4.0
-**Last Updated:** 2026-07-09
-**Architecture:** Modular Skills, Agents, Hooks & Tools with PM-DB Tracking and Reasoning-Skill Cueing
+**Version:** 0.8.0
+**Last Updated:** 2026-08-04
+**Architecture:** Modular Skills, Agents, Hooks, Tools & Workflows with PM-DB Tracking and Reasoning-Skill Cueing
 
-A multi-agent development framework built on the Claude Code CLI. It lives in `~/.claude/` and turns Claude Code into a coordinated team of specialized AI agents — driven by `/skill-name` commands, backed by a SQLite project-tracking database, and guarded by quality gates, session-start context restoration, and a metacognitive reasoning layer that nudges the model to plan, debug, verify, and self-correct.
+A multi-agent development framework built on the Claude Code CLI. Clone it anywhere and symlink it into `~/.claude/` with `install.sh` (see [Installation](#-installation)) to turn Claude Code into a coordinated team of specialized AI agents — driven by `/skill-name` commands, backed by a SQLite project-tracking database, and guarded by quality gates, session-start context restoration, and a metacognitive reasoning layer that nudges the model to plan, debug, verify, and self-correct.
+
+---
+
+## About this project
+
+`claude-dev-agents` is a personal, continuously-evolving Claude Code configuration — not a single tool but a library of reusable capability: **agents** (focused personas like `security-auditor` or `debugger-specialist` that a task gets delegated to), **skills** (`/slash-command` procedures like `gitlab-maintainer` or `feature-new` that encode a repeatable workflow so it doesn't get re-derived every session), **hooks** (automated checks and feedback wired into the Claude Code lifecycle), and **tools** (zero-dependency Python utilities backing a project-tracking database). The goal is to turn one-off "figure it out each time" work — CI triage, spec writing, code review, documentation sync — into something Claude can execute the same reliable way every time, across any project this config is symlinked into.
+
+It's meant to be cloned once and shared across all of a developer's repos: individual project `CLAUDE.md` files reference the agents/skills defined here rather than re-documenting workflow mechanics per repo (see, for example, how `gitlab-maintainer`'s [own README](skills/gitlab-maintainer/README.md) is written to be pointed at from any GitLab-backed project). The sections below cover installation, the architecture of each layer, and how to extend the system with new agents or skills.
+
+---
+
+## Table of Contents
+
+- [📥 Installation](#-installation)
+- [🏗️ Architecture Overview](#-architecture-overview)
+- [📁 Directory Structure](#-directory-structure)
+- [🎯 Agents](#-agents)
+- [🔧 Skills](#-skills)
+- [🪝 Hooks](#-hooks)
+- [⚡ Token Efficiency](#-token-efficiency-2026-07)
+- [🛠️ Tools & Scripts](#-tools--scripts)
+- [📦 System Overview](#-system-overview)
+- [🚀 Quick Start](#-quick-start)
+- [🎓 Beginner Quickstart](#-beginner-quickstart)
+- [📖 Documentation](#-documentation)
+- [🎓 Best Practices](#-best-practices)
+- [🎯 Advanced Workflows](#-advanced-workflows)
+- [🏆 Flagship System: start-phase](#-flagship-system-start-phase)
+- [📊 Statistics](#-statistics)
+- [🐛 Troubleshooting](#-troubleshooting)
+- [📝 License](#-license)
+- [🔗 Quick Links](#-quick-links)
 
 ---
 
 ## 🏗️ Architecture Overview
 
-This repository implements a **modular, skill-based architecture** with five cooperating layers:
+This repository implements a **modular, skill-based architecture** with six cooperating layers:
 
 - ✅ **Agents** — 19 specialized development personas (plus 5 loadable modules) with standardized YAML frontmatter (`name` / `model` / `tools`)
-- ✅ **Skills** — 42 composable `/slash-command` workflows (42 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
+- ✅ **Skills** — 49 composable `/slash-command` workflows (49 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
 - ✅ **Hooks** — 30 hook files across 8 subsystems, from quality gates to audible Stop/Notification feedback and a PreToolUse shadow-snapshot
 - ✅ **Tools** — Zero-dependency Python utilities (PM-DB layer, quality enforcement, backup/restore) — Python stdlib only
-- ✅ **PM-DB** — A 17-table SQLite project database (`projects.db`) tracking specs, phases, tasks, and execution runs, with both a Python and a generated Prisma access layer
+- ✅ **PM-DB** — A 25-table SQLite project database (`projects.db`) tracking specs, phases, tasks, and execution runs, accessed through the zero-dependency Python `ProjectDatabase` layer
+- ✅ **Workflows** — `workflows/*.js`: opt-in dynamic multi-agent graphs run by Claude Code's `Workflow` tool (dependency-streamed execution, not per-wave barriers), invoked only by `scriptPath` (never by `name` — see `docs/graph-orchestration.md` §6) and only when a skill or the `graph-workflow` breadth cue tells Claude to reach for one; never auto-selected
 
 **Design pillars:**
 
@@ -26,6 +59,7 @@ This repository implements a **modular, skill-based architecture** with five coo
 - ✅ **Modularized agents** — large agents split into a small core plus on-demand loadable modules (security-auditor, mastra-core-developer, technical-writer)
 - ✅ **Metacognitive reasoning layer** — 9 procedural-judgment skills that encode *how* to plan, debug, verify, delegate, and respond to steering, surfaced via their always-in-context frontmatter descriptions
 - ✅ **Safety net** — shadow-git snapshot scripts, session-start context restoration, audible completion hooks, and a `health-check.sh` foundation validator
+- ✅ **Opt-in graph orchestration, benchmarked honestly** — `--graph` (a forced-only mode of `/start-phase-execute`) A/B-tested against `--team`: won decisively on tokens, top-level turns, and wall-clock, but lost on real dollar cost (n=1 trial) — so `--team` stays the default recommendation (see CHANGELOG `[0.8.0]`)
 - ✅ **Zero external dependencies** — every utility is pure Python stdlib
 
 ---
@@ -61,7 +95,7 @@ This repository implements a **modular, skill-based architecture** with five coo
 │   │   └── documentation-start/     # Folded → memory-bank-initialize + document-hub-initialize
 │   └── command-stubs/               # 11 stale eval-generated stubs (removed from skill routing)
 │
-├── skills/                          # 42 SKILL.md files; start-phase/ + eval workspace dirs have none
+├── skills/                          # 50 SKILL.md files; start-phase/ + eval workspace dirs have none
 │   ├── research-gated-build-plan/   # 🧠 Reasoning skill
 │   ├── diagnose-from-raw-symptom/   # 🧠 Reasoning skill
 │   ├── prove-it-live-before-done/   # 🧠 Reasoning skill
@@ -93,14 +127,20 @@ This repository implements a **modular, skill-based architecture** with five coo
 │   ├── gitlab-maintainer/           # 🔌 GitLab CI + MR maintenance
 │   ├── miro-diagram/  miro-infographic/  # 🔌 Miro visual creation
 │   ├── jira-reader/  jira-writer/   # 🔌 Jira integration (MCP, VPN-only)
+│   ├── computer-use/                # 🖥️ Orca desktop control (accessibility trees, UI actions)
+│   ├── orca-cli/                    # 🖥️ Orca worktrees, terminals, embedded browser
+│   ├── orchestration/               # 🖥️ Orca multi-agent coordination (DAGs, ask/reply)
+│   ├── graph-workflow/              # 🕸️ Opt-in entry point for the Workflow tool (in-session graphs)
 │   ├── skill-creator/               # 🛠️ Author/measure/optimize skills
+│   ├── agent-benchmark/             # 🛠️ Library-wide agent + skill-trigger benchmarks
+│   ├── find-skills/                 # 🛠️ Discover/install skills from the open ecosystem
 │   ├── new-product/                 # 🛠️ Deep product research + design
 │   └── headroom-context-compression/# 🛠️ MCP-backed context compression
 │
-├── hooks/                           # 34 hook files across 9 subsystems
+├── hooks/                           # 33 hook files across 9 subsystems
 │   ├── reasoning-skills/            # Description-based cue (dispatch.py NOT in settings.json)
 │   │   ├── dispatch.py              #   exists; wires as UserPromptSubmit if added to settings.json
-│   │   └── signatures.json          #   editable trigger table (9 skills)
+│   │   └── signatures.json          #   editable trigger table (10 entries)
 │   ├── system-one/                  # 🎯 Jev advisory gates: triage, delegation, completion (3 hooks + README)
 │   ├── start-phase/                 # ⭐ Quality-gate lifecycle (4 hooks)
 │   │   ├── phase-start.md  task-complete.md
@@ -116,15 +156,21 @@ This repository implements a **modular, skill-based architecture** with five coo
 │   └── shadow-cleanup.sh            # shadow/* branch pruner
 │
 ├── lib/
-│   ├── project_database.py          # ~71KB zero-dep SQLite layer (PM-DB v2)
-│   └── generated/prisma/            # Generated TS client (16 models)
+│   └── project_database.py          # ~71KB zero-dep SQLite layer (PM-DB v2)
 │
 ├── scripts/                         # backup_db.py  restore_db.py  health-check.sh
 ├── bin/                             # bash-quiet  run-quiet  pm-db-import
-├── docs/                            # pm-db-v2-migration, agent-confidence-levels,
+├── workflows/                       # 6 Workflow-tool scripts (symlinked into ~/.claude/, opt-in)
+│   ├── hello.js                     #   trivial probe script (confirmed scriptPath-only invocation)
+│   ├── phase-execute-graph.js       #   the --graph orchestration script for start-phase-execute
+│   ├── security-quality-assess-verify.js      # diverse-lens verify wrapping the security analyzer
+│   ├── architecture-quality-assess-verify.js  # diverse-lens verify wrapping the arch analyzer
+│   ├── spec-review-judge-panel.js   #   N-angle judge panel for /spec-review
+│   └── code-duplication-loop-until-dry.js     # converging finder loop for /code-duplication
+├── docs/                            # pm-db-v2-migration, agent-confidence-levels, graph-orchestration,
 │                                    #   TEAM-SKILLS docs, docs/designs/
-├── projects.db                      # 🗄️ The PM-DB datastore (WAL, 17 tables)
-├── prisma.config.ts  .env           # Prisma config + DATABASE_URL
+├── migrations/                      # PM-DB schema (001-003, applied by migrate.py)
+├── projects.db                      # 🗄️ The PM-DB datastore (WAL, 25 tables)
 └── settings.json                    # Hooks, agent-teams flag, permissions, plugins
 ```
 
@@ -177,7 +223,7 @@ Specialized development personas, one expert per concern. Every agent ships stan
 
 ## 🔧 Skills
 
-42 composable workflows (42 `SKILL.md` files — `start-phase/` and eval workspace dirs have none). Every skill is a `/slash-command`. Skills are grouped by system below; **every skill is listed**.
+49 composable workflows (49 `SKILL.md` files — `start-phase/` and eval workspace dirs have none). Every skill is a `/slash-command`. Skills are grouped by system below; **every skill is listed**.
 
 ---
 
@@ -231,7 +277,7 @@ Pre-build specification authoring and critique that feeds the execution pipeline
 ```
 
 - `/spec-plan` — Pre-planning and research for feature specifications with scope-aware tiered output.
-- `/spec-review` — Validate, critique, and iterate on generated specifications, collecting user feedback.
+- `/spec-review` — Validate, critique, and iterate on generated specifications, collecting user feedback. Optional Phase 2b: an N-angle judge panel (`workflows/spec-review-judge-panel.js`) — distinct-angle critiques (completeness/testability/over-specification), parallel judges, synthesis from the winner — tier-aware, catches gaps the single-pass `critique_plan.py` check misses (verified against a planted-gap fixture).
 
 **Location:** `/home/mark/.claude/skills/spec-plan/`, `/home/mark/.claude/skills/spec-review/`
 
@@ -245,10 +291,11 @@ Structured task-list execution with quality gates, parallel waves, and PM-DB tra
 /start-phase-plan ./job-queue/feat/task-list.md            # Mode 1: strategic planning + human approval
 /start-phase-execute ./job-queue/feat/task-list.md          # Mode 2: structured execution with quality gates
 /start-phase-execute --team ./job-queue/feat/task-list.md   # Multi-agent parallel execution (formerly /start-phase-execute-team)
+/start-phase-execute --graph ./job-queue/feat/task-list.md  # Dependency-streamed execution via the Workflow tool (forced-only, opt-in)
 ```
 
 - `/start-phase-plan` — **Mode 1:** strategic planning of a task list (parallelism, complexity, agent delegation) with **human approval before execution**.
-- `/start-phase-execute` — **Mode 2:** structured task execution with quality gates, parallel waves, and PM-DB tracking. Pass `--team` for multi-agent parallel execution (formerly `/start-phase-execute-team`).
+- `/start-phase-execute` — **Mode 2:** structured task execution with quality gates, parallel waves, and PM-DB tracking. Pass `--team` for multi-agent parallel execution (formerly `/start-phase-execute-team`), or `--graph` for dependency-streamed execution via Claude Code's `Workflow` tool. `--graph` is **forced-only** — auto-detect never selects it.
 
 **Quality Enforcement (automatic via hooks):**
 - ✅ Lint check (hard block) between every task
@@ -257,9 +304,22 @@ Structured task-list execution with quality gates, parallel waves, and PM-DB tra
 - ✅ Mandatory task-update doc per task
 - ✅ Git commit **only after** all gates pass
 
-**Python tools (zero dependencies):** `quality_gate.py`, `task_validator.py`, `validate_phase.py`, `sloc_tracker.py`
+**Python tools (zero dependencies):** `quality_gate.py`, `task_validator.py`, `validate_phase.py`, `sloc_tracker.py`, `emit_graph.py` (DAG extractor for `--graph`), `record_graph_run.py` (PM-DB recording for `--graph` runs)
 **Location:** `/home/mark/.claude/skills/start-phase-execute/`
 **Tools & helper dir:** `/home/mark/.claude/skills/start-phase-plan/scripts/`
+
+---
+
+### 🕸️ Graph Orchestration (1 skill)
+
+The opt-in entry point for Claude Code's `Workflow` tool: dynamic multi-agent graphs scripted in plain JavaScript, run in-session on one machine, coordinated as code rather than agent chatter. Fires via its own frontmatter description or the `graph-workflow` breadth cue in `hooks/reasoning-skills/signatures.json` ("audit every route," "one agent per file," "fan them out") — never auto-selected.
+
+- `/graph-workflow` — Guides shaping a task into a dependency graph: find real data edges, default to `pipeline()`, reserve `parallel()` barriers for genuine fan-in needs, one JSON-schema contract per node, tier models via Rule 1, verify findings before reporting, isolate with worktrees only for concurrent writers.
+
+**Backs:** `/start-phase-execute --graph` (`workflows/phase-execute-graph.js`) and the diverse-lens/judge-panel/loop-until-dry workflows behind `/security-quality-assess`, `/architecture-quality-assess`, `/spec-review`, and `/code-duplication` (see those sections below).
+**Choosing among the three orchestration skills:** `graph-workflow` (in-session, one machine, zero extra tokens) vs `fleet-dispatch-and-watch` (cross-machine, tmux+SSH+worktrees) vs `orchestration` (Orca-app-native coordination) — each skill's `SKILL.md` names the other two with a one-line discriminator; they compose rather than compete.
+**Mapping doc:** `docs/graph-orchestration.md` — the single source of truth for the canonical schemas, hard runtime constraints, and topology-selection guide.
+**Location:** `/home/mark/.claude/skills/graph-workflow/`
 
 ---
 
@@ -276,7 +336,7 @@ Central tracking store for specs, phases, tasks, and execution runs powering the
 - `/pm-db` — Project-management database for tracking specs, phases, tasks, and execution runs; provides status dashboards and spec import.
 
 **Backed by:** `lib/project_database.py` (~71KB, zero-dep SQLite layer, PM-DB v2) and CLI scripts in `skills/pm-db/scripts/` (`init_db`, `migrate`, `import_specs`, `import_phases`, `generate_report`, `export_to_memory_bank`).
-**Datastore:** `/home/mark/.claude/projects.db` (WAL mode, foreign keys ON, **17 tables**)
+**Datastore:** `~/.claude/projects.db` (WAL mode, foreign keys ON, **25 tables**)
 
 ---
 
@@ -333,9 +393,9 @@ Automated static analysis of a codebase for architecture, security, and duplicat
 /code-duplication               # Exact / structural / pattern-level duplicate detection
 ```
 
-- `/architecture-quality-assess` — Architecture analysis identifying quality issues and anti-patterns; provides shared `BaseParser` / `BaseAnalyzer` patterns reused by the security skill.
-- `/security-quality-assess` — Security scanning of Python/JS/TS for OWASP Top 10, hardcoded secrets, injection risks, and known CVEs with remediation guidance.
-- `/code-duplication` — Deep duplication analysis detecting exact, structural, and pattern-level duplicates with refactoring suggestions and metrics.
+- `/architecture-quality-assess` — Architecture analysis identifying quality issues and anti-patterns; provides shared `BaseParser` / `BaseAnalyzer` patterns reused by the security skill. Optional diverse-lens verify (`workflows/architecture-quality-assess-verify.js`): three perspective-diverse agents (correctness/security/reproduces) try to refute each raw violation before it reaches the report.
+- `/security-quality-assess` — Security scanning of Python/JS/TS for OWASP Top 10, hardcoded secrets, injection risks, and known CVEs with remediation guidance. Optional diverse-lens verify (`workflows/security-quality-assess-verify.js`) wraps the same three-lens refute-by-default pattern around the raw analyzer output — measured 7.3% false-positive reduction on a fixture set with zero true positives lost.
+- `/code-duplication` — Deep duplication analysis detecting exact, structural, and pattern-level duplicates with refactoring suggestions and metrics. Optional converging sweep (`workflows/code-duplication-loop-until-dry.js`): finder loop runs until 2 consecutive empty rounds, deduping against every finding ever seen (not just confirmed) so judge-rejected findings never resurface.
 
 ---
 
@@ -381,17 +441,37 @@ Skills that drive external platforms.
 
 ---
 
-### 🛠️ Skill Tooling & Meta-Build (3 skills)
+### 🖥️ Orca Desktop & Agent Coordination (3 skills)
 
-Tooling for authoring/measuring skills and context management.
+Skills that drive the Orca desktop app — local UI automation, Orca-managed worktrees/terminals, and structured multi-agent coordination. Vendored from `~/.agents/skills/` so they travel with the repo (requires the Orca app + CLI on the machine).
+
+```bash
+/computer-use    # Inspect & operate desktop app windows via accessibility trees + safe UI actions
+/orca-cli        # Orca-managed worktrees, terminals, repos, automations, embedded browser
+/orchestration   # Structured multi-agent coordination: task DAGs, ask/reply, coordinator loops
+```
+
+- `/computer-use` — Orca's computer-use CLI for desktop app interaction: list apps/windows, read visible UI through accessibility trees, take screenshots, click controls, type, scroll, drag, and perform accessibility actions.
+- `/orca-cli` — Operate Orca-managed worktrees, folder contexts, terminals, repos, automations, worktree comments, and the browser embedded inside the Orca app; preferred over raw `git worktree` or ad hoc PTYs when the task touches Orca-managed state. Handles full ownership handoffs to other agents.
+- `/orchestration` — Orca orchestration for structured multi-agent coordination: threaded messages, blocking ask/reply flows, task dispatch, `worker_done`/escalation waits, task DAGs, decision gates, and coordinator loops.
+
+---
+
+### 🛠️ Skill Tooling & Meta-Build (5 skills)
+
+Tooling for authoring/measuring skills, library benchmarking, and context management.
 
 ```bash
 /skill-creator                 # Create, modify, eval, and optimize skills (triggering accuracy + variance)
+/agent-benchmark               # Library-wide benchmarks: agent outcomes + skill-trigger recall
+/find-skills                   # Discover & install skills from the open agent skills ecosystem
 /new-product                   # Deep research & architecture design for a new product
 /headroom-context-compression  # MCP-backed context compression for large sessions
 ```
 
 - `/skill-creator` — Create, modify, and improve skills; run evals, benchmark performance with variance analysis, and optimize descriptions for triggering accuracy.
+- `/agent-benchmark` — Benchmark the whole agent + skill library: headless agent-outcome evals graded by assertion-based subagents (pass rate / tokens / cost / latency), plus a skill-trigger harness measuring per-skill recall and false-fire rate against the full roster. Run after model releases or library changes.
+- `/find-skills` — Discover and install skills from the open agent skills ecosystem when looking for functionality that might exist as an installable skill.
 - `/new-product` — Deep research and architecture design for a new product from docs or a description.
 - `/headroom-context-compression` — MCP-backed context compression that trims context window weight for large sessions; requires the `headroom-context-compression` MCP server (see `skills/headroom-context-compression/INSTALL.md`).
 
@@ -418,7 +498,7 @@ The three hooks registered in `settings.json`:
 The 9 reasoning skills surface via their always-in-context **frontmatter descriptions** — no event hook registration required for basic operation.
 
 - **`dispatch.py`** — A UserPromptSubmit-style dispatcher that reads the prompt JSON from stdin, lowercases it, and matches against `signatures.json` (an editable trigger table of phrases + case-insensitive regexes per skill). On a match it injects `additionalContext` nudging the model to invoke the matching reasoning skill. **Not currently registered in `settings.json`** — wire it there as a UserPromptSubmit hook to enable explicit nudging.
-- **`signatures.json`** covers all **9 reasoning skills**: `research-gated-build-plan`, `diagnose-from-raw-symptom`, `prove-it-live-before-done`, `fleet-dispatch-and-watch`, `steer-and-correct-the-agent`, `enumerated-menu-pick-and-sweep`, `reference-as-executable-spec`, `scope-question-and-delegate`, `typesafe-system-one`.
+- **`signatures.json`** covers all **9 reasoning skills**: `research-gated-build-plan`, `diagnose-from-raw-symptom`, `prove-it-live-before-done`, `fleet-dispatch-and-watch`, `steer-and-correct-the-agent`, `enumerated-menu-pick-and-sweep`, `reference-as-executable-spec`, `scope-question-and-delegate`, `typesafe-system-one` (plus a `graph-workflow` cue).
 - ✅ Caps at 3 cues (`MAX_SKILLS`) to avoid nagging
 - ✅ Strictly **non-blocking** and **fails OPEN** — any error → exit 0, never alters or blocks the prompt
 
@@ -531,7 +611,8 @@ Validates task-update + code-review files exist, checklist complete, git commit 
 
 - **`lib/project_database.py`** — ~71KB zero-dependency `ProjectDatabase` SQLite layer (PM-DB v2: planning split from execution; parameterized queries; context-managed transactions).
 - **`skills/pm-db/scripts/`** — `init_db.py`, `migrate.py`, `import_specs.py`, `import_phases.py`, `generate_report.py`, `export_to_memory_bank.py`.
-- **`lib/generated/prisma/`** — generated TypeScript Prisma client (16 model files) for typed read access to the same `projects.db`.
+- **`migrations/`** — numbered, forward-only SQL migrations (`001`–`003`) defining the 25-table schema; applied in order by `migrate.py` and tracked in `schema_version`.
+- **`skills/pm-db/tests/test_schema_v2.py`** — schema conformance test: builds a throwaway database from `migrations/*.sql` and exercises every `ProjectDatabase` method against it.
 
 ### Database Maintenance (`scripts/`)
 
@@ -561,23 +642,26 @@ bash   scripts/health-check.sh             # Validate the whole foundation (non-
 |--------|--------|--------|-------|-------|---------------|
 | **reasoning-skills** | ✅ v1.0 | 8 | 0 (descriptions, not wired) | `dispatch.py` + `signatures.json` | `hooks/reasoning-skills/` |
 | **feature-orchestration** | ✅ v1.1 | 1 | 0 | 0 | Complete |
-| **start-phase** | ✅ v2.0 | 2 | 4 | 4 | `skills/start-phase-plan/scripts/README.md` |
-| **pm-db** | ✅ v2.0 | 1 | 12 | `project_database.py` + 6 scripts + Prisma | Complete |
+| **start-phase** | ✅ v2.1 | 2 | 4 | 6 (incl. `emit_graph.py`, `record_graph_run.py` for `--graph`) | `skills/start-phase-plan/scripts/README.md` |
+| **pm-db** | ✅ v2.0 | 1 | 12 | `project_database.py` + 6 scripts + 3 migrations | Complete |
 | **memory-bank** | ✅ v1.1 | 3 | 1 (session-start) | `validate_memorybank.py` | Complete |
 | **document-hub** | ✅ v1.0 | 4 | 1 (+3 planned) | hub scripts | Complete |
-| **spec** | ✅ v1.0 | 2 | 1 (feedback-loop) | `validate_spec.py`, `critique_plan.py` | Complete |
-| **code-quality** | ✅ v1.0 | 3 | 0 | analyzers | Complete |
+| **spec** | ✅ v1.1 | 2 | 1 (feedback-loop) | `validate_spec.py`, `critique_plan.py` + optional judge-panel workflow | Complete |
+| **code-quality** | ✅ v1.1 | 3 | 0 | analyzers + optional diverse-lens-verify / loop-until-dry workflows | Complete |
 | **mastra** | ✅ v1.0 | 11 | 0 | 0 | Per-skill guides |
 | **integrations** | ✅ v1.0 | 5 | 0 | 0 | Per-skill guides |
-| **meta-build** | ✅ v1.0 | 3 | 0 | skill-creator evals | Complete |
+| **orca-desktop** | ✅ v1.0 | 3 | 0 | 0 | Per-skill guides (vendored from `~/.agents/skills/`) |
+| **meta-build** | ✅ v1.0 | 5 | 0 | skill-creator + agent-benchmark evals | Complete |
+| **graph-orchestration** | ✅ v1.0 (opt-in) | 1 | 0 | 6 `workflows/*.js` scripts | `docs/graph-orchestration.md` |
 
 ### Total Implementation
 
-- ✅ **42 skills** (42 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
+- ✅ **49 skills** (49 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
 - ✅ **19 agent personas** + **5 loadable modules** (6 Opus / 13 Sonnet routing)
 - ✅ **30 hook files** across 8 subsystems (3 registered in `settings.json`: Stop/Notification/PreToolUse + 4 quality-gate + 12 pm-db + Brain/spec)
-- ✅ **17-table SQLite PM-DB** (`projects.db`, WAL mode) with Python + generated-Prisma access layers
+- ✅ **25-table SQLite PM-DB** (`projects.db`, WAL mode) with a zero-dependency Python access layer
 - ✅ **~71KB** `ProjectDatabase` layer + zero-dependency quality tools
+- ✅ **6 opt-in `workflows/*.js` scripts** — a new symlinked layer (`workflows/`) for Claude Code's `Workflow` tool; forced-only, never auto-selected (see the "Graph Orchestration" skill entry above and `docs/graph-orchestration.md`)
 - ✅ **Zero external dependencies** (Python stdlib only)
 - ✅ **Archive** — 5 retired/merged skills + 11 stale command stubs in `archive/` (all content preserved)
 
@@ -596,52 +680,52 @@ Skills follow the pattern `/{system}-{action}` (a few take space-separated argum
 
 ## 📥 Installation
 
-This repository **is** your `~/.claude/` directory — installing it means putting
-its contents (agents, skills, hooks, tools) where Claude Code looks for them.
+This is a **private** repo. Clone it wherever you like — it no longer needs to
+live *at* `~/.claude/` or get folded into it. `install.sh` symlinks the runtime
+pieces (`agents/`, `skills/`, `hooks/`, `lib/`, `scripts/`, `bin/`, `sounds/`, `workflows/`)
+into your Claude Code config dir and leaves everything machine-local
+(`settings.json`, `projects.db`, auth, `projects/`) exactly where it is.
 
 ### Prerequisites
 
 - ✅ **Claude Code CLI** installed (it creates and owns `~/.claude/`)
 - ✅ **git** and **Python 3.8+** — every tool here is pure stdlib, no `pip install` needed
+- ✅ Read access to this private repo (SSH key or an HTTPS credential/token for
+  `gitlab.example.com`)
 - ✅ *(optional)* **pipx** — only for skills backed by an MCP server (e.g.
   `headroom-context-compression`, which has its own `INSTALL.md`)
 
-### Install into an existing `~/.claude/` (recommended)
+### Install (any machine)
 
-Claude Code has usually already created `~/.claude/` with your auth and settings.
-Those files are **git-ignored** (machine-local), so adopting the repo in place
-leaves them untouched — only the tracked files (agents, skills, hooks, etc.)
-are written:
-
-```bash
-cd ~/.claude
-git init
-git remote add origin git@github.com:artsmc/claude-dev-agents.git
-git fetch origin
-git checkout -f main      # writes tracked files; your ignored local files stay put
-```
-
-### Clean install on a brand-new machine
+Clone it to a stable, permanent location — the install just creates symlinks
+back to wherever you put it, so don't move or delete the clone afterward
+without re-running `install.sh`:
 
 ```bash
-# Preserve anything Claude Code already put there (auth, settings)
-mv ~/.claude ~/.claude.local.bak 2>/dev/null || true
-git clone git@github.com:artsmc/claude-dev-agents.git ~/.claude
-
-# Restore machine-local, git-ignored files the repo does NOT carry
-cd ~/.claude
-for f in settings.json settings.local.json config.json .credentials.json projects; do
-  [ -e ~/.claude.local.bak/"$f" ] && cp -r ~/.claude.local.bak/"$f" ./
-done
+git clone https://gitlab.example.com/your-org/claude-dev-agents.git ~/dev/claude-dev-agents
+cd ~/dev/claude-dev-agents
+./install.sh
 ```
 
-### What the repo does and doesn't carry
+`install.sh`:
+- Creates `~/.claude/` if it doesn't exist yet.
+- Symlinks `agents/ skills/ hooks/ lib/ scripts/ bin/ sounds/ workflows/` into it (or
+  wherever `$CLAUDE_CONFIG_DIR` points, if set).
+- If any of those already exist as **real** files/dirs (not our symlink), it
+  moves them aside to `<name>.bak.<timestamp>` first — nothing is deleted.
+- Is idempotent — safe to re-run any time (e.g. after `git pull`, though a
+  `pull` alone is enough to update since the symlinks always point at the
+  live checkout).
 
-| Tracked (travels with the repo) | Machine-local (git-ignored, per machine) |
-|---|---|
-| `agents/ skills/ hooks/ bin/ scripts/ lib/ docs/ sounds/` | `settings.json`, `settings.local.json`, `config.json` |
-| `README.md`, `.gitignore`, `prisma.config.ts` | `.credentials.json`, `projects/` (PM-DB + session data) |
-| | `~/CLAUDE.md` and `~/.claude.json` — **outside** this repo |
+To remove the symlinks (e.g. to switch to a different checkout or fork), run
+`./uninstall.sh` — it only removes symlinks pointing at this repo and leaves
+any `.bak.*` backups for you to restore manually.
+
+### What travels with the repo vs. stays machine-local
+
+| Symlinked into `~/.claude/` | Repo-only (not linked) | Machine-local (untouched) |
+|---|---|---|
+| `agents/ skills/ hooks/ lib/ scripts/ bin/ sounds/ workflows/` | `README.md`, `docs/`, `archive/`, `migrations/`, `.gitignore`, `install.sh`, `uninstall.sh` | `settings.json`, `settings.local.json`, `config.json`, `.credentials.json`, `projects/` (PM-DB + session data) |
 
 > ⚠️ `~/CLAUDE.md` (workspace instructions) and `~/.claude.json` (MCP server
 > registrations) live in your home dir, **not** in `~/.claude/`, so they are not
@@ -734,7 +818,7 @@ This creates:
 ```
 
 This creates:
-- The project database at `~/.claude/projects.db` (WAL mode, 17 tables)
+- The project database at `~/.claude/projects.db` (WAL mode, 25 tables)
 - Phase-run and task-execution tracking
 
 **Step 3: Verify the foundation**
@@ -953,12 +1037,14 @@ After completing features:
 
 Each system ships its own documentation:
 
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md) — full version history
 - **start-phase tools:** `/home/mark/.claude/skills/start-phase-plan/scripts/README.md`
 - **start-phase hooks:** `/home/mark/.claude/hooks/start-phase/README.md`
 - **pm-db hooks:** `/home/mark/.claude/hooks/pm-db/README.md`
 - **PM-DB v2 migration:** `/home/mark/.claude/docs/pm-db-v2-migration-summary.md`
 - **Agent confidence levels:** `/home/mark/.claude/docs/agent-confidence-levels.md`
 - **Multi-agent teams:** `/home/mark/.claude/docs/TEAM-SKILLS-README.md`, `team-skills-implementation-guide.md`, `teams-in-action-example.md`
+- **Graph orchestration:** `/home/mark/.claude/docs/graph-orchestration.md` — the Workflow tool's principle-to-convention mapping, hard runtime constraints, canonical schemas, and topology-selection guide
 
 ---
 
@@ -1083,7 +1169,7 @@ Work on multiple features at once with proper isolation:
 
 ### PM-DB Advanced Queries
 
-The store is `~/.claude/projects.db` (17 tables). Query it directly:
+The store is `~/.claude/projects.db` (25 tables). Query it directly:
 
 ```bash
 # Active phase runs
@@ -1104,15 +1190,18 @@ LEFT JOIN task_runs tr ON pr.id = tr.phase_run_id
 GROUP BY p.name, ph.name, pr.status;
 EOF
 
-# Inspect the schema (17 tables)
+# Inspect the schema (25 tables)
 sqlite3 ~/.claude/projects.db ".tables"
-# projects phases phase_plans plan_documents tasks task_dependencies
-# task_runs task_updates phase_runs quality_gates code_reviews
-# agent_assignments execution_logs run_artifacts phase_metrics
-# schema_version sqlite_sequence
+# Core (001):     projects phases phase_plans plan_documents tasks task_dependencies
+#                 phase_runs task_runs task_updates quality_gates code_reviews
+#                 run_artifacts phase_metrics agent_assignments execution_logs
+#                 schema_version
+# Legacy (002):   specs_legacy
+# Advanced (003): cached_files cache_statistics agent_invocations agent_file_reads
+#                 checklists checklist_items checklist_verifications checklist_templates
 ```
 
-> Prefer the Python `ProjectDatabase` layer (`lib/project_database.py`) or the generated Prisma client (`lib/generated/prisma/`) for typed, parameterized access in scripts.
+> Prefer the Python `ProjectDatabase` layer (`lib/project_database.py`) for typed, parameterized access in scripts. Schema changes belong in a new `migrations/NNN_*.sql`, applied by `migrate.py` — never hand-alter the live database.
 
 ---
 
@@ -1162,14 +1251,14 @@ python ~/.claude/scripts/backup_db.py   # → ~/.claude/backups/
 
 The **start-phase** system is the most comprehensive and production-ready system in the repo:
 
-- ✅ **2 execution skills** — `/start-phase-plan` (Mode 1), `/start-phase-execute` (Mode 2 + `--team` for multi-agent)
+- ✅ **2 execution skills** — `/start-phase-plan` (Mode 1), `/start-phase-execute` (Mode 2 + `--team` for multi-agent, `--graph` for dependency-streamed Workflow-tool execution)
 - ✅ **4 comprehensive lifecycle hooks** — phase-start, task-complete, quality-gate, phase-complete
-- ✅ **4 zero-dependency Python tools** — `quality_gate.py`, `task_validator.py`, `validate_phase.py`, `sloc_tracker.py`
+- ✅ **4 zero-dependency Python tools** (`start-phase-plan/scripts/`) — `quality_gate.py`, `task_validator.py`, `validate_phase.py`, `sloc_tracker.py` — **plus 2 more** (`start-phase-execute/scripts/`) for `--graph`: `emit_graph.py` (DAG extractor) and `record_graph_run.py` (PM-DB recording)
 - ✅ **Quality gates between every task** — lint + build hard-block, mandatory AI review, mandatory task-update doc
 - ✅ **Git workflow** — commits only after quality passes
 - ✅ **SLOC tracking** — baseline, updates, final markdown report
 - ✅ **PM-DB integration** — every task/review/gate written to `projects.db` via the pm-db hook suite
-- ✅ **Parallel execution** — multi-agent team support via `--team` flag and `team-lead` coordination
+- ✅ **Parallel execution** — multi-agent team support via `--team` flag and `team-lead` coordination, or `--graph` for opt-in Workflow-tool orchestration (forced-only; A/B-benchmarked as a split decision against `--team` — see CHANGELOG `[0.8.0]`)
 
 **Recommended phase size:** 5–7 tasks. **Recommended for:** any multi-task development phase requiring quality enforcement and structured workflow.
 
@@ -1181,12 +1270,13 @@ The **start-phase** system is the most comprehensive and production-ready system
 
 | Metric | Count | Basis |
 |--------|-------|-------|
-| Skills | **43** | `SKILL.md` count; `start-phase/` + eval workspace dirs have none |
+| Skills | **49** | `SKILL.md` count; `start-phase/` + eval workspace dirs have none |
 | Agent personas | **19** | `agents/*.md` (excludes `modules/`) |
 | Loadable modules | **5** | `agents/modules/*.md` |
 | Hook files | **30** | Across 8 subsystems |
 | Registered event hooks | **3** | Stop/Notification (sounds) + PreToolUse (shadow-snapshot), in `settings.json` |
 | Reasoning skills | **8** | Trigger via frontmatter descriptions; `dispatch.py` optional |
+| Workflow scripts | **6** | `workflows/*.js` — opt-in, symlinked, forced-only (never auto-selected) |
 | Archived skills | **5** | `archive/skills/` (all content preserved in targets' `references/`) |
 | Archived command stubs | **11** | `archive/command-stubs/` (stale eval-generated stubs) |
 | PM-DB tables | **17** | `projects.db` (WAL, FK ON) |
@@ -1267,6 +1357,7 @@ Private repository for personal use.
 
 ## 🔗 Quick Links
 
+- [Changelog](CHANGELOG.md) — full version history
 - [Start-Phase Tools Guide](skills/start-phase-plan/scripts/README.md) — zero-dependency quality tools
 - [Start-Phase Hooks Guide](hooks/start-phase/README.md) — quality-gate lifecycle
 - [PM-DB Hooks Guide](hooks/pm-db/README.md) — 12 explicit-call tracking scripts
@@ -1274,15 +1365,20 @@ Private repository for personal use.
 - [Agent Confidence Levels](docs/agent-confidence-levels.md) — 🟢🟡🔴 self-checking guide
 - [Multi-Agent Teams](docs/TEAM-SKILLS-README.md) — team-skills implementation + examples
 - [Reasoning-Skills Cue](hooks/reasoning-skills/) — `dispatch.py` + `signatures.json`
+- [Graph Orchestration](docs/graph-orchestration.md) — Workflow tool mapping, schemas, topology guide
 
 ---
 
-**Version:** 0.4.0
-**Architecture:** Modular Skills, Agents, Hooks & Tools with PM-DB Tracking and Reasoning-Skill Cueing
+**Version:** 0.8.0
+**Architecture:** Modular Skills, Agents, Hooks, Tools & Workflows with PM-DB Tracking and Reasoning-Skill Cueing
 **Status:** ✅ Production Ready
-**Last Updated:** 2026-07-09
-**Inventory:** 42 skills · 19 agents (+5 modules) · 34 hook files · 17-table PM-DB · zero dependencies
+**Last Updated:** 2026-08-04
+**Inventory:** 50 skills · 19 agents (+5 modules) · 33 hook files · 6 workflow scripts · 25-table PM-DB · zero dependencies
 
-**Version History:**
+**Version History:** (full detail in [CHANGELOG.md](CHANGELOG.md))
+- 0.8.0 (2026-08-04): Graph orchestration feature — new `workflows/` layer (6 opt-in `Workflow`-tool scripts, symlinked via `install.sh`/`uninstall.sh`), new `graph-workflow` skill (49th skill), `/start-phase-execute --graph` forced-only mode with PM-DB recording, and diverse-lens-verify / judge-panel / loop-until-dry workflows behind the assess/spec-review/code-duplication skills. `--team` vs `--graph` A/B benchmark was a split decision (graph won on tokens/turns/wall-clock, team won on real dollar cost, n=1) — `--team` remains the default recommendation
+- 0.7.0 (2026-07-31): 4 new skills — Orca desktop suite (computer-use, orca-cli, orchestration) vendored from `~/.agents/skills/` (previously broken symlinks that never loaded) + find-skills ecosystem discovery; agent-benchmark cataloged in README (added in 0.6.0 but undocumented); CHANGELOG.md introduced
+- 0.6.0 (2026-07-30): Claude 5 migration + library-wide evals, benchmarks, and optimizations — agent-benchmark skill (headless agent-outcome + skill-trigger harnesses), model-tier re-validation (team-lead stays on Sonnet), jira-sandbox MCP setup docs
+- 0.5.0 (2026-07-16): Repo went private; dropped the "this repo *is* `~/.claude/`" install model in favor of `install.sh`/`uninstall.sh` symlinking `agents/ skills/ hooks/ lib/ scripts/ bin/ sounds/` into `~/.claude/` from a clone kept anywhere
 - 0.4.0 (2026-07-09): Skill-efficiency overhaul — 5 skills archived (4 merged, 1 retired), 3 new (jira-reader, jira-writer, headroom-context-compression); −41% on-trigger SKILL.md chars; −14% always-in-context overhead; fix stale reasoning-skills "wired hook" claim
 - 0.3.0 (2026-06-09): Reasoning-skills cue hook, refactoring-specialist, installation section

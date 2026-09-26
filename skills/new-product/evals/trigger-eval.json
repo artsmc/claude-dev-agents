@@ -1,0 +1,19 @@
+[
+  {"query": "kick off deep research and architecture design for the brand new product idea we discussed", "should_trigger": true},
+  {"query": "I've got a product brief in docs/product-brief.md — do deep research and figure out the optimal architecture for building it", "should_trigger": true},
+  {"query": "we're starting a brand new SaaS for contractor invoicing, research the tech landscape and design the architecture from scratch", "should_trigger": true},
+  {"query": "here's the PRD for the new mobile app — cross-reference technologies and recommend the stack and architecture before we start", "should_trigger": true},
+  {"query": "/new-product docs/idea.md", "should_trigger": true},
+  {"query": "greenfield project: an AI meeting-notes tool. research competitors and tech options and propose the full architecture", "should_trigger": true},
+  {"query": "i have a rough product description for a marketplace app — run parallel research on frameworks, db options and hosting, then give me an architecture doc", "should_trigger": true},
+  {"query": "new product idea: internal analytics platform for our clients. deep dive the technologies and design how we'd build it", "should_trigger": true},
+  {"query": "before any repo even exists for this app idea, do the deep research workflow and present an architecture review", "should_trigger": true},
+  {"query": "spec out the notification preferences feature for apps/web before anyone writes code", "should_trigger": false},
+  {"query": "build this feature end to end: user avatar uploads with S3 storage", "should_trigger": false},
+  {"query": "I want to do some pre-planning research for adding SAML SSO to the api - what should the spec cover?", "should_trigger": false},
+  {"query": "before we build anything i want to work out the full plan and do some deep research on the best architecture", "should_trigger": false},
+  {"query": "plan out the architecture for the new notifications system in apps/api before we build", "should_trigger": false},
+  {"query": "do we already have a harness for running these eval tasks or do we need to build one", "should_trigger": false},
+  {"query": "hows the project going overall, show me a dashboard of progress across all phases", "should_trigger": false},
+  {"query": "help me plan a spec for a new reporting feature, do some research on charting libs first", "should_trigger": false}
+]

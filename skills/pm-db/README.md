@@ -7,7 +7,7 @@
 SQLite-based tracking system (`~/.claude/projects.db`) for the full development lifecycle:
 
 ```
-Project (e.g., "aiforge")
+Project (e.g., "acme")
   └─ Phase (e.g., "file-upload-feature")
        └─ Plan (approved task breakdown + spec documents)
             └─ Tasks (atomic work items with waves/dependencies)
@@ -34,7 +34,7 @@ Covers spec import (FRD, FRS, GS, TR, task-lists), execution runs, quality gates
 
 Full invocations, flags, and the step-by-step import walkthroughs (including manual import via the Python API) are in `references/commands.md`.
 
-Import notes: default job-queue is `~/.claude/job-queue/`; for the AIForge monorepo add `--job-queue-dir /home/artsmc/applications/low-code/job-queue`. Use `import_specs.py` for `/spec-plan` output, `import_phases.py` for `/start-phase-plan` output.
+Import notes: default job-queue is `~/.claude/job-queue/`; for the Acme monorepo add `--job-queue-dir /home/artsmc/applications/acme/job-queue`. Use `import_specs.py` for `/spec-plan` output, `import_phases.py` for `/start-phase-plan` output.
 
 ## Database Schema (v5)
 
@@ -50,7 +50,7 @@ Migrations live in `~/.claude/migrations/`; to add one, create `00N_description.
 from project_database import ProjectDatabase   # ~/.claude/lib/project_database.py
 
 with ProjectDatabase() as db:
-    project = db.get_project_by_name("aiforge")
+    project = db.get_project_by_name("acme")
     phases = db.list_phases(project_id=1)
     tasks = db.list_tasks(plan_id=1)
     run_id = db.create_phase_run(phase_id=1, plan_id=1)

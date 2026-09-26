@@ -1,0 +1,20 @@
+[
+  {"query": "where did I leave off? catch me up on the project status", "should_trigger": true},
+  {"query": "catch me up — where did I leave off on the betachat backend work?", "should_trigger": true},
+  {"query": "what was I working on in this repo last week?", "should_trigger": true},
+  {"query": "been away from this project for a month, whats the current state of things?", "should_trigger": true},
+  {"query": "summarize the memory bank for me", "should_trigger": true},
+  {"query": "is the memory bank stale? check if it needs updating before we start", "should_trigger": true},
+  {"query": "read the memory bank before we kick off today's work", "should_trigger": true},
+  {"query": "catch me up on where we left off yesterday", "should_trigger": true},
+  {"query": "coming back to the scrum-master repo after a few weeks, remind me what we were doing and whats next", "should_trigger": true},
+  {"query": "quick save my progress before I hop off", "should_trigger": false},
+  {"query": "update the memory bank with everything we just shipped", "should_trigger": false},
+  {"query": "set up the memory bank for this new repo", "should_trigger": false},
+  {"query": "show me the docs — whats the architecture of this project?", "should_trigger": false},
+  {"query": "what's the status of the feature work, show me a progress dashboard", "should_trigger": false},
+  {"query": "pick up where we left off on the payments feature yesterday and finish the remaining tasks", "should_trigger": false},
+  {"query": "are the docs in cline-docs/ up to date with the codebase?", "should_trigger": false},
+  {"query": "whats the status of SBOX-142? has it moved since yesterday", "should_trigger": false},
+  {"query": "how many phases are done on the billing feature? pull up the tracking", "should_trigger": false}
+]

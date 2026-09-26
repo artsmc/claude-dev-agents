@@ -1,6 +1,6 @@
 ---
 name: mastra-workflows
-description: Mastra Workflow development guide - DAG composition, control flow, suspend/resume, HITL, time travel, state management, and streaming
+description: Mastra Workflow development guide - DAG composition, control flow, suspend/resume, HITL, time travel, state management, and streaming. Covers createWorkflow()/createStep(), .then/.parallel/.branch/.foreach/.map, dountil/dowhile loops, sleep/sleepUntil, restarting a run from a failed step, and restructuring bottlenecked batch steps into per-item execution.
 ---
 
 # Mastra Workflow Development

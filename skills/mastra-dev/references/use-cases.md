@@ -12,7 +12,7 @@
 # 1. Create contract analysis agent
 /mastra-dev create-agent \
   --name "contract-analyzer" \
-  --model "anthropic/claude-3-5-sonnet-20241022" \
+  --model "anthropic/claude-sonnet-5" \
   --description "Expert in federal contract analysis" \
   --instructions "Analyze contracts for FAR/DFARS compliance, identify risks, and extract key terms"
 
@@ -93,12 +93,12 @@
 # 1. Create specialized agents
 /mastra-dev create-agent \
   --name "researcher" \
-  --model "anthropic/claude-3-opus-20240229" \
+  --model "anthropic/claude-opus-5" \
   --description "Deep research expert"
 
 /mastra-dev create-agent \
   --name "summarizer" \
-  --model "anthropic/claude-3-5-sonnet-20241022" \
+  --model "anthropic/claude-sonnet-5" \
   --description "Expert summarizer"
 
 /mastra-dev create-agent \
