@@ -126,6 +126,21 @@ FULL-SPEC (FRD + FRS + GS + TR + task-list)
             collaboration, multi-tenant data isolation
 ```
 
+### Jev Second Opinion (advisory, `hooks/system-one/triage-gate.md`)
+
+After picking a tier, build the triage state (feature, problem, affected apps +
+count, constraints, user signals, your tier) and ask Jev `tier` (choice),
+`security_sensitive` (noul), `research_depth` (score):
+
+```bash
+python3 ~/.claude/skills/typesafe-system-one/scripts/jev_decide.py --file /tmp/triage-request.json
+```
+
+Append one line to the Phase 3 confirmation. Agreement → just the line.
+Disagreement, or `security_sensitive ≥ 0.80` on a `quick` pick → say so and let
+the user choose; your tier stays the default. `skipped` → `Jev: no opinion`.
+Never re-run for a better answer. See `/typesafe-system-one` for the rules.
+
 ### Override Rules
 
 - `--tier quick|standard|full` overrides auto-detection
@@ -162,6 +177,9 @@ Research scope:
 
 Estimated generation time: [1-3 min | 3-7 min | 8-15 min]
 Estimated tokens: [~15K | ~35K | ~80K]
+
+Jev second opinion: tier=[…] (p …) · security-sensitive … · research depth …/2
+[⚠ Differs from my triage (…) — … | agrees | no opinion]
 
 Does this scope look right, or should I adjust?
 ```

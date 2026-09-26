@@ -13,7 +13,7 @@ A multi-agent development framework built on the Claude Code CLI. It lives in `~
 This repository implements a **modular, skill-based architecture** with five cooperating layers:
 
 - ✅ **Agents** — 19 specialized development personas (plus 5 loadable modules) with standardized YAML frontmatter (`name` / `model` / `tools`)
-- ✅ **Skills** — 43 composable `/slash-command` workflows (43 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
+- ✅ **Skills** — 42 composable `/slash-command` workflows (42 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
 - ✅ **Hooks** — 30 hook files across 8 subsystems, from quality gates to audible Stop/Notification feedback and a PreToolUse shadow-snapshot
 - ✅ **Tools** — Zero-dependency Python utilities (PM-DB layer, quality enforcement, backup/restore) — Python stdlib only
 - ✅ **PM-DB** — A 17-table SQLite project database (`projects.db`) tracking specs, phases, tasks, and execution runs, with both a Python and a generated Prisma access layer
@@ -24,7 +24,7 @@ This repository implements a **modular, skill-based architecture** with five coo
 - ✅ **Cost-efficient model routing** — Opus for deep reasoning (architecture, security, debugging, orchestration); Sonnet for implementation, review, and documentation
 - ✅ **Tool-restriction profiles** — Read-only (advisory/review), Write-no-shell (UI/frontend), and Full (implementation) profiles scope what each agent can touch
 - ✅ **Modularized agents** — large agents split into a small core plus on-demand loadable modules (security-auditor, mastra-core-developer, technical-writer)
-- ✅ **Metacognitive reasoning layer** — 8 procedural-judgment skills that encode *how* to plan, debug, verify, delegate, and respond to steering, surfaced via their always-in-context frontmatter descriptions
+- ✅ **Metacognitive reasoning layer** — 9 procedural-judgment skills that encode *how* to plan, debug, verify, delegate, and respond to steering, surfaced via their always-in-context frontmatter descriptions
 - ✅ **Safety net** — shadow-git snapshot scripts, session-start context restoration, audible completion hooks, and a `health-check.sh` foundation validator
 - ✅ **Zero external dependencies** — every utility is pure Python stdlib
 
@@ -61,7 +61,7 @@ This repository implements a **modular, skill-based architecture** with five coo
 │   │   └── documentation-start/     # Folded → memory-bank-initialize + document-hub-initialize
 │   └── command-stubs/               # 11 stale eval-generated stubs (removed from skill routing)
 │
-├── skills/                          # 43 SKILL.md files; start-phase/ + eval workspace dirs have none
+├── skills/                          # 42 SKILL.md files; start-phase/ + eval workspace dirs have none
 │   ├── research-gated-build-plan/   # 🧠 Reasoning skill
 │   ├── diagnose-from-raw-symptom/   # 🧠 Reasoning skill
 │   ├── prove-it-live-before-done/   # 🧠 Reasoning skill
@@ -70,6 +70,7 @@ This repository implements a **modular, skill-based architecture** with five coo
 │   ├── enumerated-menu-pick-and-sweep/  # 🧠 Reasoning skill
 │   ├── reference-as-executable-spec/    # 🧠 Reasoning skill
 │   ├── scope-question-and-delegate/     # 🧠 Reasoning skill
+│   ├── typesafe-system-one/             # 🧠 Reasoning skill (Jev typed decisions + jev_decide.py)
 │   │
 │   ├── feature-new/                 # 🎯 End-to-end feature orchestration (--continue resumes)
 │   ├── spec-plan/  spec-review/     # 📋 Spec authoring + critique
@@ -96,10 +97,11 @@ This repository implements a **modular, skill-based architecture** with five coo
 │   ├── new-product/                 # 🛠️ Deep product research + design
 │   └── headroom-context-compression/# 🛠️ MCP-backed context compression
 │
-├── hooks/                           # 30 hook files across 8 subsystems
+├── hooks/                           # 34 hook files across 9 subsystems
 │   ├── reasoning-skills/            # Description-based cue (dispatch.py NOT in settings.json)
 │   │   ├── dispatch.py              #   exists; wires as UserPromptSubmit if added to settings.json
-│   │   └── signatures.json          #   editable trigger table (8 skills)
+│   │   └── signatures.json          #   editable trigger table (9 skills)
+│   ├── system-one/                  # 🎯 Jev advisory gates: triage, delegation, completion (3 hooks + README)
 │   ├── start-phase/                 # ⭐ Quality-gate lifecycle (4 hooks)
 │   │   ├── phase-start.md  task-complete.md
 │   │   ├── quality-gate.md  phase-complete.md  README.md
@@ -175,11 +177,11 @@ Specialized development personas, one expert per concern. Every agent ships stan
 
 ## 🔧 Skills
 
-43 composable workflows (43 `SKILL.md` files — `start-phase/` and eval workspace dirs have none). Every skill is a `/slash-command`. Skills are grouped by system below; **every skill is listed**.
+42 composable workflows (42 `SKILL.md` files — `start-phase/` and eval workspace dirs have none). Every skill is a `/slash-command`. Skills are grouped by system below; **every skill is listed**.
 
 ---
 
-### 🧠 Reasoning & Metacognitive Skills (8 skills)
+### 🧠 Reasoning & Metacognitive Skills (9 skills)
 
 **Mark's working grammar.** Procedural-judgment skills that encode *how* to plan, debug, verify, delegate, and respond to steering — invoked by terse signals rather than a build command. They surface via their always-in-context frontmatter descriptions; `hooks/reasoning-skills/dispatch.py` exists for optional wiring as a UserPromptSubmit nudge hook (see Hooks).
 
@@ -190,6 +192,7 @@ Specialized development personas, one expert per concern. Every agent ships stan
 - `/steer-and-correct-the-agent` — Mid-flight interpreter of terse steering grammar (greenlights, autonomy grants, hard overrides, re-anchoring, method constraints) — encodes when bounded autonomy is granted vs when a human checkpoint is required.
 - `/enumerated-menu-pick-and-sweep` — Structure consequential choices as a numbered/lettered menu so a bare one-token reply counts as a full selection; correctly resolve terse picks, riders, ranged scope-cuts, and multi-item sweeps.
 - `/reference-as-executable-spec` — When a concrete reference is named ("build it like editor.js", "same as X") instead of behavior, go observe the real thing, extract its behavior, and treat **that** as the acceptance bar.
+- `/typesafe-system-one` — Typed decisions from TypeSafe **System One** models (Jev, OpenRouter Decisions API): `noul`/`choice`/`score` questions over JSON state in 70–500 ms for triage, routing, gating, verification and judging generated content. Encodes the limits (confidence ≠ probability, no arithmetic/dates, per-question state, ≥200-item calibration, pinned model) and ships `jev_decide.py` (fail-open) + `jev_calibrate.py`. Backs the three `hooks/system-one/` gates used by `spec-plan`, `start-phase-plan` and `start-phase-execute`.
 - `/scope-question-and-delegate` — Triage-then-delegate for ambiguity and the ~200k context cliff: stop only on *real* ambiguity or context cost (not a hard gate), ask only the **decisive** questions, budget the window, and hand each worker a minimal scoped snapshot (goal/inputs/constraints/acceptance) via Workflow/teams/fleet so the orchestrator plans and synthesizes without accumulating execution detail.
 
 **Location:** `/home/mark/.claude/skills/<slug>/`
@@ -412,14 +415,24 @@ The three hooks registered in `settings.json`:
 
 ### Reasoning-Skills Description Cue
 
-The 8 reasoning skills surface via their always-in-context **frontmatter descriptions** — no event hook registration required for basic operation.
+The 9 reasoning skills surface via their always-in-context **frontmatter descriptions** — no event hook registration required for basic operation.
 
 - **`dispatch.py`** — A UserPromptSubmit-style dispatcher that reads the prompt JSON from stdin, lowercases it, and matches against `signatures.json` (an editable trigger table of phrases + case-insensitive regexes per skill). On a match it injects `additionalContext` nudging the model to invoke the matching reasoning skill. **Not currently registered in `settings.json`** — wire it there as a UserPromptSubmit hook to enable explicit nudging.
-- **`signatures.json`** covers all **8 reasoning skills**: `research-gated-build-plan`, `diagnose-from-raw-symptom`, `prove-it-live-before-done`, `fleet-dispatch-and-watch`, `steer-and-correct-the-agent`, `enumerated-menu-pick-and-sweep`, `reference-as-executable-spec`, `scope-question-and-delegate`.
+- **`signatures.json`** covers all **9 reasoning skills**: `research-gated-build-plan`, `diagnose-from-raw-symptom`, `prove-it-live-before-done`, `fleet-dispatch-and-watch`, `steer-and-correct-the-agent`, `enumerated-menu-pick-and-sweep`, `reference-as-executable-spec`, `scope-question-and-delegate`, `typesafe-system-one`.
 - ✅ Caps at 3 cues (`MAX_SKILLS`) to avoid nagging
 - ✅ Strictly **non-blocking** and **fails OPEN** — any error → exit 0, never alters or blocks the prompt
 
 **Location:** `/home/mark/.claude/hooks/reasoning-skills/`
+
+### System One Hooks (Jev advisory gates)
+
+Three markdown-defined advisory gates backed by `skills/typesafe-system-one/scripts/jev_decide.py` (TypeSafe Jev via OpenRouter Decisions API, `OPENROUTER_API_KEY` only). Each asks Jev typed questions about state the skill already has and prints the answer beside the model's own judgment — disagreement is surfaced, never auto-resolved; missing key or API error → `Jev: no opinion`, skill proceeds unchanged.
+
+- **`triage-gate.md`** — `spec-plan` Phase 2: `choice` tier, `noul` security-sensitive, `score` research depth
+- **`delegation-gate.md`** — `start-phase-plan` Step 3 / `start-phase-execute` Phase 2: per-task `choice` agent category, `noul` needs-opus, `score` complexity; per-phase `noul` team-worth-it
+- **`completion-gate.md`** — `start-phase-execute` Phase 4: `noul` evidence proves done, `noul` scope respected, `score` review severity
+
+**Location:** `/home/mark/.claude/hooks/system-one/`
 
 ### Start-Phase Hooks ⭐
 
@@ -560,7 +573,7 @@ bash   scripts/health-check.sh             # Validate the whole foundation (non-
 
 ### Total Implementation
 
-- ✅ **43 skills** (43 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
+- ✅ **42 skills** (42 `SKILL.md` files — `start-phase/` and eval workspace dirs have none)
 - ✅ **19 agent personas** + **5 loadable modules** (6 Opus / 13 Sonnet routing)
 - ✅ **30 hook files** across 8 subsystems (3 registered in `settings.json`: Stop/Notification/PreToolUse + 4 quality-gate + 12 pm-db + Brain/spec)
 - ✅ **17-table SQLite PM-DB** (`projects.db`, WAL mode) with Python + generated-Prisma access layers
@@ -1268,7 +1281,7 @@ Private repository for personal use.
 **Architecture:** Modular Skills, Agents, Hooks & Tools with PM-DB Tracking and Reasoning-Skill Cueing
 **Status:** ✅ Production Ready
 **Last Updated:** 2026-07-09
-**Inventory:** 43 skills · 19 agents (+5 modules) · 30 hook files · 17-table PM-DB · zero dependencies
+**Inventory:** 42 skills · 19 agents (+5 modules) · 34 hook files · 17-table PM-DB · zero dependencies
 
 **Version History:**
 - 0.4.0 (2026-07-09): Skill-efficiency overhaul — 5 skills archived (4 merged, 1 retired), 3 new (jira-reader, jira-writer, headroom-context-compression); −41% on-trigger SKILL.md chars; −14% always-in-context overhead; fix stale reasoning-skills "wired hook" claim

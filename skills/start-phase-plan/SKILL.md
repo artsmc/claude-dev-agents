@@ -96,6 +96,16 @@ Assign agents to tasks based on the work type. Note: Opus agents cost more — o
 - **4-5 tasks, single concern → single agent.** One agent can handle 4-5 related tasks efficiently.
 - **4+ tasks, multiple distinct concerns (backend + frontend + tests) → team with parallel waves.** Only recommend teams when there's genuine parallelism between independent workstreams.
 
+**Jev delegation check (advisory, `hooks/system-one/delegation-gate.md`):**
+After drafting assignments, ask Jev per task `category` (choice), `needs_opus`
+(noul), `complexity` (score) and once per phase `team_worth_it` (noul), with
+task text, files hint, task count and distinct concerns as state
+(`~/.claude/skills/typesafe-system-one/scripts/jev_decide.py`). Under the
+Proposed Plan list only disagreements — `needs_opus ≥ 0.75` on a sonnet pick,
+`≤ 0.25` on an opus pick, category mismatch, or `team_worth_it` contradicting
+your team/single call — plus one summary line. Jev never changes an assignment;
+the user approves as before. `skipped` → `Jev: no opinion`.
+
 **Practical concerns to surface:**
 Before presenting the plan, check for issues the user should resolve first:
 - Existing code that overlaps with the task list (duplicate work risk)
@@ -127,6 +137,9 @@ Summary:
   Waves: {count} ({parallel_count} parallel, {sequential_count} sequential)
   Agents: {list of unique agents}
   Deferred: {any tasks moved to future phase}
+
+Jev delegation check:
+  {only disagreeing rows, or "all assignments agree"} · team-worth-it {p}
 ```
 
 ### Step 5: Approval

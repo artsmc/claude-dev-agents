@@ -156,6 +156,13 @@ Create all three in `{planning_folder}`:
 
 Read `references/planning-docs.md` for the full template and instructions for each document BEFORE writing them.
 
+Before finalising `task-delegation.md`, run the Jev delegation check
+(`hooks/system-one/delegation-gate.md`): per-task `category`/`needs_opus`/
+`complexity` plus `team_worth_it`, via
+`~/.claude/skills/typesafe-system-one/scripts/jev_decide.py`. Record
+disagreements in the document's notes column; do not change assignments on
+Jev's word alone. `skipped` → note `Jev: no opinion`.
+
 ---
 
 ## Phase 3: Execute Tasks by Wave
@@ -227,7 +234,16 @@ cd {monorepo_root} && npm run lint 2>&1 | tail -20
 cd {monorepo_root} && npm run build 2>&1 | tail -20
 ```
 
-3. **If both pass:** Create task update file and commit
+3. **If both pass:** run the Jev completion check (`hooks/system-one/completion-gate.md`) —
+   state = task + acceptance criteria, declared vs changed files (with the
+   undeclared count computed by you), diff excerpt, lint/build/test results,
+   agent summary; questions `evidence_proves_done`, `scope_respected` (noul),
+   `review_severity` (score). Print the one-line result. `evidence_proves_done
+   < 0.50` or `scope_respected < 0.50` → surface the reason and apply
+   `prove-it-live-before-done` before committing. Advisory only — the gate still
+   passes or fails on lint/build/review.
+
+4. **If both pass:** Create task update file and commit
 ```bash
 # Create task update
 echo "# Task {n}: {name}\nStatus: Complete\nAgent: {agent}\nTime: {duration}" \
@@ -237,7 +253,7 @@ echo "# Task {n}: {name}\nStatus: Complete\nAgent: {agent}\nTime: {duration}" \
 git add -A && git commit -m "task({feature}): complete task {n} - {name}"
 ```
 
-4. **If either fails:** Fix errors before proceeding
+5. **If either fails:** Fix errors before proceeding
 ```
 Quality Gate FAILED:
 - Lint: {error count} errors
@@ -312,6 +328,7 @@ Never derive paths differently in different phases.
 
 - Phase 2 planning is the skill's primary value — don't skip it
 - Quality gates are mandatory — don't proceed on failures
+- Jev checks (delegation, completion) are advisory and fail open — surface disagreement, never auto-resolve
 - Parallel waves need file conflict analysis — same-file = sequential
 - Long tasks (>30 min): create checkpoint commits
 - Extra instructions apply to ALL tasks in the phase

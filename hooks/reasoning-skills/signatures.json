@@ -3,7 +3,7 @@
   "skills": [
     {
       "slug": "research-gated-build-plan",
-      "nudge": "Mark is opening a sizable build \u2014 inventory what exists, scope the gap, research+persist the approach, set phase gates before any code.",
+      "nudge": "Mark is opening a sizable build — inventory what exists, scope the gap, research+persist the approach, set phase gates before any code.",
       "phrases": [
         "current gaps",
         "deep research",
@@ -31,7 +31,7 @@
     },
     {
       "slug": "diagnose-from-raw-symptom",
-      "nudge": "A raw symptom/artifact \u2014 extract the trigger, probe whether the plumbing exists, contrast known-good vs broken, drive to root cause (not a workaround) before any fix.",
+      "nudge": "A raw symptom/artifact — extract the trigger, probe whether the plumbing exists, contrast known-good vs broken, drive to root cause (not a workaround) before any fix.",
       "phrases": [
         "[screenshot]",
         "cannot read propert",
@@ -65,7 +65,7 @@
     },
     {
       "slug": "prove-it-live-before-done",
-      "nudge": "Don't accept done/fixed/passing on a claim \u2014 exercise the real running artifact, confirm the deployed revision is live, verify the side-effect fired, then name any residual defect.",
+      "nudge": "Don't accept done/fixed/passing on a claim — exercise the real running artifact, confirm the deployed revision is live, verify the side-effect fired, then name any residual defect.",
       "phrases": [
         "absolutely confirm",
         "accounted for",
@@ -99,7 +99,7 @@
     },
     {
       "slug": "fleet-dispatch-and-watch",
-      "nudge": "Fan this across the fleet \u2014 sync to a known-good baseline, hand each worker a precise state snapshot, then poll on a fixed cadence with liveness proxies and escalation thresholds.",
+      "nudge": "Fan this across the fleet — sync to a known-good baseline, hand each worker a precise state snapshot, then poll on a fixed cadence with liveness proxies and escalation thresholds.",
       "phrases": [
         "across the fleet",
         "are we ready to delegate",
@@ -132,7 +132,7 @@
     },
     {
       "slug": "steer-and-correct-the-agent",
-      "nudge": "Read Mark's terse steering literally \u2014 honor the pick AND any appended directive, treat autonomy grants as bounded go-ahead, and treat hard overrides ('no, replace X with Y') as the new spec.",
+      "nudge": "Read Mark's terse steering literally — honor the pick AND any appended directive, treat autonomy grants as bounded go-ahead, and treat hard overrides ('no, replace X with Y') as the new spec.",
       "phrases": [
         "apply it all",
         "don't stop",
@@ -162,7 +162,7 @@
     },
     {
       "slug": "enumerated-menu-pick-and-sweep",
-      "nudge": "Mark is picking from / authoring a numbered menu \u2014 map his bare letter/number to the exact item, honor any rider, resolve every point in a multi-item sweep, and treat his because-clause cuts as final.",
+      "nudge": "Mark is picking from / authoring a numbered menu — map his bare letter/number to the exact item, honor any rider, resolve every point in a multi-item sweep, and treat his because-clause cuts as final.",
       "phrases": [
         "a few options",
         "few options for",
@@ -181,7 +181,7 @@
         "whats the mcp"
       ],
       "regexes": [
-        "\\b(do|lets do|let's do)\\s+\\d\\s*[-\u2013]\\s*\\d\\b",
+        "\\b(do|lets do|let's do)\\s+\\d\\s*[-–]\\s*\\d\\b",
         "\\boption\\s*[0-9a-d]\\b",
         "^\\s*#?\\d+[.)]\\s",
         "^\\s*#\\d+\\b"
@@ -189,7 +189,7 @@
     },
     {
       "slug": "reference-as-executable-spec",
-      "nudge": "Mark is speccing by pointing at a real product/URL/screenshot \u2014 go observe the actual reference, pin WHICH property is the target, replicate it to that bar, and don't over-clone beyond what he named.",
+      "nudge": "Mark is speccing by pointing at a real product/URL/screenshot — go observe the actual reference, pin WHICH property is the target, replicate it to that bar, and don't over-clone beyond what he named.",
       "phrases": [
         "boilerplate",
         "casl",
@@ -224,7 +224,7 @@
     },
     {
       "slug": "scope-question-and-delegate",
-      "nudge": "Real ambiguity or context-cost \u2014 triage first; ask only the DECISIVE questions; budget the window (the ~200k cliff); delegate with a minimal scoped snapshot (goal/inputs/constraints/acceptance) via Workflow/teams/fleet; orchestrator plans+synthesizes, doesn't accumulate execution.",
+      "nudge": "Real ambiguity or context-cost — triage first; ask only the DECISIVE questions; budget the window (the ~200k cliff); delegate with a minimal scoped snapshot (goal/inputs/constraints/acceptance) via Workflow/teams/fleet; orchestrator plans+synthesizes, doesn't accumulate execution.",
       "phrases": [
         "all in flight",
         "build the whole",
@@ -255,6 +255,34 @@
         "\\bsplit (this|it) (up|across)\\b",
         "\\bsplit .{0,15}\\b(agents|sub ?agents|context)\\b",
         "\\bthe whole .{0,25}(platform|app|system)\\b"
+      ]
+    },
+    {
+      "slug": "typesafe-system-one",
+      "nudge": "A typed decision (yes/no, pick-one, ordered scale) or a generator+judge design is in play — use Jev via the Decisions API with the System One rules: confidence is a ranking signal, no arithmetic/dates, per-question state, calibrate thresholds, pin the model.",
+      "phrases": [
+        "jev",
+        "typesafe",
+        "system one",
+        "system-one",
+        "systemone",
+        "decisions api",
+        "noul",
+        "verified cascade",
+        "llm as judge",
+        "llm-as-judge",
+        "calibrated confidence",
+        "gate the tool call",
+        "gate tool calls",
+        "second opinion from the model",
+        "classifier threshold",
+        "generator and judge",
+        "judge model"
+      ],
+      "regexes": [
+        "\\b(choice|score|noul) question\\b",
+        "\\bopenrouter\\b.*\\b(decision|jev)\\b",
+        "\\bconfidence\\b.*\\b(probability|roll|threshold)\\b"
       ]
     }
   ]

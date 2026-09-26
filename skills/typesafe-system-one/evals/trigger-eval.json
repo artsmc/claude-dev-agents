@@ -1,0 +1,16 @@
+[
+  { "query": "can we use jev to decide which tier this spec should be instead of guessing?", "should_trigger": true },
+  { "query": "gate the tool call with a typesafe decision before it runs", "should_trigger": true },
+  { "query": "how does system one differ from an llm and where would we use it in the engines", "should_trigger": true },
+  { "query": "set up a noul question that checks whether the diff proves the task is complete", "should_trigger": true },
+  { "query": "the confidence came back 0.67 — is that a probability we can roll against?", "should_trigger": true },
+  { "query": "design the gig engine: cheap model writes the post, something judges it", "should_trigger": true },
+  { "query": "we need calibrated thresholds for the review classifier, how many labeled examples", "should_trigger": true },
+  { "query": "use a verified cascade so we don't pay for opus on every item", "should_trigger": true },
+  { "query": "OPENROUTER_API_KEY is for jev only, OPENAI_KEY is for mastra — document that", "should_trigger": true },
+  { "query": "write the mastra agent that generates NPC bios", "should_trigger": false },
+  { "query": "clicking save does nothing and the console shows a 500", "should_trigger": false },
+  { "query": "add a logout button to the settings page", "should_trigger": false },
+  { "query": "run the jest suite and show failures", "should_trigger": false },
+  { "query": "what's the status of the deploy on render", "should_trigger": false }
+]
